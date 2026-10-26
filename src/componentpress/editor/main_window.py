@@ -46,7 +46,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtGui import QHelpEvent
 
 from componentpress.i18n import catalogs, tr
-from componentpress.application.contracts import ComponentHistoryEntry, ComponentOperation
+from componentpress.application.contracts import ComponentHistoryEntry, ComponentOperation, ProjectSnapshot
 from componentpress.i18n.diagnostics import format_diagnostic, format_diagnostic_event
 from componentpress.application.sessions import ProjectSession
 from componentpress.application.contracts import ArchiveExportResult, BuildRequest, BuildResult, BuildProgress
@@ -101,6 +101,8 @@ from .preview_worker import (
     PreviewSignals,
     PreviewTask,
     PreviewTaskResult,
+    ResourceValidationTask,
+    ValidationFinished,
 )
 from .project_history import ComponentHistory
 from .version_worker import (
@@ -149,6 +151,16 @@ class PngArchiveOperation:
     progress: QProgressDialog | None = None
     close_after: bool = False
     close_confirmed: bool = False
+
+
+@dataclass(frozen=True)
+class ResourceValidationRequest:
+    request_id: str
+    session: ProjectSession
+    project_hash: str
+    revisions: tuple[tuple[str, int], ...]
+    draft_diagnostics: tuple[Diagnostic, ...]
+    prepared: object
 
 
 class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
@@ -202,6 +214,15 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         self._preview_signals.finished.connect(self._preview_task_finished, Qt.ConnectionType.QueuedConnection)
         self._preview_close_pending = False
         self._preview_close_confirmed = False
+        self._resource_validation_pool = QThreadPool(self)
+        self._resource_validation_pool.setMaxThreadCount(1)
+        self._resource_validation_signals = PreviewSignals(self)
+        self._resource_validation_signals.finished.connect(
+            self._resource_validation_finished, Qt.ConnectionType.QueuedConnection,
+        )
+        self._resource_validation_active = None
+        self._resource_validation_pending = None
+        self._resource_validation_closed = False
 
     def _initialize_version_state(self) -> None:
         self._version_pool = QThreadPool(self)
@@ -933,33 +954,132 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         self._require_resource_write(root)
         assert self.session is not None
         self.controller.service.add_image_key(self.session, name, relative)
-        self._resource_images_changed()
+        return self._resource_key_changed()
 
-    def _remove_project_image_key(self, root: Path, name: str) -> None:
+    def _remove_project_image_key(self, root: Path, name: str):
         self._require_resource_write(root)
         assert self.session is not None
         self.controller.service.remove_image_key(self.session, name)
-        self._resource_images_changed()
+        return self._resource_key_changed()
 
-    def _edit_project_image_key(self, root: Path, original: str, name: str) -> None:
+    def _edit_project_image_key(self, root: Path, original: str, name: str):
         self._require_resource_write(root)
         assert self.session is not None
         self.controller.service.update_image_key(self.session, original, name)
-        self._resource_images_changed()
+        return self._resource_key_changed()
 
     def _resource_images_changed(self) -> None:
         if not self._refresh_resource_snapshot():
             return
+        self._schedule_resource_validation()
+
+    def _resource_key_changed(self):
+        assert self.session is not None
+        self._schedule_resource_validation()
+        return self.session.snapshot.model
+
+    def _schedule_resource_validation(self):
+        if self._resource_validation_pending is not None:
+            self._log_resource_validation(self._resource_validation_pending, "cancelled", "SUPERSEDED")
+            self._resource_validation_pending = None
+        request = self._prepare_resource_validation()
+        if request is not None:
+            self._resource_validation_pending = request
+            self._start_pending_resource_validation()
+
+    def _prepare_resource_validation(self):
+        if self.session is None or self.controller.preview is None or self._resource_validation_closed:
+            return None
+        snapshot, draft_diagnostics = self._snapshot_for_resource_validation()
         try:
-            diagnostics = self.controller.preview.validate_all(
-                self._snapshot_for_current_documents() or self.session.snapshot,
-                force_read=False, manual=True,
-            )
+            prepared = self.controller.preview.prepare_validation(snapshot, manual=True)
         except ProjectError as exc:
-            diagnostics = (exc.diagnostic,)
-        self._add_events(diagnostics)
+            self._add_events(getattr(exc, "diagnostics", (exc.diagnostic,)))
+            return None
+        if prepared.diagnostics:
+            self._add_events((*draft_diagnostics, *prepared.diagnostics))
+            return None
+        request = ResourceValidationRequest(
+            uuid4().hex, self.session, self.session.snapshot.disk_hash,
+            tuple((key, item.revision) for key, item in self.session.documents.items()),
+            draft_diagnostics, prepared,
+        )
+        self._log_resource_validation(request, "started", "queued")
+        return request
+
+    def _snapshot_for_resource_validation(self):
+        assert self.session is not None
+        documents, diagnostics = {}, []
+        for component_id, document in self.session.documents.items():
+            current = document.draft_snapshot if document.draft_text is not None else document.committed
+            if current is not None and current.model is not None and not document.has_invalid_draft:
+                documents[component_id] = current
+            else:
+                diagnostics.extend(document.draft_diagnostics or document.current_diagnostics)
+        source = self.session.snapshot
+        return ProjectSnapshot(source.root, source.text, source.disk_hash, source.model, MappingProxyType(documents)), tuple(diagnostics)
+
+    def _start_pending_resource_validation(self):
+        if self._resource_validation_active is not None or self._resource_validation_closed:
+            return
+        request, self._resource_validation_pending = self._resource_validation_pending, None
+        if request is None or not self._resource_validation_is_current(request):
+            if request is not None:
+                self._log_resource_validation(request, "cancelled", "DATA_REFRESH_STALE")
+            return
+        self._resource_validation_active = request
+        self._resource_validation_pool.start(ResourceValidationTask(
+            self.controller.preview, request.request_id, request.prepared, self._resource_validation_signals,
+        ))
+
+    def _resource_validation_is_current(self, request):
+        return (self.session is request.session and self.session.snapshot.disk_hash == request.project_hash
+                and tuple((key, item.revision) for key, item in self.session.documents.items()) == request.revisions)
+
+    def _resource_validation_finished(self, result: ValidationFinished):
+        request = self._resource_validation_active
+        self._resource_validation_active = None
+        if request is not None and request.request_id == result.request_id:
+            self._finish_resource_validation(request, result)
+        self._start_pending_resource_validation()
+
+    def _finish_resource_validation(self, request, result):
+        if self._resource_validation_closed or not self._resource_validation_is_current(request):
+            return self._log_resource_validation(request, "cancelled", "DATA_REFRESH_STALE")
+        if result.error is not None:
+            diagnostics = self._resource_validation_error(result.error)
+        else:
+            diagnostics = self._accept_resource_validation(result)
+        if any(item.code == "DATA_REFRESH_STALE" for item in diagnostics):
+            return self._log_resource_validation(request, "cancelled", "DATA_REFRESH_STALE")
+        self._add_events((*request.draft_diagnostics, *diagnostics))
+        self._log_resource_validation(request, "failed" if diagnostics else "succeeded", diagnostics[0].code if diagnostics else None)
         for tab in self._tabs.values():
             self._refresh_preview(tab)
+
+    def _accept_resource_validation(self, result):
+        try:
+            return self.controller.preview.accept_validation(result.prepared, result.batch)
+        except ProjectError as exc:
+            return self._resource_validation_error(exc)
+
+    def _resource_validation_error(self, error):
+        if isinstance(error, ProjectError):
+            return getattr(error, "diagnostics", (error.diagnostic,))
+        incident = technical_log.log_exception("preview.validation", error, operation="preview", phase="validation")
+        return (Diagnostic("PREVIEW_ERROR", "", incident_id=incident, message_key="error.preview_failed"),)
+
+    @staticmethod
+    def _log_resource_validation(request, status, code=None):
+        technical_log.log_event(
+            "project.resource_validation", operation="preview", operation_id=request.request_id,
+            status=status, phase="validation", code=code,
+        )
+
+    def _cancel_resource_validation(self):
+        self._resource_validation_closed = True
+        self._resource_validation_pending = None
+        self._resource_validation_active = None
 
     def _refresh_resource_snapshot(self) -> bool:
         if self.session is None:
@@ -3844,6 +3964,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
             if had_pending_build and not self._preview_coordinator.closed:
                 self._resume_deferred_preview()
             return
+        self._cancel_resource_validation()
         self.ui_state.save(self)
         event.accept()
 

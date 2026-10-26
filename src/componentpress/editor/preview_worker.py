@@ -79,6 +79,28 @@ class PreviewFontReadTask(QRunnable):
             self.signals.finished.emit(FontReadSucceeded(self.request.identity, files))
 
 
+@dataclass(frozen=True)
+class ValidationFinished:
+    request_id: str
+    prepared: object
+    batch: object | None
+    error: Exception | None
+
+
+class ResourceValidationTask(QRunnable):
+    def __init__(self, service, request_id: str, prepared, signals: PreviewSignals):
+        super().__init__()
+        self.service, self.request_id, self.prepared, self.signals = service, request_id, prepared, signals
+
+    def run(self) -> None:
+        try:
+            batch = self.service.compute_validation(self.prepared)
+        except Exception as exc:
+            self.signals.finished.emit(ValidationFinished(self.request_id, self.prepared, None, exc))
+        else:
+            self.signals.finished.emit(ValidationFinished(self.request_id, self.prepared, batch, None))
+
+
 def _render_preview(request: PreviewRequest) -> tuple[QImage, tuple[ImageQuality, ...]]:
     loader = ProjectResourceLoader(request.snapshot.root)
     image = render_component_image(

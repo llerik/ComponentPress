@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict, deque
 from pathlib import Path
 from collections.abc import Callable
+from uuid import uuid4
 
-from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap
+from PySide6.QtCore import QRunnable, QSize, Qt, QThreadPool, QTimer, Signal, QObject
+from PySide6.QtGui import QColor, QFont, QIcon, QImage, QImageReader, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QColorDialog,
+    QApplication,
     QDialog,
     QDialogButtonBox,
+    QFrame,
     QFileDialog,
     QFormLayout,
     QHBoxLayout,
@@ -25,8 +29,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
-    QSpinBox,
-    QSplitter,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -34,6 +37,7 @@ from PySide6.QtWidgets import (
 from componentpress.i18n import tr
 from componentpress.i18n.diagnostics import format_diagnostic, format_project_error
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
+from componentpress.domain.project import IconDefinition
 from componentpress.resources.repository import ResourceRepository
 from componentpress.rendering.fonts import available_font_families
 from componentpress.editor.numeric import NumericSpinBox
@@ -138,6 +142,64 @@ class ImageKeyDialog(QDialog):
         self.accept()
 
 
+class _ElidedLabel(QLabel):
+    def setFullText(self, value: str) -> None:
+        self._full_text = value
+        self.setToolTip(value)
+        self._update_text()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_text()
+
+    def _update_text(self) -> None:
+        value = getattr(self, "_full_text", "")
+        QLabel.setText(self, self.fontMetrics().elidedText(value, Qt.TextElideMode.ElideMiddle, max(0, self.width() - 8)))
+
+
+class _ThumbnailSignals(QObject):
+    finished = Signal(object)
+
+
+class _ThumbnailTask(QRunnable):
+    def __init__(self, owner: str, relative: str, generation: int, signals: _ThumbnailSignals, path: Path):
+        super().__init__()
+        self.owner, self.relative, self.generation, self.signals, self.path = owner, relative, generation, signals, path
+
+    def run(self) -> None:
+        self.signals.finished.emit(_read_thumbnail(self.path, self.owner, self.relative, self.generation))
+
+
+class _ImageGrid(QListWidget):
+    def __init__(self):
+        super().__init__()
+        self._wheel_remainder = 0.0
+
+    def wheelEvent(self, event) -> None:
+        pixels = event.pixelDelta().y()
+        if pixels:
+            distance = pixels
+        else:
+            distance = event.angleDelta().y() * 0.5 + self._wheel_remainder
+            self._wheel_remainder = distance - int(distance)
+        self.verticalScrollBar().setValue(self.verticalScrollBar().value() - int(distance))
+        event.accept()
+
+
+def _read_thumbnail(path: Path, owner: str, relative: str, generation: int):
+    try:
+        reader = QImageReader(str(path))
+        reader.setAutoTransform(True)
+        dimensions = reader.size()
+        reader.setScaledSize(dimensions.scaled(QSize(112, 76), Qt.AspectRatioMode.KeepAspectRatio))
+        image = reader.read()
+        if image.isNull():
+            return owner, relative, generation, image, 0, 0, reader.errorString()
+        return owner, relative, generation, image, dimensions.width(), dimensions.height(), ""
+    except OSError as exc:
+        return owner, relative, generation, QImage(), 0, 0, type(exc).__name__
+
+
 class ImageManagerDialog(QDialog):
     folderImportRequested = Signal(object)
 
@@ -150,15 +212,22 @@ class ImageManagerDialog(QDialog):
         self.unregisterer = unregisterer
         self.key_creator, self.key_editor, self.key_remover = key_creator, key_editor, key_remover
         self.setWindowTitle(tr("ui.image_manager_title"))
+        self._records, self._items = {}, {}
+        self._thumbnails, self._dimensions, self._pending = OrderedDict(), {}, deque()
+        self._failed = set()
+        self._thumbnail_owner = uuid4().hex
+        self._inflight, self._generation, self._active_thumbnails, self._visible_count = {}, 0, 0, 0
+        self._placeholder = self._make_placeholder()
+        self._thumbnail_pool = QThreadPool.globalInstance()
+        self._thumbnail_signals = _ThumbnailSignals(QApplication.instance())
+        self._thumbnail_signals.finished.connect(self._thumbnail_finished, Qt.ConnectionType.QueuedConnection)
+        self._schedule_timer = QTimer(self)
+        self._schedule_timer.setSingleShot(True)
+        self._schedule_timer.timeout.connect(self._schedule_thumbnails)
         self.resize(900, 560)
         layout = QVBoxLayout(self)
-        self.splitter = QSplitter(Qt.Orientation.Horizontal)
-        self.browser = self._build_image_list()
-        self.details = self._build_details()
-        self.splitter.addWidget(self.browser)
-        self.splitter.addWidget(self.details)
-        self.splitter.setStretchFactor(0, 1)
-        layout.addWidget(self.splitter, 1)
+        layout.addWidget(self._build_image_list(), 1)
+        self._build_details(layout)
         self._build_actions(layout)
         self._connect_manager_signals()
         self.refresh()
@@ -195,7 +264,7 @@ class ImageManagerDialog(QDialog):
         self.image_count.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
     def _build_image_grid(self):
-        self.images = QListWidget()
+        self.images = _ImageGrid()
         self.images.setObjectName("projectImages")
         self.images.setViewMode(QListWidget.ViewMode.IconMode)
         self.images.setMovement(QListWidget.Movement.Static)
@@ -204,51 +273,58 @@ class ImageManagerDialog(QDialog):
         self.images.setIconSize(QSize(96, 64))
         self.images.setGridSize(QSize(154, 126))
         self.images.setWordWrap(True)
+        self.images.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
+        self.images.verticalScrollBar().setSingleStep(20)
+        self.images.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.empty_state = QLabel()
         self.empty_state.setObjectName("imageSearchEmpty")
         self.empty_state.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-    def _build_details(self):
-        self.details = QWidget()
+    def _build_details(self, layout):
+        self.details = QFrame()
         self.details.setObjectName("imageDetails")
-        self.details.setMinimumWidth(0)
-        self.details.setMaximumWidth(0)
         details_layout = QVBoxLayout(self.details)
-        self.properties = QLabel()
-        self.properties.setObjectName("imageProperties")
-        self._build_key_controls(details_layout)
-        return self.details
-
-    def _build_key_controls(self, layout):
-        self._build_primary_key_controls(layout)
-        self._build_alias_key_controls(layout)
+        details_layout.setContentsMargins(8, 4, 8, 4)
+        self._build_primary_key_controls(details_layout)
+        self._build_alias_key_controls(details_layout)
+        self.details.setFixedHeight(self.details.sizeHint().height())
+        layout.addWidget(self.details)
 
     def _build_primary_key_controls(self, layout):
+        self._build_image_identity_row(layout)
+        self._build_primary_key_row(layout)
+
+    def _build_image_identity_row(self, layout):
+        file_row, self.key_row = QHBoxLayout(), QHBoxLayout()
+        self.properties = _ElidedLabel()
+        self.properties.setObjectName("imageProperties")
+        self.properties.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.dimensions = QLabel()
+        self.dimensions.setObjectName("imageDimensions")
         self.copy_name_button = QPushButton(tr("ui.image_copy_name"))
+        self.copy_name_button.setObjectName("imageCopyName")
+        file_row.addWidget(self.properties, 1)
+        file_row.addWidget(self.dimensions)
+        file_row.addWidget(self.copy_name_button)
+        layout.addLayout(file_row)
+
+    def _build_primary_key_row(self, layout):
         self.key_name = QLineEdit()
         self.key_name.setObjectName("imageKeyName")
         self.key_name.setReadOnly(True)
-        layout.addWidget(self.properties)
-        layout.addWidget(self.copy_name_button)
-        layout.addWidget(QLabel(tr("ui.image_primary_key")))
-        key_row = QHBoxLayout()
-        key_row.addWidget(self.key_name, 1)
+        self.key_row.addWidget(self.key_name, 1)
         self.copy_key_button = QPushButton(tr("ui.image_key_copy"))
-        self.copy_key_button.setToolTip(tr("ui.image_key_copy"))
-        key_row.addWidget(self.copy_key_button)
-        layout.addLayout(key_row)
+        self.key_row.addWidget(self.copy_key_button)
+        self.primary_key_button = QPushButton()
+        self.primary_key_button.setObjectName("imagePrimaryKeyAction")
+        self.key_row.addWidget(self.primary_key_button)
+        layout.addLayout(self.key_row)
 
     def _build_alias_key_controls(self, layout):
-        self.keys = QListWidget()
-        self.keys.setObjectName("imageKeys")
-        self.keys.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.aliases_label = QLabel(tr("ui.image_key_aliases"))
-        self.add_key_button = QPushButton(tr("ui.image_key_add"))
-        self.rename_key_button = QPushButton(tr("ui.image_key_rename"))
-        layout.addWidget(self.aliases_label)
-        layout.addWidget(self.keys, 1)
-        layout.addWidget(self.add_key_button)
-        layout.addWidget(self.rename_key_button)
+        self.keys = None
+        self.aliases_button = QPushButton(tr("ui.image_key_aliases_open"))
+        self.aliases_button.setObjectName("imageKeyAliases")
+        self.key_row.addWidget(self.aliases_button)
 
     def _build_actions(self, layout):
         self.import_progress = QLabel()
@@ -263,70 +339,107 @@ class ImageManagerDialog(QDialog):
         layout.addLayout(actions)
 
     def _connect_manager_signals(self):
-        self._animation = QPropertyAnimation(self.details, b"maximumWidth", self)
-        self._animation.setDuration(180)
-        self._animation.setEasingCurve(QEasingCurve.Type.OutCubic)
-        self._animation.finished.connect(self._details_animation_finished)
         self.images.itemSelectionChanged.connect(self._selection_changed)
-        self.search.textChanged.connect(lambda _text: self.refresh())
-        self.filter.currentIndexChanged.connect(lambda _index: self.refresh())
+        self.search.textChanged.connect(self._filter_changed)
+        self.filter.currentIndexChanged.connect(self._filter_changed)
+        self.images.verticalScrollBar().valueChanged.connect(self._queue_thumbnails)
+        self.images.horizontalScrollBar().valueChanged.connect(self._queue_thumbnails)
         self.images.itemDoubleClicked.connect(lambda _item: self._select_image(self.images.currentItem()))
         self.add_button.clicked.connect(self._add_image)
         self.folder_button.clicked.connect(self._import_folder)
         self.remove_button.clicked.connect(self._remove_image)
-        self.add_key_button.clicked.connect(self._save_key)
-        self.keys.itemDoubleClicked.connect(self._edit_key)
-        self.keys.customContextMenuRequested.connect(self._key_context_menu)
+        self.primary_key_button.clicked.connect(self._edit_selected_primary_key)
+        self.aliases_button.clicked.connect(self._show_aliases)
         self.copy_name_button.clicked.connect(self._copy_name)
         self.copy_key_button.clicked.connect(self._copy_key)
-        self.rename_key_button.clicked.connect(self._rename_primary_key)
-        self.refresh()
+        self._apply_filter()
 
-    def refresh(self, project=None) -> None:
-        selected = next((image.data(Qt.ItemDataRole.UserRole) for image in self.images.selectedItems()), None)
-        scroll_position = self.images.verticalScrollBar().value()
+    def _filter_changed(self, _value=None):
+        selected, anchor, row = self._selection_anchor()
+        self._apply_filter(selected, anchor, row, preserve=True)
+
+    def refresh(self, project=None, *, keep_neighbor=False) -> None:
+        selected, anchor, row = self._selection_anchor()
         if project is not None:
             self.project = project
-        self.remove_button.setEnabled(False)
-        self.images.clear()
-        for relative in self.project.images:
-            self._add_image_item(relative, selected)
-        self._update_image_browser_state()
-        self.images.verticalScrollBar().setValue(scroll_position)
-        self._selection_changed()
+        self._index_project_images()
+        self._sync_image_items()
+        self._apply_filter(selected if keep_neighbor else None, anchor, row if keep_neighbor else None, preserve=True)
 
-    def _add_image_item(self, relative: str, selected: str | None) -> None:
-        path = self.root / relative
-        pixmap = QPixmap(str(path))
-        names = sorted(name for name, definition in self.project.icons.items() if definition.path == relative)
-        if not self._matches_filter(relative, names):
-            return
-        key_label = "{" + names[0] + "}" if names else tr("ui.image_unkeyed")
-        item = QListWidgetItem(f"{path.name}\n{key_label}")
-        item.setData(Qt.ItemDataRole.UserRole, relative)
-        if not pixmap.isNull():
-            item.setIcon(QIcon(self._preview_pixmap(pixmap)))
-            item.setToolTip(tr("ui.image_dimensions", width=pixmap.width(), height=pixmap.height()))
-        else:
-            item.setToolTip(tr("ui.image_manager_read_error"))
-        self.images.addItem(item)
-        if relative == selected:
-            item.setSelected(True)
-            self.images.setCurrentItem(item)
+    def _selection_anchor(self):
+        item = self.images.currentItem()
+        selected = item.data(Qt.ItemDataRole.UserRole) if item is not None and item.isSelected() else None
+        row = self.images.currentRow()
+        visible_row = sum(not self.images.item(index).isHidden() for index in range(row))
+        anchor = self._first_visible_path()
+        offset = self.images.visualItemRect(self._items[anchor]).top() if anchor is not None else 0
+        return (selected, (anchor, offset), visible_row)
+
+    def _first_visible_path(self):
+        return next((self.images.item(row).data(Qt.ItemDataRole.UserRole)
+                     for row in range(self.images.count())
+                     if not self.images.item(row).isHidden() and self.images.visualItemRect(self.images.item(row)).intersects(self.images.viewport().rect())), None)
+
+    def _index_project_images(self):
+        previous = self._records
+        self._records = {relative: [Path(relative).name, []] for relative in self.project.images}
+        for name, definition in self.project.icons.items():
+            if definition.path in self._records:
+                self._records[definition.path][1].append(name)
+        for record in self._records.values():
+            record[1].sort(key=str.casefold)
+        self._changed_records = {relative for relative, record in self._records.items()
+                                 if previous.get(relative) != record}
+
+    def _sync_image_items(self):
+        if set(self._items) - self._records.keys():
+            self._remove_missing_items()
+        for relative in self.project.images:
+            if relative not in self._items or relative in self._changed_records:
+                self._sync_image_item(relative)
+
+    def _remove_missing_items(self):
+        self._generation += 1
+        self._inflight.clear()
+        self._pending.clear()
+        for relative in self._items.keys() - self._records.keys():
+            self.images.takeItem(self.images.row(self._items.pop(relative)))
+            self._thumbnails.pop(relative, None)
+            self._dimensions.pop(relative, None)
+            self._failed.discard(relative)
+        self._pending = deque(item for item in self._pending if item in self._records)
+
+    def _sync_image_item(self, relative):
+        item = self._items.get(relative)
+        if item is None:
+            item = QListWidgetItem()
+            item.setData(Qt.ItemDataRole.UserRole, relative)
+            item.setIcon(QIcon(self._placeholder))
+            item.setSizeHint(QSize(154, 126))
+            self.images.addItem(item)
+            self._items[relative] = item
+        self._update_image_item(relative, item)
+
+    def _update_image_item(self, relative, item):
+        filename, names = self._records[relative]
+        label = "{" + names[0] + "}" if names else tr("ui.image_unkeyed")
+        item.setText(f"{filename}\n{label}")
+        item.setToolTip(self._item_tooltip(relative))
+        item.setHidden(not self._matches_filter(relative, names))
+        if relative in self._thumbnails:
+            item.setIcon(QIcon(self._thumbnails[relative]))
+
+    def _item_tooltip(self, relative):
+        size = self._dimensions.get(relative)
+        return (tr("ui.image_dimensions", width=size[0], height=size[1]) if size else
+                tr("ui.image_manager_read_error") if relative in self._failed else self._records[relative][0])
 
     def _update_image_browser_state(self) -> None:
-        self.image_count.setText(tr("ui.image_count", count=self.images.count()))
-        has_items = self.images.count() > 0
+        self.image_count.setText(tr("ui.image_count", count=self._visible_count))
+        has_items = self._visible_count > 0
         self.images.setVisible(has_items)
         self.empty_state.setText(tr("ui.image_search_empty" if self.project.images else "ui.image_manager_empty"))
         self.empty_state.setVisible(not has_items)
-
-    def _matches_filter(self, relative: str, names: list[str]) -> bool:
-        filter_mode = self.filter.currentData()
-        if filter_mode == "keyed" and not names or filter_mode == "unkeyed" and names:
-            return False
-        query = self.search.text().casefold().strip().strip("{} ")
-        return not query or query in Path(relative).name.casefold() or any(query in name.casefold() for name in names)
 
     @staticmethod
     def _preview_pixmap(source: QPixmap) -> QPixmap:
@@ -344,6 +457,70 @@ class ImageManagerDialog(QDialog):
         painter.end()
         return preview
 
+    @staticmethod
+    def _make_placeholder():
+        pixmap = QPixmap(112, 76)
+        pixmap.fill(QColor("#E6E8EB"))
+        return pixmap
+
+    def _apply_filter(self, selected=None, anchor=None, old_row=None, *, preserve=False) -> None:
+        query = self.search.text().casefold().strip().strip("{} ")
+        self._visible_count = self._filter_items(query)
+        self._update_image_browser_state()
+        if not preserve:
+            self.images.verticalScrollBar().setValue(0)
+        self._restore_selection(selected, anchor, old_row)
+        self._queue_thumbnails()
+
+    def _filter_items(self, query):
+        visible = 0
+        self.images.setUpdatesEnabled(False)
+        try:
+            for relative, item in self._items.items():
+                shown = self._matches_filter(relative, self._records[relative][1], query)
+                if item.isHidden() != (not shown):
+                    item.setHidden(not shown)
+                visible += shown
+        finally:
+            self.images.setUpdatesEnabled(True)
+        return visible
+
+    def _matches_filter(self, relative, names, query=None):
+        mode = self.filter.currentData()
+        if (mode == "keyed" and not names) or (mode == "unkeyed" and names):
+            return False
+        query = query if query is not None else self.search.text().casefold().strip().strip("{} ")
+        return not query or query in Path(relative).name.casefold() or any(query in name.casefold() for name in names)
+
+    def _restore_selection(self, selected, anchor, old_row):
+        item = self._items.get(selected)
+        if item is not None and not item.isHidden():
+            if selected is not None:
+                self.images.setCurrentItem(item)
+            elif not item.isSelected():
+                self._clear_image_selection()
+        elif old_row is not None and selected:
+            self._select_neighbor(old_row)
+        else:
+            self.images.clearSelection()
+            self._clear_image_selection()
+        path, original_offset = anchor or (None, 0)
+        if path in self._items and not self._items[path].isHidden():
+            offset = self.images.visualItemRect(self._items[path]).top()
+            self.images.verticalScrollBar().setValue(self.images.verticalScrollBar().value() + offset - original_offset)
+
+    def _select_neighbor(self, old_row):
+        items = [self.images.item(row) for row in range(self.images.count()) if not self.images.item(row).isHidden()]
+        if items:
+            self.images.setCurrentItem(items[min(old_row, len(items) - 1)])
+        else:
+            self.images.setCurrentItem(None)
+            self._clear_image_selection()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._queue_thumbnails()
+
     def _selection_changed(self) -> None:
         selected = self.images.selectedItems()
         self._select_image(selected[0] if selected else None)
@@ -355,56 +532,141 @@ class ImageManagerDialog(QDialog):
         self._show_image_details(item.data(Qt.ItemDataRole.UserRole))
 
     def _clear_image_selection(self):
-        self.keys.clear()
+        self.properties.setFullText(tr("ui.image_no_selection"))
+        self.dimensions.clear()
         self.key_name.clear()
-        self.aliases_label.hide()
+        self.aliases_button.setEnabled(False)
+        self.copy_name_button.setEnabled(False)
         self.copy_key_button.setEnabled(False)
-        self.add_key_button.setEnabled(False)
-        self.rename_key_button.setEnabled(False)
+        self.primary_key_button.setEnabled(False)
         self.remove_button.setEnabled(False)
-        self._slide_details(False)
 
     def _show_image_details(self, relative):
         path = self.root / relative
-        pixmap = QPixmap(str(path))
-        self.properties.setText(
-            tr("ui.image_properties", filename=path.name,
-               dimensions=tr("ui.image_dimensions", width=pixmap.width(), height=pixmap.height())
-               if not pixmap.isNull() else tr("ui.image_manager_read_error"))
-        )
-        self.keys.clear()
-        names = sorted(name for name, definition in self.project.icons.items() if definition.path == relative)
-        self._set_primary_key(names)
-        self.aliases_label.setVisible(bool(names[1:]))
-        self.keys.setVisible(bool(names[1:]))
-        self.copy_key_button.setEnabled(bool(names))
-        self.add_key_button.setVisible(not names)
-        self.rename_key_button.setVisible(bool(names))
-        self.rename_key_button.setEnabled(bool(names))
-        self.add_key_button.setEnabled(not pixmap.isNull())
-        self.remove_button.setEnabled(True)
-        self._slide_details(True)
-
-    def _set_primary_key(self, names):
+        names = self._records[relative][1]
+        self.properties.setFullText(path.name)
+        self._show_dimensions(relative)
         self.key_name.setText(names[0] if names else "")
+        self.copy_name_button.setEnabled(True)
+        self.copy_key_button.setEnabled(bool(names))
+        self.primary_key_button.setText(tr("ui.image_key_rename" if names else "ui.image_key_add"))
+        self.primary_key_button.setEnabled(relative in self._dimensions and relative not in self._failed)
+        self.aliases_button.setEnabled(len(names) > 1)
+        self.remove_button.setEnabled(True)
+        if self.keys is not None:
+            self._fill_aliases(names)
+
+    def _fill_aliases(self, names):
+        self.keys.clear()
         for name in names[1:]:
             key_item = QListWidgetItem(name)
             key_item.setData(Qt.ItemDataRole.UserRole, name)
             self.keys.addItem(key_item)
 
-    def _slide_details(self, visible: bool) -> None:
-        self._animation.stop()
-        start = self.details.maximumWidth()
-        end = min(420, max(285, self.width() // 3)) if visible else 0
-        if visible:
-            self.details.show()
-        self._animation.setStartValue(start)
-        self._animation.setEndValue(end)
-        self._animation.start()
+    def _show_dimensions(self, relative):
+        size = self._dimensions.get(relative)
+        message = tr("ui.image_manager_read_error") if relative in self._failed else tr("ui.image_loading")
+        self.dimensions.setText(tr("ui.image_dimensions", width=size[0], height=size[1]) if size else message)
+        self.primary_key_button.setEnabled(size is not None and relative not in self._failed)
 
-    def _details_animation_finished(self) -> None:
-        if self.details.maximumWidth() == 0:
-            self.details.hide()
+    def _edit_selected_primary_key(self):
+        item = self.images.currentItem()
+        if item is not None:
+            relative = item.data(Qt.ItemDataRole.UserRole)
+            self._edit_primary_key(relative, editing=bool(self._records[relative][1]))
+
+    def _show_aliases(self):
+        relative = self._selected_relative()
+        if relative is not None and len(self._records[relative][1]) > 1:
+            self._open_alias_dialog(self._records[relative][1])
+
+    def _open_alias_dialog(self, names):
+        dialog = QDialog(self)
+        dialog.setWindowTitle(tr("ui.image_key_aliases"))
+        layout = QVBoxLayout(dialog)
+        self.keys = QListWidget(dialog)
+        self.keys.setObjectName("imageKeys")
+        self.keys.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self._fill_aliases(names)
+        layout.addWidget(self.keys)
+        self.keys.itemDoubleClicked.connect(self._edit_key)
+        self.keys.customContextMenuRequested.connect(self._key_context_menu)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, parent=dialog)
+        buttons.rejected.connect(dialog.accept)
+        layout.addWidget(buttons)
+        dialog.exec()
+        self.keys = None
+
+    def _selected_relative(self):
+        item = self.images.currentItem()
+        return item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+
+    def _queue_thumbnails(self, _value=None):
+        if not self._schedule_timer.isActive():
+            self._schedule_timer.start(35)
+
+    def _schedule_thumbnails(self):
+        visible = self._visible_image_paths()
+        self._pending = deque(path for path in visible
+                              if self._inflight.get(path) != self._generation
+                              and path not in self._thumbnails and path not in self._failed)
+        self._start_thumbnail_tasks()
+
+    def _visible_image_paths(self):
+        rect, grid = self.images.viewport().rect(), self.images.gridSize()
+        return tuple(dict.fromkeys(item.data(Qt.ItemDataRole.UserRole)
+                                   for y in range(rect.top(), rect.bottom() + grid.height() * 2, grid.height())
+                                   for x in range(0, rect.width(), grid.width())
+                                   if (item := self.images.itemAt(x, y)) is not None and not item.isHidden()))
+
+    def _start_thumbnail_tasks(self):
+        while self._pending and self._active_thumbnails < 2:
+            relative = self._pending.popleft()
+            if relative not in self._records or self._inflight.get(relative) == self._generation:
+                continue
+            self._start_thumbnail_task(relative)
+
+    def _start_thumbnail_task(self, relative):
+        self._inflight[relative] = self._generation
+        self._active_thumbnails += 1
+        self._thumbnail_pool.start(_ThumbnailTask(
+            self._thumbnail_owner, relative, self._generation, self._thumbnail_signals, self.root / relative,
+        ))
+
+    def _thumbnail_finished(self, result):
+        owner, relative, generation, image, width, height, error = result
+        if owner != self._thumbnail_owner:
+            return
+        self._active_thumbnails -= 1
+        if self._inflight.get(relative) == generation:
+            self._inflight.pop(relative)
+        if generation != self._generation or relative not in self._records:
+            self._start_thumbnail_tasks()
+            return
+        self._finish_thumbnail(relative, image, width, height, error)
+        self._start_thumbnail_tasks()
+
+    def _finish_thumbnail(self, relative, image, width, height, error):
+        if image.isNull():
+            self._failed.add(relative)
+            self._items[relative].setToolTip(tr("ui.image_manager_read_error"))
+            return
+        preview = self._preview_pixmap(QPixmap.fromImage(image))
+        self._dimensions[relative] = (width, height)
+        self._cache_thumbnail(relative, preview)
+        self._items[relative].setIcon(QIcon(preview))
+        self._items[relative].setToolTip(self._item_tooltip(relative))
+        if self._selected_relative() == relative:
+            self._show_dimensions(relative)
+
+    def _cache_thumbnail(self, relative, preview):
+        self._thumbnails[relative] = preview
+        self._thumbnails.move_to_end(relative)
+        if len(self._thumbnails) > 128:
+            expired, _pixmap = self._thumbnails.popitem(last=False)
+            item = self._items.get(expired)
+            if item is not None and not self.images.visualItemRect(item).intersects(self.images.viewport().rect()):
+                item.setIcon(QIcon(self._placeholder))
 
     def _copy_name(self) -> None:
         selected = self.images.selectedItems()
@@ -432,10 +694,9 @@ class ImageManagerDialog(QDialog):
             self._edit_primary_key(selected[0].data(Qt.ItemDataRole.UserRole), editing=True)
 
     def _edit_primary_key(self, relative, *, editing):
-        pixmap = QPixmap(str(self.root / relative))
-        if pixmap.isNull():
+        if relative not in self._dimensions or relative in self._failed:
             return
-        names = sorted(name for name, definition in self.project.icons.items() if definition.path == relative)
+        names = self._records[relative][1]
         original = self.key_name.text() if editing else ""
         dialog = ImageKeyDialog(
             Path(relative).stem if not names else original, self, editing=editing,
@@ -448,15 +709,24 @@ class ImageManagerDialog(QDialog):
     def _save_primary_key(self, relative, dialog, original, editing) -> bool:
         try:
             if editing:
-                self.key_editor(original, dialog.name.text())
+                project = self.key_editor(original, dialog.name.text())
+                self._update_local_key(original, dialog.name.text(), relative, project)
             else:
-                self.key_creator(dialog.name.text(), relative)
-            self.refresh()
+                project = self.key_creator(dialog.name.text(), relative)
+                self._update_local_key(None, dialog.name.text(), relative, project)
+            self.refresh(keep_neighbor=True)
             return True
         except Exception as exc:
             title = "ui.image_key_edit_title" if editing else "ui.image_key_add_title"
             QMessageBox.warning(self, tr(title), format_error(exc))
             return False
+
+    def _update_local_key(self, original, name, relative, project):
+        icons = dict(self.project.icons)
+        if original is not None:
+            icons.pop(original, None)
+        icons[name] = project.icons[name] if project is not None else IconDefinition(path=relative)
+        self.project = project or self.project.model_copy(update={"icons": icons})
 
     def _edit_key(self, item) -> None:
         original_name = item.data(Qt.ItemDataRole.UserRole)
@@ -470,10 +740,17 @@ class ImageManagerDialog(QDialog):
         while dialog.exec() == QDialog.DialogCode.Accepted:
             try:
                 self.key_editor(original_name, dialog.name.text())
-                self.refresh()
+                self._rename_alias_locally(original_name, dialog.name.text(), definition.path)
+                self.refresh(keep_neighbor=True)
                 return
             except Exception as exc:
                 QMessageBox.warning(self, tr("ui.image_key_edit_title"), format_error(exc))
+
+    def _rename_alias_locally(self, original, name, relative):
+        icons = dict(self.project.icons)
+        icons.pop(original, None)
+        icons[name] = IconDefinition(path=relative)
+        self.project = self.project.model_copy(update={"icons": icons})
 
     def _key_context_menu(self, position) -> None:
         item = self.keys.itemAt(position)
@@ -504,7 +781,10 @@ class ImageManagerDialog(QDialog):
             return
         try:
             self.key_remover(name)
-            self.refresh()
+            self.project = self.project.model_copy(update={"icons": {
+                key: icon for key, icon in self.project.icons.items() if key != name
+            }})
+            self.refresh(keep_neighbor=True)
         except Exception as exc:
             QMessageBox.warning(self, tr("ui.image_key_remove_title"), format_error(exc))
 

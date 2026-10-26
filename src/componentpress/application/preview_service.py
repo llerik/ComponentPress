@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from collections.abc import Callable
+from copy import copy
 from uuid import uuid4
 
 from componentpress.application.contracts import (
@@ -68,6 +69,17 @@ class _ValidationBatch:
     failures: dict[CacheKey, _ValidationFailure] = field(default_factory=dict)
     diagnostics: list[Diagnostic] = field(default_factory=list)
     checked_ids: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class _PreparedValidation:
+    snapshot: ProjectSnapshot
+    plan: _ValidationPlan | None
+    force_read: bool
+    manual: bool
+    overrides: dict[str, ComponentDefinition] | None
+    evaluator: PreviewService | None
+    diagnostics: tuple[Diagnostic, ...] = ()
 
 
 def _node_signature(nodes: tuple[object, ...]) -> tuple[object, ...]:
@@ -299,20 +311,61 @@ class PreviewService:
         component_overrides: dict[str, ComponentDefinition] | None = None,
         _request_ids: dict[str, int] | None = None,
     ) -> tuple[Diagnostic, ...]:
+        prepared = self.prepare_validation(snapshot, force_read, manual, component_ids, component_overrides, _request_ids)
+        if prepared.diagnostics:
+            return prepared.diagnostics
+        return self.accept_validation(prepared, self.compute_validation(prepared))
+
+    def prepare_validation(
+        self, snapshot, force_read=False, manual=True, component_ids=None, overrides=None, request_ids=None,
+    ) -> _PreparedValidation:
         invalid = self._document_diagnostics(snapshot, component_ids)
         if invalid:
-            return invalid
-        operation_id = uuid4().hex
+            return _PreparedValidation(snapshot, None, force_read, manual, overrides, None, invalid)
         plan, diagnostic = self._validation_plan(
-            snapshot, component_ids=component_ids, component_overrides=component_overrides,
-            operation_id=operation_id, request_ids=_request_ids,
+            snapshot, component_ids=component_ids, component_overrides=overrides,
+            operation_id=uuid4().hex, request_ids=request_ids,
         )
-        if diagnostic is not None or plan is None:
-            if plan is not None:
-                self._log_validation(plan, "cancelled" if diagnostic.code == "DATA_REFRESH_STALE" else "failed", diagnostic.code)
-            assert diagnostic is not None
-            return (diagnostic,)
-        return self._validate_plan(snapshot, plan, force_read, manual, component_overrides)
+        if plan is None or diagnostic is not None:
+            return self._failed_validation(snapshot, plan, force_read, manual, overrides, diagnostic)
+        return self._ready_validation(snapshot, plan, force_read, manual, overrides)
+
+    def _failed_validation(self, snapshot, plan, force_read, manual, overrides, diagnostic):
+        assert diagnostic is not None
+        if plan is not None:
+            self._log_validation(plan, "cancelled" if diagnostic.code == "DATA_REFRESH_STALE" else "failed", diagnostic.code)
+        return _PreparedValidation(snapshot, plan, force_read, manual, overrides, None, (diagnostic,))
+
+    def _ready_validation(self, snapshot, plan, force_read, manual, overrides):
+        evaluator = copy(self)
+        for key in ("_data", "_validated_models", "_failures", "_fingerprints", "_persisted_validation", "_requested"):
+            setattr(evaluator, key, getattr(self, key).copy())
+        return _PreparedValidation(snapshot, plan, force_read, manual, overrides, evaluator)
+
+    @staticmethod
+    def compute_validation(prepared):
+        assert prepared.evaluator is not None and prepared.plan is not None
+        return prepared.evaluator._compute_validation(prepared)
+
+    def _compute_validation(self, prepared):
+        try:
+            return prepared.evaluator._stage_validation(
+                prepared.snapshot, prepared.plan, prepared.force_read, prepared.manual, prepared.overrides,
+            )
+        except ProjectError as exc:
+            self._log_validation(prepared.plan, "failed", exc.diagnostic.code)
+            raise
+        except Exception:
+            self._log_validation(prepared.plan, "failed", "PREVIEW_ERROR")
+            raise
+
+    def accept_validation(self, prepared, batch):
+        if prepared.diagnostics:
+            return prepared.diagnostics
+        if self._stale_request(prepared.plan):
+            self._log_validation(prepared.plan, "cancelled", "DATA_REFRESH_STALE")
+            return (self._stale_diagnostic(prepared.plan.root),)
+        return self._finish_validation(prepared.snapshot, prepared.plan, batch)
 
     @staticmethod
     def _document_diagnostics(snapshot, component_ids):
@@ -320,17 +373,6 @@ class PreviewService:
         return tuple(diagnostic for key in requested
                      if (document := snapshot.documents.get(key)) is not None
                      for diagnostic in document.diagnostics)
-
-    def _validate_plan(self, snapshot, plan, force_read, manual, component_overrides):
-        try:
-            batch = self._stage_validation(snapshot, plan, force_read, manual, component_overrides)
-        except ProjectError as exc:
-            self._log_validation(plan, "failed", exc.diagnostic.code)
-            raise
-        except Exception:
-            self._log_validation(plan, "failed", "PREVIEW_ERROR")
-            raise
-        return self._finish_validation(snapshot, plan, batch)
 
     def _finish_validation(self, snapshot, plan, batch):
         stale = self._checked_stale_source(plan)

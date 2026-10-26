@@ -147,13 +147,37 @@ def test_canvas_rulers_track_zoom_scroll_and_cursor(qtbot):
     assert canvas.vertical_ruler.cursor_mm == pytest.approx(point.y() / canvas._world_per_mm_y)
 
 
-def test_resource_validation_refresh_keeps_component_preview(make_editor):
+def test_resource_validation_refresh_keeps_component_preview(make_editor, qtbot):
     window, _root, errors = make_editor()
     tab = window.active_tab
     assert tab.canvas._pixmap_item is not None
     window._resource_images_changed()
+    qtbot.waitUntil(lambda: window._resource_validation_active is None, timeout=15000)
     assert tab.canvas._pixmap_item is not None
     assert not errors
+
+
+def test_resource_validation_snapshot_uses_valid_draft_and_retains_invalid_draft(make_editor):
+    window, _root, _errors = make_editor()
+    document = window.session.documents["regression"]
+    original_text = document.current_text
+    draft = document.committed.model.model_copy(update={"name": "Uncommitted title"})
+    valid_snapshot = DocumentSnapshot(document.committed.path, original_text + "\n", "", draft)
+    document.set_draft(valid_snapshot.text, (), valid_snapshot)
+
+    snapshot, diagnostics = window._snapshot_for_resource_validation()
+
+    assert snapshot.documents["regression"] is valid_snapshot
+    assert not diagnostics
+    assert document.current_text == valid_snapshot.text
+
+    invalid = Diagnostic("YAML_SYNTAX", "", document.committed.path)
+    document.set_draft("not: [valid", (invalid,), None)
+    snapshot, diagnostics = window._snapshot_for_resource_validation()
+
+    assert "regression" not in snapshot.documents
+    assert diagnostics == (invalid,)
+    assert document.current_text == "not: [valid"
 
 
 def test_canvas_hover_cursor_matches_resize_handle_and_move(make_editor, qtbot):

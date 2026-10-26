@@ -80,9 +80,20 @@ def _run_dialog_build_smoke(window: MainWindow):
             return None, opened
         next(action for action in dialog.action_button.menu().actions() if action.data() == "folder").trigger()
         dialog.start_button.click()
-        return _wait_for_dialog_build(window), opened
+        result = _wait_for_dialog_build(window)
+        _wait_for_build_open(result, opened)
+        return result, opened
     finally:
         PlatformServices.open_path = original
+
+
+def _wait_for_build_open(result, opened):
+    if result is None or result.status != "succeeded":
+        return
+    for _ in range(200):
+        if opened:
+            return
+        QTest.qWait(10)
 
 
 def _wait_for_dialog_build(window: MainWindow):

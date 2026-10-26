@@ -3,9 +3,9 @@ from types import SimpleNamespace
 import shutil
 
 import pytest
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QDialog
+from PySide6.QtCore import QPoint, QPointF, Qt
+from PySide6.QtGui import QImage, QPixmap, QWheelEvent
+from PySide6.QtWidgets import QApplication, QDialog, QListWidget
 
 from componentpress.editor import dialogs
 from componentpress.editor import main_window
@@ -101,25 +101,29 @@ def test_image_manager_reveals_properties_and_keys_for_selected_tile(tmp_path: P
     manager = dialogs.ImageManagerDialog(root, project, lambda *_: "", lambda *_: None, lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
     assert manager.images.count() == 1
+    original_height = manager.details.height()
+    manager.show()
     manager.images.setCurrentRow(0)
     assert manager.key_name.text() == "image_2"
     assert manager.key_name.isReadOnly()
-    assert manager.keys.count() == 0
-    assert manager.add_key_button.text() == "Добавить ключ"
-    qtbot.waitUntil(lambda: manager.details.maximumWidth() > 0, timeout=1000)
-    assert "8 × 8 px" in manager.properties.text()
+    assert manager.keys is None
+    assert manager.primary_key_button.text() == "Переименовать ключ…"
+    qtbot.waitUntil(lambda: manager.dimensions.text() == "8 × 8 px", timeout=3000)
+    assert manager.dimensions.text() == "8 × 8 px"
 
     manager.images.clearSelection()
-    qtbot.waitUntil(lambda: manager.details.maximumWidth() == 0, timeout=1000)
-    assert manager.keys.count() == 0
+    assert manager.details.height() == original_height
+    assert manager.key_name.text() == ""
     manager.refresh()
     assert not manager.images.selectedItems()
-    assert manager.details.maximumWidth() == 0
+    assert manager.details.height() == original_height
     manager.images.setCurrentRow(0)
-    qtbot.waitUntil(lambda: manager.details.maximumWidth() > 0, timeout=1000)
+    assert manager.key_name.text() == "image_2"
+    assert manager.images.verticalScrollMode() == QListWidget.ScrollMode.ScrollPerPixel
+    assert manager.images.verticalScrollBar().singleStep() == 20
 
 
-def test_image_manager_searches_files_and_keys_and_hides_filtered_selection(tmp_path: Path, qtbot) -> None:
+def test_image_manager_searches_files_and_keys_without_reloading_tiles(tmp_path: Path, qtbot, monkeypatch) -> None:
     root = tmp_path / "project"
     image_dir = root / "assets" / "images"
     image_dir.mkdir(parents=True)
@@ -135,23 +139,35 @@ def test_image_manager_searches_files_and_keys_and_hides_filtered_selection(tmp_
             "old_card_face": IconDefinition(path="assets/images/card.png"),
         },
     )
+    decoded = []
+    read_thumbnail = dialogs._read_thumbnail
+    monkeypatch.setattr(dialogs, "_read_thumbnail", lambda *args: decoded.append(args[0]) or read_thumbnail(*args))
     manager = dialogs.ImageManagerDialog(root, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
+    manager.show()
     manager.images.setCurrentRow(0)
+    qtbot.waitUntil(lambda: manager.primary_key_button.isEnabled(), timeout=3000)
+    qtbot.waitUntil(lambda: len(manager._thumbnails) == 2, timeout=3000)
+    item_identity = {path: id(item) for path, item in manager._items.items()}
+    decoded_count = len(decoded)
     assert manager.images.currentItem().text().endswith("{card_face}")
     manager.search.setText("{old_card}")
-    assert manager.images.count() == 1
-    assert manager.images.item(0).data(Qt.ItemDataRole.UserRole) == "assets/images/card.png"
+    assert manager._visible_count == 1
+    assert {path: id(item) for path, item in manager._items.items()} == item_identity
+    assert len(decoded) == decoded_count
+    assert not manager._items["assets/images/card.png"].isHidden()
+    assert manager._items["assets/images/marker.png"].isHidden()
     manager.search.setText("missing")
-    assert manager.images.count() == 0
+    assert manager._visible_count == 0
     assert manager.empty_state.text() == "Изображения не найдены"
     assert manager.key_name.text() == ""
     manager.search.clear()
     manager.filter.setCurrentIndex(manager.filter.findData("unkeyed"))
-    assert manager.images.count() == 1
-    assert manager.images.item(0).data(Qt.ItemDataRole.UserRole) == "assets/images/marker.png"
-    assert manager.images.item(0).text().endswith("Без ключа")
+    assert manager._visible_count == 1
+    assert not manager._items["assets/images/marker.png"].isHidden()
+    assert manager._items["assets/images/marker.png"].text().endswith("Без ключа")
+    assert len(decoded) == decoded_count
 
 
 def test_image_thumbnail_preview_preserves_transparency_on_checkerboard(qtbot) -> None:
@@ -161,6 +177,73 @@ def test_image_thumbnail_preview_preserves_transparency_on_checkerboard(qtbot) -
 
     assert preview.pixelColor(0, 0).alpha() == 255
     assert preview.pixelColor(0, 0) != preview.pixelColor(12, 0)
+
+
+def test_image_grid_wheel_moves_by_a_fraction_of_one_row(tmp_path: Path, qtbot) -> None:
+    image_dir = tmp_path / "assets" / "images"
+    image_dir.mkdir(parents=True)
+    paths = tuple(f"assets/images/image-{index:03}.png" for index in range(60))
+    for relative in paths:
+        image = QImage(4, 4, QImage.Format.Format_RGB32)
+        image.fill(0xFF000000)
+        assert image.save(str(tmp_path / relative), "PNG")
+    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
+                                         lambda *_: None, lambda *_: None, lambda *_: None)
+    qtbot.addWidget(manager)
+    manager.show()
+    qtbot.waitUntil(lambda: manager.images.viewport().height() > 100, timeout=1000)
+    bar = manager.images.verticalScrollBar()
+    before = bar.value()
+    position = manager.images.viewport().rect().center()
+    event = QWheelEvent(QPointF(position), QPointF(manager.images.viewport().mapToGlobal(position)),
+                        QPoint(), QPoint(0, -120), Qt.MouseButton.NoButton,
+                        Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.ScrollUpdate, False)
+    QApplication.sendEvent(manager.images.viewport(), event)
+    qtbot.waitUntil(lambda: bar.value() > before, timeout=1000)
+    assert 0 < bar.value() - before < manager.images.gridSize().height()
+
+
+def test_key_filter_change_keeps_nearby_selection_and_visible_anchor(tmp_path: Path, qtbot) -> None:
+    image_dir = tmp_path / "assets" / "images"
+    image_dir.mkdir(parents=True)
+    paths = tuple(f"assets/images/image-{index:03}.png" for index in range(60))
+    for relative in paths:
+        image = QImage(4, 4, QImage.Format.Format_RGB32)
+        image.fill(0xFF000000)
+        assert image.save(str(tmp_path / relative), "PNG")
+    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
+                                         lambda *_: None, lambda *_: None, lambda *_: None)
+    qtbot.addWidget(manager)
+    manager.show()
+    manager.filter.setCurrentIndex(manager.filter.findData("unkeyed"))
+    manager.images.setCurrentRow(20)
+    anchor = manager._first_visible_path()
+    before = manager.images.visualItemRect(manager._items[anchor]).top()
+
+    updated = project.model_copy(update={"icons": {"image_020": IconDefinition(path=paths[20])}})
+    manager.refresh(updated, keep_neighbor=True)
+
+    assert manager._selected_relative() == paths[21]
+    assert manager.images.visualItemRect(manager._items[anchor]).top() == before
+
+
+def test_typing_search_keeps_scroll_anchor_and_matching_selection(tmp_path: Path, qtbot) -> None:
+    paths = tuple(f"assets/images/image-{index:03}.png" for index in range(120))
+    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
+                                         lambda *_: None, lambda *_: None, lambda *_: None)
+    qtbot.addWidget(manager)
+    manager.show()
+    manager.images.setCurrentRow(40)
+    anchor = manager._first_visible_path()
+    original_top = manager.images.visualItemRect(manager._items[anchor]).top()
+
+    manager.search.setText("image-0")
+
+    assert manager._selected_relative() == paths[40]
+    assert manager.images.visualItemRect(manager._items[anchor]).top() == original_top
 
 
 def test_key_dialog_keeps_input_open_for_duplicate_name(qtbot, monkeypatch) -> None:
@@ -191,7 +274,9 @@ def test_adding_image_key_prefills_file_stem(tmp_path: Path, qtbot, monkeypatch)
                                          lambda name, path: created.append((name, path)), lambda *_: None,
                                          lambda *_: None)
     qtbot.addWidget(manager)
+    manager.show()
     manager.images.setCurrentRow(0)
+    qtbot.waitUntil(lambda: manager.primary_key_button.isEnabled(), timeout=3000)
     names = []
 
     class KeyDialog:
@@ -233,11 +318,22 @@ def test_image_key_double_click_opens_populated_editor(tmp_path: Path, qtbot, mo
         lambda *args: updates.append(args), lambda *_: None,
     )
     qtbot.addWidget(manager)
+    manager.show()
     manager.images.setCurrentRow(0)
-    key = manager.keys.item(0)
-    assert key.text() == "image_2"
-    monkeypatch.setattr(dialogs.ImageKeyDialog, "exec", lambda dialog: QDialog.DialogCode.Accepted)
-    manager.keys.itemDoubleClicked.emit(key)
+    assert manager.aliases_button.isEnabled()
+    alias_names = []
+
+    def open_aliases(dialog):
+        keys = dialog.findChild(QListWidget, "imageKeys")
+        alias_names.extend(keys.item(row).text() for row in range(keys.count()))
+        key = keys.item(0)
+        monkeypatch.setattr(dialogs.ImageKeyDialog, "exec", lambda _dialog: QDialog.DialogCode.Accepted)
+        keys.itemDoubleClicked.emit(key)
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(QDialog, "exec", open_aliases)
+    manager._show_aliases()
+    assert alias_names == ["image_2"]
     assert updates == [("image_2", "image_2")]
 
     editor = dialogs.ImageKeyDialog("image_2", editing=True)

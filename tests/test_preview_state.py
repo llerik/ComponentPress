@@ -165,6 +165,26 @@ def test_preview_validation_is_unaffected_by_logging_failure(tmp_path: Path) -> 
     assert (snapshot.root.resolve(), "card") in service._validated_models
 
 
+def test_prepared_validation_stages_in_isolation_and_publishes_only_if_current(tmp_path: Path) -> None:
+    service, store, reader, _resolver, _events = _service()
+    snapshot = _snapshot(tmp_path / "project", (_component("card", bound=True),))
+    prepared = service.prepare_validation(snapshot)
+    batch = service.compute_validation(prepared)
+    assert reader.reads == 1
+    assert not service._data and not service._persisted_validation and not store.stored
+
+    service.begin_refresh(snapshot.root, "card")
+    assert [item.code for item in service.accept_validation(prepared, batch)] == ["DATA_REFRESH_STALE"]
+    assert not service._data and not service._persisted_validation and not store.stored
+
+    current = service.prepare_validation(snapshot)
+    current_batch = service.compute_validation(current)
+    assert not store.stored
+    assert service.accept_validation(current, current_batch) == ()
+    assert len(store.stored) == 1
+    assert service.cached_data(snapshot, "card") is not None
+
+
 def test_validation_failure_is_logged_without_replacing_primary_error(tmp_path: Path) -> None:
     service, store, _reader, _resolver, events = _service()
     snapshot = _snapshot(tmp_path / "project", (_component("card", bound=True),))
