@@ -25,7 +25,7 @@ ComponentPress — настольный редактор печатных ком
 
 ## Проверки и сборка
 
-Ruff проверяет пилот из `domain` и `application`:
+Ruff проверяет Python-код приложения, тестов, упаковки и примеров:
 
 ```powershell
 .\project.cmd lint
