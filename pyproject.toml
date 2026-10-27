@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest>=9,<10", "pytest-qt>=4.5,<5", "pytest-xdist>=3.8,<4"]
 lint = ["ruff==0.16.8"]
+typecheck = ["mypy==2.4.0"]
 package = ["PyInstaller>=6.22,<7"]
 
 [tool.setuptools.packages.find]
@@ -41,3 +42,19 @@ preview = false
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "src"
+follow_imports = "normal"
+check_untyped_defs = true
+disallow_incomplete_defs = true
+implicit_optional = false
+warn_return_any = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_typed = true
+init_forbid_extra = true
+warn_required_dynamic_aliases = true

@@ -1,6 +1,12 @@
 {
   "app.name": "ComponentPress",
   "about.title": "О программе",
+  "dev.mypy_coverage_changed": "Охват mypy изменился.",
+  "dev.mypy_baseline_created": "Создан пилотный baseline mypy: существующих замечаний — {count}.",
+  "dev.mypy_baseline_changed": "Пилотный baseline mypy изменился: новых замечаний — {new}, отсутствующих — {stale}, новых подавлений — {suppressions}.",
+  "dev.mypy_check_passed": "Полная проверка mypy пройдена; учтённых замечаний — {count}.",
+  "dev.mypy_check_failed": "Полная проверка mypy завершилась ошибкой ({error}).",
+  "dev.mypy_help": "Проверить domain, application, выбранные Qt-модули и сам контроль. Параметры: --language ru|en, --bootstrap (только первичное создание baseline).",
   "dev.ruff_baseline_created": "Создан полный baseline Ruff: существующих замечаний — {count}.",
   "dev.ruff_baseline_changed": "Полный baseline Ruff изменился: новых замечаний — {new}, отсутствующих — {stale}.",
   "dev.ruff_check_passed": "Полная проверка Ruff пройдена; учтённых замечаний — {count}.",

@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 from types import SimpleNamespace
+from typing import cast
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "0.16.8"
@@ -78,8 +79,8 @@ def identity(row: dict, root: Path = ROOT) -> dict:
 def syntax_context(tree: ast.AST, line: int) -> tuple[str, str]:
     parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
     statements = [node for node in ast.walk(tree) if isinstance(node, ast.stmt)
-                  and node.lineno <= line <= node.end_lineno]
-    statement = min(statements, key=lambda node: node.end_lineno - node.lineno) if statements else tree
+                  and cast(int, node.lineno) <= line <= cast(int, node.end_lineno)]
+    statement = min(statements, key=lambda node: cast(int, node.end_lineno) - cast(int, node.lineno)) if statements else tree
     scope, branches = [], []
     node, child = statement, statement
     while node in parents:
@@ -159,7 +160,7 @@ def load_baseline(root: Path = ROOT) -> dict:
         raise ValueError("Ruff version or configuration differs from the approved baseline")
     if baseline["roots"] != list(ROOTS) or not baseline["files"] or not isinstance(baseline["diagnostics"], list):
         raise ValueError("Ruff baseline has an invalid source inventory")
-    return baseline
+    return cast(dict, baseline)
 
 
 def bootstrap(items: list[dict], raw: str, root: Path = ROOT) -> None:

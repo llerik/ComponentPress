@@ -1,6 +1,12 @@
 {
   "app.name": "ComponentPress",
   "about.title": "About",
+  "dev.mypy_coverage_changed": "mypy source coverage changed.",
+  "dev.mypy_baseline_created": "Pilot mypy baseline created with {count} existing diagnostics.",
+  "dev.mypy_baseline_changed": "Pilot mypy baseline changed: {new} new, {stale} missing diagnostics, {suppressions} new suppressions.",
+  "dev.mypy_check_passed": "Full mypy check passed with {count} approved diagnostics.",
+  "dev.mypy_check_failed": "Full mypy check failed ({error}).",
+  "dev.mypy_help": "Check domain, application, representative Qt modules, and the checker. Options: --language ru|en, --bootstrap (initial baseline only).",
   "dev.ruff_baseline_created": "Full Ruff baseline created with {count} existing diagnostics.",
   "dev.ruff_baseline_changed": "Full Ruff baseline changed: {new} new, {stale} missing diagnostics.",
   "dev.ruff_check_passed": "Full Ruff check passed with {count} approved diagnostics.",

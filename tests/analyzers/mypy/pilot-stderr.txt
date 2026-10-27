@@ -1,0 +1,1639 @@
+
+LOG:  Mypy Version:           2.4.0
+LOG:  Config File:            pyproject.toml
+LOG:  Configured Executable:  .venv\Scripts\python.exe
+LOG:  Current Executable:     .venv\Scripts\python.exe
+LOG:  Cache Dir:              .mypy_cache
+LOG:  Compiled:               True
+LOG:  Exclude:                []
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\__init__.py', module='componentpress.application', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\build_service.py', module='componentpress.application.build_service', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\contracts.py', module='componentpress.application.contracts', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\edits.py', module='componentpress.application.edits', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\identifiers.py', module='componentpress.application.identifiers', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\png_archive.py', module='componentpress.application.png_archive', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\ports.py', module='componentpress.application.ports', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\preview_service.py', module='componentpress.application.preview_service', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\project_service.py', module='componentpress.application.project_service', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\sessions.py', module='componentpress.application.sessions', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\application\\version_service.py', module='componentpress.application.version_service', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\__init__.py', module='componentpress.domain', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\component.py', module='componentpress.domain.component', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\copy_mode.py', module='componentpress.domain.copy_mode', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\diagnostics.py', module='componentpress.domain.diagnostics', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\geometry.py', module='componentpress.domain.geometry', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\html_resources.py', module='componentpress.domain.html_resources', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\nodes.py', module='componentpress.domain.nodes', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\project.py', module='componentpress.domain.project', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\render_plan.py', module='componentpress.domain.render_plan', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\schema.py', module='componentpress.domain.schema', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\tree.py', module='componentpress.domain.tree', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\domain\\values.py', module='componentpress.domain.values', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\execution\\thread_runner.py', module='componentpress.execution.thread_runner', has_text=False, base_dir='src', followed=False)
+LOG:  Found source:           BuildSource(path='src\\componentpress\\execution\\signals.py', module='componentpress.execution.signals', has_text=False, base_dir='src', followed=False)
+LOG:  Metadata not found for componentpress.application
+LOG:  Metadata not found for componentpress.application.build_service
+LOG:  Metadata not found for componentpress.application.contracts
+LOG:  Metadata not found for componentpress.application.edits
+LOG:  Metadata not found for componentpress.application.identifiers
+LOG:  Metadata not found for componentpress.application.png_archive
+LOG:  Metadata not found for componentpress.application.ports
+LOG:  Metadata not found for componentpress.application.preview_service
+LOG:  Metadata not found for componentpress.application.project_service
+LOG:  Metadata not found for componentpress.application.sessions
+LOG:  Metadata not found for componentpress.application.version_service
+LOG:  Metadata not found for componentpress.domain
+LOG:  Metadata not found for componentpress.domain.component
+LOG:  Metadata not found for componentpress.domain.copy_mode
+LOG:  Metadata not found for componentpress.domain.diagnostics
+LOG:  Metadata not found for componentpress.domain.geometry
+LOG:  Metadata not found for componentpress.domain.html_resources
+LOG:  Metadata not found for componentpress.domain.nodes
+LOG:  Metadata not found for componentpress.domain.project
+LOG:  Metadata not found for componentpress.domain.render_plan
+LOG:  Metadata not found for componentpress.domain.schema
+LOG:  Metadata not found for componentpress.domain.tree
+LOG:  Metadata not found for componentpress.domain.values
+LOG:  Metadata not found for componentpress.execution.thread_runner
+LOG:  Metadata not found for componentpress.execution.signals
+LOG:  Parsing src\componentpress\application\__init__.py (componentpress.application)
+LOG:  Parsing src\componentpress\application\build_service.py (componentpress.application.build_service)
+LOG:  Parsing src\componentpress\application\contracts.py (componentpress.application.contracts)
+LOG:  Parsing src\componentpress\application\edits.py (componentpress.application.edits)
+LOG:  Parsing src\componentpress\application\identifiers.py (componentpress.application.identifiers)
+LOG:  Parsing src\componentpress\application\png_archive.py (componentpress.application.png_archive)
+LOG:  Parsing src\componentpress\application\ports.py (componentpress.application.ports)
+LOG:  Parsing src\componentpress\application\preview_service.py (componentpress.application.preview_service)
+LOG:  Parsing src\componentpress\application\project_service.py (componentpress.application.project_service)
+LOG:  Parsing src\componentpress\application\sessions.py (componentpress.application.sessions)
+LOG:  Parsing src\componentpress\application\version_service.py (componentpress.application.version_service)
+LOG:  Parsing src\componentpress\domain\__init__.py (componentpress.domain)
+LOG:  Parsing src\componentpress\domain\component.py (componentpress.domain.component)
+LOG:  Parsing src\componentpress\domain\copy_mode.py (componentpress.domain.copy_mode)
+LOG:  Parsing src\componentpress\domain\diagnostics.py (componentpress.domain.diagnostics)
+LOG:  Parsing src\componentpress\domain\geometry.py (componentpress.domain.geometry)
+LOG:  Parsing src\componentpress\domain\html_resources.py (componentpress.domain.html_resources)
+LOG:  Parsing src\componentpress\domain\nodes.py (componentpress.domain.nodes)
+LOG:  Parsing src\componentpress\domain\project.py (componentpress.domain.project)
+LOG:  Parsing src\componentpress\domain\render_plan.py (componentpress.domain.render_plan)
+LOG:  Parsing src\componentpress\domain\schema.py (componentpress.domain.schema)
+LOG:  Parsing src\componentpress\domain\tree.py (componentpress.domain.tree)
+LOG:  Parsing src\componentpress\domain\values.py (componentpress.domain.values)
+LOG:  Parsing src\componentpress\execution\thread_runner.py (componentpress.execution.thread_runner)
+LOG:  Parsing src\componentpress\execution\signals.py (componentpress.execution.signals)
+LOG:  Metadata not found for componentpress
+LOG:  Metadata not found for builtins
+LOG:  Metadata not found for __future__
+LOG:  Metadata not found for dataclasses
+LOG:  Metadata not found for pathlib
+LOG:  Metadata not found for typing
+LOG:  Metadata not found for uuid
+LOG:  Metadata not found for enum
+LOG:  Metadata not found for collections.abc
+LOG:  Metadata not found for re
+LOG:  Metadata not found for unicodedata
+LOG:  Metadata not found for copy
+LOG:  Metadata not found for componentpress.project_io.paths
+LOG:  Metadata not found for functools
+LOG:  Metadata not found for hashlib
+LOG:  Metadata not found for pydantic
+LOG:  Metadata not found for math
+LOG:  Metadata not found for html.parser
+LOG:  Metadata not found for datetime
+LOG:  Metadata not found for decimal
+LOG:  Metadata not found for types
+LOG:  Metadata not found for componentpress.execution
+LOG:  Metadata not found for componentpress.build.engine
+LOG:  Metadata not found for componentpress.diagnostics.logging
+LOG:  Metadata not found for componentpress.execution.cancellation
+LOG:  Metadata not found for componentpress.execution.job_store
+LOG:  Metadata not found for componentpress.execution.render_pool
+LOG:  Metadata not found for PySide6.QtCore
+LOG:  Metadata not found for PySide6.QtGui
+LOG:  Parsing src\componentpress\__init__.py (componentpress)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\builtins.pyi (builtins)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\__future__.pyi (__future__)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\dataclasses.pyi (dataclasses)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\__init__.pyi (pathlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi (typing)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\uuid.pyi (uuid)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\enum.pyi (enum)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi (collections.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\re.pyi (re)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\unicodedata.pyi (unicodedata)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\copy.pyi (copy)
+LOG:  Parsing src\componentpress\project_io\paths.py (componentpress.project_io.paths)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\functools.pyi (functools)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\hashlib.pyi (hashlib)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\__init__.py (pydantic)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\math\__init__.pyi (math)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\html\parser.pyi (html.parser)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\datetime.pyi (datetime)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\decimal.pyi (decimal)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\types.pyi (types)
+LOG:  Parsing src\componentpress\execution\__init__.py (componentpress.execution)
+LOG:  Parsing src\componentpress\build\engine.py (componentpress.build.engine)
+LOG:  Parsing src\componentpress\diagnostics\logging.py (componentpress.diagnostics.logging)
+LOG:  Parsing src\componentpress\execution\cancellation.py (componentpress.execution.cancellation)
+LOG:  Parsing src\componentpress\execution\job_store.py (componentpress.execution.job_store)
+LOG:  Parsing src\componentpress\execution\render_pool.py (componentpress.execution.render_pool)
+LOG:  Parsing .venv\Lib\site-packages\PySide6\QtCore.pyi (PySide6.QtCore)
+LOG:  Parsing .venv\Lib\site-packages\PySide6\QtGui.pyi (PySide6.QtGui)
+LOG:  Metadata not found for componentpress.version
+LOG:  Metadata not found for _ast
+LOG:  Metadata not found for _sitebuiltins
+LOG:  Metadata not found for _typeshed
+LOG:  Metadata not found for sys
+LOG:  Metadata not found for _collections_abc
+LOG:  Metadata not found for io
+LOG:  Metadata not found for os
+LOG:  Metadata not found for typing_extensions
+LOG:  Metadata not found for pathlib.types
+LOG:  Metadata not found for collections
+LOG:  Metadata not found for abc
+LOG:  Metadata not found for annotationlib
+LOG:  Metadata not found for contextlib
+LOG:  Metadata not found for componentpress.project_io
+LOG:  Metadata not found for _blake2
+LOG:  Metadata not found for _hashlib
+LOG:  Metadata not found for pydantic.deprecated.class_validators
+LOG:  Metadata not found for pydantic.deprecated.config
+LOG:  Metadata not found for pydantic.deprecated.tools
+LOG:  Metadata not found for pydantic._migration
+LOG:  Metadata not found for pydantic.version
+LOG:  Metadata not found for pydantic_core.core_schema
+LOG:  Metadata not found for pydantic.dataclasses
+LOG:  Metadata not found for pydantic.aliases
+LOG:  Metadata not found for pydantic.annotated_handlers
+LOG:  Metadata not found for pydantic.config
+LOG:  Metadata not found for pydantic.errors
+LOG:  Metadata not found for pydantic.fields
+LOG:  Metadata not found for pydantic.functional_serializers
+LOG:  Metadata not found for pydantic.functional_validators
+LOG:  Metadata not found for pydantic.json_schema
+LOG:  Metadata not found for pydantic.main
+LOG:  Metadata not found for pydantic.networks
+LOG:  Metadata not found for pydantic.type_adapter
+LOG:  Metadata not found for pydantic.types
+LOG:  Metadata not found for pydantic.validate_call_decorator
+LOG:  Metadata not found for pydantic.warnings
+LOG:  Metadata not found for pydantic.root_model
+LOG:  Metadata not found for importlib
+LOG:  Metadata not found for warnings
+LOG:  Metadata not found for pydantic_core
+LOG:  Metadata not found for html
+LOG:  Metadata not found for _markupbase
+LOG:  Metadata not found for time
+LOG:  Metadata not found for numbers
+LOG:  Metadata not found for _decimal
+LOG:  Metadata not found for _typeshed.importlib
+LOG:  Metadata not found for importlib.machinery
+LOG:  Metadata not found for componentpress.build
+LOG:  Metadata not found for componentpress.execution.cleanup
+LOG:  Metadata not found for componentpress.build.imposition
+LOG:  Metadata not found for componentpress.build.pdf_writer
+LOG:  Metadata not found for componentpress.build.report
+LOG:  Metadata not found for componentpress.i18n
+LOG:  Metadata not found for componentpress.diagnostics
+LOG:  Metadata not found for logging.handlers
+LOG:  Metadata not found for json
+LOG:  Metadata not found for logging
+LOG:  Metadata not found for platform
+LOG:  Metadata not found for tempfile
+LOG:  Metadata not found for traceback
+LOG:  Metadata not found for zipfile
+LOG:  Metadata not found for threading
+LOG:  Metadata not found for componentpress.project_io.files
+LOG:  Metadata not found for socket
+LOG:  Metadata not found for componentpress.execution.tasks
+LOG:  Metadata not found for PySide6
+LOG:  Metadata not found for shiboken6.Shiboken
+LOG:  Metadata not found for shiboken6
+LOG:  Parsing src\componentpress\version.py (componentpress.version)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_ast.pyi (_ast)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_sitebuiltins.pyi (_sitebuiltins)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\__init__.pyi (_typeshed)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__init__.pyi (sys)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_collections_abc.pyi (_collections_abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\io.pyi (io)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\os\__init__.pyi (os)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing_extensions.pyi (typing_extensions)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\types.pyi (pathlib.types)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\__init__.pyi (collections)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\abc.pyi (abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\annotationlib.pyi (annotationlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\contextlib.pyi (contextlib)
+LOG:  Parsing src\componentpress\project_io\__init__.py (componentpress.project_io)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_blake2.pyi (_blake2)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_hashlib.pyi (_hashlib)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\deprecated\class_validators.py (pydantic.deprecated.class_validators)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\deprecated\config.py (pydantic.deprecated.config)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\deprecated\tools.py (pydantic.deprecated.tools)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_migration.py (pydantic._migration)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\version.py (pydantic.version)
+LOG:  Parsing .venv\Lib\site-packages\pydantic_core\core_schema.py (pydantic_core.core_schema)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\dataclasses.py (pydantic.dataclasses)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\aliases.py (pydantic.aliases)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\annotated_handlers.py (pydantic.annotated_handlers)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\config.py (pydantic.config)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\errors.py (pydantic.errors)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\fields.py (pydantic.fields)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\functional_serializers.py (pydantic.functional_serializers)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\functional_validators.py (pydantic.functional_validators)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\json_schema.py (pydantic.json_schema)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\main.py (pydantic.main)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\networks.py (pydantic.networks)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\type_adapter.py (pydantic.type_adapter)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\types.py (pydantic.types)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\validate_call_decorator.py (pydantic.validate_call_decorator)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\warnings.py (pydantic.warnings)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\root_model.py (pydantic.root_model)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\__init__.pyi (importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\warnings.pyi (warnings)
+LOG:  Parsing .venv\Lib\site-packages\pydantic_core\__init__.py (pydantic_core)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\html\__init__.pyi (html)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_markupbase.pyi (_markupbase)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\time.pyi (time)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\numbers.pyi (numbers)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_decimal.pyi (_decimal)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\importlib.pyi (_typeshed.importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\machinery.pyi (importlib.machinery)
+LOG:  Parsing src\componentpress\build\__init__.py (componentpress.build)
+LOG:  Parsing src\componentpress\execution\cleanup.py (componentpress.execution.cleanup)
+LOG:  Parsing src\componentpress\build\imposition.py (componentpress.build.imposition)
+LOG:  Parsing src\componentpress\build\pdf_writer.py (componentpress.build.pdf_writer)
+LOG:  Parsing src\componentpress\build\report.py (componentpress.build.report)
+LOG:  Parsing src\componentpress\i18n\__init__.py (componentpress.i18n)
+LOG:  Parsing src\componentpress\diagnostics\__init__.py (componentpress.diagnostics)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\logging\handlers.pyi (logging.handlers)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\__init__.pyi (json)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\logging\__init__.pyi (logging)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\platform.pyi (platform)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\tempfile.pyi (tempfile)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\traceback.pyi (traceback)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\__init__.pyi (zipfile)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\threading.pyi (threading)
+LOG:  Parsing src\componentpress\project_io\files.py (componentpress.project_io.files)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\socket.pyi (socket)
+LOG:  Parsing src\componentpress\execution\tasks.py (componentpress.execution.tasks)
+LOG:  Parsing .venv\Lib\site-packages\PySide6\__init__.py (PySide6)
+LOG:  Parsing .venv\Lib\site-packages\shiboken6\Shiboken.pyi (shiboken6.Shiboken)
+LOG:  Parsing .venv\Lib\site-packages\shiboken6\__init__.py (shiboken6)
+LOG:  Metadata not found for ast
+LOG:  Metadata not found for sys._monitoring
+LOG:  Metadata not found for sys.__jit
+LOG:  Metadata not found for _io
+LOG:  Metadata not found for os.path
+LOG:  Metadata not found for subprocess
+LOG:  Metadata not found for pydantic.deprecated
+LOG:  Metadata not found for pydantic._internal._decorators
+LOG:  Metadata not found for pydantic._internal._decorators_v1
+LOG:  Metadata not found for pydantic._internal
+LOG:  Metadata not found for pydantic._internal._config
+LOG:  Metadata not found for pydantic._internal._mock_val_ser
+LOG:  Metadata not found for pydantic._internal._namespace_utils
+LOG:  Metadata not found for pydantic._internal._typing_extra
+LOG:  Metadata not found for pydantic._internal._dataclasses
+LOG:  Metadata not found for pydantic._internal._internal_dataclass
+LOG:  Metadata not found for pydantic._internal._generate_schema
+LOG:  Metadata not found for pydantic._internal._repr
+LOG:  Metadata not found for typing_inspection.introspection
+LOG:  Metadata not found for pydantic._internal._fields
+LOG:  Metadata not found for pydantic._internal._generics
+LOG:  Metadata not found for pydantic._internal._utils
+LOG:  Metadata not found for typing_inspection.typing_objects
+LOG:  Metadata not found for inspect
+LOG:  Metadata not found for annotated_types
+LOG:  Metadata not found for typing_inspection
+LOG:  Metadata not found for pydantic._internal._core_metadata
+LOG:  Metadata not found for pydantic._internal._core_utils
+LOG:  Metadata not found for pydantic._internal._schema_generation_shared
+LOG:  Metadata not found for pydantic._internal._forward_ref
+LOG:  Metadata not found for pydantic._internal._model_construction
+LOG:  Metadata not found for pydantic.plugin._schema_validator
+LOG:  Metadata not found for pydantic.deprecated.parse
+LOG:  Metadata not found for operator
+LOG:  Metadata not found for importlib.metadata
+LOG:  Metadata not found for ipaddress
+LOG:  Metadata not found for pydantic._internal._validators
+LOG:  Metadata not found for base64
+LOG:  Metadata not found for pydantic._internal._validate_call
+LOG:  Metadata not found for importlib._bootstrap
+LOG:  Metadata not found for importlib.abc
+LOG:  Metadata not found for _warnings
+LOG:  Metadata not found for pydantic_core._pydantic_core
+LOG:  Metadata not found for importlib._bootstrap_external
+LOG:  Metadata not found for componentpress.build.input_snapshot
+LOG:  Metadata not found for importlib.resources
+LOG:  Metadata not found for string
+LOG:  Metadata not found for http.client
+LOG:  Metadata not found for http
+LOG:  Metadata not found for ssl
+LOG:  Metadata not found for json.decoder
+LOG:  Metadata not found for json.encoder
+LOG:  Metadata not found for zipfile._path
+LOG:  Metadata not found for _thread
+LOG:  Metadata not found for contextvars
+LOG:  Metadata not found for _socket
+LOG:  Metadata not found for componentpress.rendering.geometry
+LOG:  Metadata not found for componentpress.rendering.painter
+LOG:  Metadata not found for componentpress.rendering.snapshot_resources
+LOG:  Metadata not found for marshal
+LOG:  Metadata not found for textwrap
+LOG:  Metadata not found for struct
+LOG:  Metadata not found for keyword
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ast.pyi (ast)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\_monitoring.pyi (sys._monitoring)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__jit.pyi (sys.__jit)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_io.pyi (_io)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\os\path.pyi (os.path)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\subprocess.pyi (subprocess)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\deprecated\__init__.py (pydantic.deprecated)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_decorators.py (pydantic._internal._decorators)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_decorators_v1.py (pydantic._internal._decorators_v1)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\__init__.py (pydantic._internal)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_config.py (pydantic._internal._config)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_mock_val_ser.py (pydantic._internal._mock_val_ser)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_namespace_utils.py (pydantic._internal._namespace_utils)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_typing_extra.py (pydantic._internal._typing_extra)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_dataclasses.py (pydantic._internal._dataclasses)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_internal_dataclass.py (pydantic._internal._internal_dataclass)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_generate_schema.py (pydantic._internal._generate_schema)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_repr.py (pydantic._internal._repr)
+LOG:  Parsing .venv\Lib\site-packages\typing_inspection\introspection.py (typing_inspection.introspection)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_fields.py (pydantic._internal._fields)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_generics.py (pydantic._internal._generics)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_utils.py (pydantic._internal._utils)
+LOG:  Parsing .venv\Lib\site-packages\typing_inspection\typing_objects.pyi (typing_inspection.typing_objects)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\inspect.pyi (inspect)
+LOG:  Parsing .venv\Lib\site-packages\annotated_types\__init__.py (annotated_types)
+LOG:  Parsing .venv\Lib\site-packages\typing_inspection\__init__.py (typing_inspection)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_core_metadata.py (pydantic._internal._core_metadata)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_core_utils.py (pydantic._internal._core_utils)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_schema_generation_shared.py (pydantic._internal._schema_generation_shared)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_forward_ref.py (pydantic._internal._forward_ref)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_model_construction.py (pydantic._internal._model_construction)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\plugin\_schema_validator.py (pydantic.plugin._schema_validator)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\deprecated\parse.py (pydantic.deprecated.parse)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\operator.pyi (operator)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\__init__.pyi (importlib.metadata)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ipaddress.pyi (ipaddress)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_validators.py (pydantic._internal._validators)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\base64.pyi (base64)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_validate_call.py (pydantic._internal._validate_call)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap.pyi (importlib._bootstrap)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\abc.pyi (importlib.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_warnings.pyi (_warnings)
+LOG:  Parsing .venv\Lib\site-packages\pydantic_core\_pydantic_core.pyi (pydantic_core._pydantic_core)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap_external.pyi (importlib._bootstrap_external)
+LOG:  Parsing src\componentpress\build\input_snapshot.py (componentpress.build.input_snapshot)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\__init__.pyi (importlib.resources)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\string\__init__.pyi (string)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\http\client.pyi (http.client)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\http\__init__.pyi (http)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ssl.pyi (ssl)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\decoder.pyi (json.decoder)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\encoder.pyi (json.encoder)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi (zipfile._path)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_thread.pyi (_thread)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\contextvars.pyi (contextvars)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_socket.pyi (_socket)
+LOG:  Parsing src\componentpress\rendering\geometry.py (componentpress.rendering.geometry)
+LOG:  Parsing src\componentpress\rendering\painter.py (componentpress.rendering.painter)
+LOG:  Parsing src\componentpress\rendering\snapshot_resources.py (componentpress.rendering.snapshot_resources)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\marshal.pyi (marshal)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\textwrap.pyi (textwrap)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\struct.pyi (struct)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\keyword.pyi (keyword)
+LOG:  Metadata not found for codecs
+LOG:  Metadata not found for ntpath
+LOG:  Metadata not found for _winapi
+LOG:  Metadata not found for itertools
+LOG:  Metadata not found for pydantic._internal._signature
+LOG:  Metadata not found for pydantic._internal._discriminated_union
+LOG:  Metadata not found for pydantic._internal._known_annotated_metadata
+LOG:  Metadata not found for pydantic._internal._docs_extraction
+LOG:  Metadata not found for pydantic._internal._import_utils
+LOG:  Metadata not found for pydantic._internal._schema_gather
+LOG:  Metadata not found for fractions
+LOG:  Metadata not found for zoneinfo
+LOG:  Metadata not found for weakref
+LOG:  Metadata not found for dis
+LOG:  Metadata not found for pydantic.plugin
+LOG:  Metadata not found for pickle
+LOG:  Metadata not found for _operator
+LOG:  Metadata not found for importlib.metadata._meta
+LOG:  Metadata not found for _frozen_importlib
+LOG:  Metadata not found for importlib._abc
+LOG:  Metadata not found for _frozen_importlib_external
+LOG:  Metadata not found for componentpress.bindings.resolver
+LOG:  Metadata not found for componentpress.project_io.snapshot_capture
+LOG:  Metadata not found for componentpress.rendering.image_quality
+LOG:  Metadata not found for componentpress.rendering.resources
+LOG:  Metadata not found for componentpress.rendering.snapshot_fonts
+LOG:  Metadata not found for componentpress.data_sources
+LOG:  Metadata not found for importlib.resources.abc
+LOG:  Metadata not found for importlib.resources._common
+LOG:  Metadata not found for importlib.resources._functional
+LOG:  Metadata not found for email.message
+LOG:  Metadata not found for email._policybase
+LOG:  Metadata not found for email
+LOG:  Metadata not found for _ssl
+LOG:  Metadata not found for signal
+LOG:  Metadata not found for _contextvars
+LOG:  Metadata not found for componentpress.rendering
+LOG:  Metadata not found for componentpress.rendering.html_document
+LOG:  Metadata not found for _struct
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\codecs.pyi (codecs)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ntpath.pyi (ntpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_winapi.pyi (_winapi)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\itertools.pyi (itertools)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_signature.py (pydantic._internal._signature)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_discriminated_union.py (pydantic._internal._discriminated_union)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_known_annotated_metadata.py (pydantic._internal._known_annotated_metadata)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_docs_extraction.py (pydantic._internal._docs_extraction)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_import_utils.py (pydantic._internal._import_utils)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\_internal\_schema_gather.py (pydantic._internal._schema_gather)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\fractions.pyi (fractions)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\__init__.pyi (zoneinfo)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\weakref.pyi (weakref)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\dis.pyi (dis)
+LOG:  Parsing .venv\Lib\site-packages\pydantic\plugin\__init__.py (pydantic.plugin)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pickle.pyi (pickle)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_operator.pyi (_operator)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\_meta.pyi (importlib.metadata._meta)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib.pyi (_frozen_importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_abc.pyi (importlib._abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib_external.pyi (_frozen_importlib_external)
+LOG:  Parsing src\componentpress\bindings\resolver.py (componentpress.bindings.resolver)
+LOG:  Parsing src\componentpress\project_io\snapshot_capture.py (componentpress.project_io.snapshot_capture)
+LOG:  Parsing src\componentpress\rendering\image_quality.py (componentpress.rendering.image_quality)
+LOG:  Parsing src\componentpress\rendering\resources.py (componentpress.rendering.resources)
+LOG:  Parsing src\componentpress\rendering\snapshot_fonts.py (componentpress.rendering.snapshot_fonts)
+LOG:  Parsing src\componentpress\data_sources\__init__.py (componentpress.data_sources)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\abc.pyi (importlib.resources.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_common.pyi (importlib.resources._common)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_functional.pyi (importlib.resources._functional)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\message.pyi (email.message)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\_policybase.pyi (email._policybase)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\__init__.pyi (email)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_ssl.pyi (_ssl)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\signal.pyi (signal)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_contextvars.pyi (_contextvars)
+LOG:  Parsing src\componentpress\rendering\__init__.py (componentpress.rendering)
+LOG:  Parsing src\componentpress\rendering\html_document.py (componentpress.rendering.html_document)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_struct.pyi (_struct)
+LOG:  Metadata not found for _codecs
+LOG:  Metadata not found for genericpath
+LOG:  Metadata not found for posixpath
+LOG:  Metadata not found for zoneinfo._common
+LOG:  Metadata not found for zoneinfo._tzpath
+LOG:  Metadata not found for _weakref
+LOG:  Metadata not found for _weakrefset
+LOG:  Metadata not found for opcode
+LOG:  Metadata not found for _pickle
+LOG:  Metadata not found for importlib.readers
+LOG:  Metadata not found for componentpress.bindings
+LOG:  Metadata not found for componentpress.bindings.html_policy
+LOG:  Metadata not found for componentpress.bindings.grammar
+LOG:  Metadata not found for componentpress.bindings.icons
+LOG:  Metadata not found for componentpress.bindings.conditions
+LOG:  Metadata not found for jinja2.nodes
+LOG:  Metadata not found for jinja2.sandbox
+LOG:  Metadata not found for jinja2
+LOG:  Metadata not found for urllib.parse
+LOG:  Metadata not found for componentpress.data_sources.xlsx_reader
+LOG:  Metadata not found for email.charset
+LOG:  Metadata not found for email.contentmanager
+LOG:  Metadata not found for email.errors
+LOG:  Metadata not found for email.policy
+LOG:  Metadata not found for email.header
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_codecs.pyi (_codecs)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\genericpath.pyi (genericpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\posixpath.pyi (posixpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\_common.pyi (zoneinfo._common)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\_tzpath.pyi (zoneinfo._tzpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_weakref.pyi (_weakref)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_weakrefset.pyi (_weakrefset)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\opcode.pyi (opcode)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_pickle.pyi (_pickle)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\readers.pyi (importlib.readers)
+LOG:  Parsing src\componentpress\bindings\__init__.py (componentpress.bindings)
+LOG:  Parsing src\componentpress\bindings\html_policy.py (componentpress.bindings.html_policy)
+LOG:  Parsing src\componentpress\bindings\grammar.py (componentpress.bindings.grammar)
+LOG:  Parsing src\componentpress\bindings\icons.py (componentpress.bindings.icons)
+LOG:  Parsing src\componentpress\bindings\conditions.py (componentpress.bindings.conditions)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\nodes.py (jinja2.nodes)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\sandbox.py (jinja2.sandbox)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\__init__.py (jinja2)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\urllib\parse.pyi (urllib.parse)
+LOG:  Parsing src\componentpress\data_sources\xlsx_reader.py (componentpress.data_sources.xlsx_reader)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\charset.pyi (email.charset)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\contentmanager.pyi (email.contentmanager)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\errors.pyi (email.errors)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\policy.pyi (email.policy)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\email\header.pyi (email.header)
+LOG:  Metadata not found for zipimport
+LOG:  Metadata not found for jinja2.utils
+LOG:  Metadata not found for jinja2.environment
+LOG:  Metadata not found for markupsafe
+LOG:  Metadata not found for jinja2.exceptions
+LOG:  Metadata not found for jinja2.runtime
+LOG:  Metadata not found for jinja2.bccache
+LOG:  Metadata not found for jinja2.loaders
+LOG:  Metadata not found for urllib
+LOG:  Metadata not found for xml.etree.ElementTree
+LOG:  Metadata not found for xml.etree
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi (zipimport)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\utils.py (jinja2.utils)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\environment.py (jinja2.environment)
+LOG:  Parsing .venv\Lib\site-packages\markupsafe\__init__.py (markupsafe)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\exceptions.py (jinja2.exceptions)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\runtime.py (jinja2.runtime)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\bccache.py (jinja2.bccache)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\loaders.py (jinja2.loaders)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\urllib\__init__.pyi (urllib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\etree\ElementTree.pyi (xml.etree.ElementTree)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\etree\__init__.pyi (xml.etree)
+LOG:  Metadata not found for random
+LOG:  Metadata not found for jinja2.compiler
+LOG:  Metadata not found for jinja2.defaults
+LOG:  Metadata not found for jinja2.lexer
+LOG:  Metadata not found for jinja2.parser
+LOG:  Metadata not found for jinja2.ext
+LOG:  Metadata not found for asyncio
+LOG:  Metadata not found for markupsafe._speedups
+LOG:  Metadata not found for markupsafe._native
+LOG:  Metadata not found for jinja2.async_utils
+LOG:  Metadata not found for errno
+LOG:  Metadata not found for fnmatch
+LOG:  Metadata not found for stat
+LOG:  Metadata not found for importlib.util
+LOG:  Metadata not found for xml
+LOG:  Metadata not found for xml.parsers.expat
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\random.pyi (random)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\compiler.py (jinja2.compiler)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\defaults.py (jinja2.defaults)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\lexer.py (jinja2.lexer)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\parser.py (jinja2.parser)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\ext.py (jinja2.ext)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\__init__.pyi (asyncio)
+LOG:  Parsing .venv\Lib\site-packages\markupsafe\_speedups.pyi (markupsafe._speedups)
+LOG:  Parsing .venv\Lib\site-packages\markupsafe\_native.py (markupsafe._native)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\async_utils.py (jinja2.async_utils)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\errno.pyi (errno)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\fnmatch.pyi (fnmatch)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\stat.pyi (stat)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\util.pyi (importlib.util)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\__init__.pyi (xml)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\parsers\expat\__init__.pyi (xml.parsers.expat)
+LOG:  Metadata not found for _random
+LOG:  Metadata not found for jinja2.idtracking
+LOG:  Metadata not found for jinja2.optimizer
+LOG:  Metadata not found for jinja2.visitor
+LOG:  Metadata not found for jinja2.filters
+LOG:  Metadata not found for jinja2.tests
+LOG:  Metadata not found for jinja2._identifier
+LOG:  Metadata not found for pprint
+LOG:  Metadata not found for asyncio.base_events
+LOG:  Metadata not found for asyncio.coroutines
+LOG:  Metadata not found for asyncio.events
+LOG:  Metadata not found for asyncio.exceptions
+LOG:  Metadata not found for asyncio.futures
+LOG:  Metadata not found for asyncio.locks
+LOG:  Metadata not found for asyncio.protocols
+LOG:  Metadata not found for asyncio.queues
+LOG:  Metadata not found for asyncio.runners
+LOG:  Metadata not found for asyncio.streams
+LOG:  Metadata not found for asyncio.subprocess
+LOG:  Metadata not found for asyncio.tasks
+LOG:  Metadata not found for asyncio.threads
+LOG:  Metadata not found for asyncio.transports
+LOG:  Metadata not found for asyncio.graph
+LOG:  Metadata not found for asyncio.taskgroups
+LOG:  Metadata not found for asyncio.timeouts
+LOG:  Metadata not found for asyncio.windows_events
+LOG:  Metadata not found for _stat
+LOG:  Metadata not found for xml.parsers
+LOG:  Metadata not found for pyexpat
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_random.pyi (_random)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\idtracking.py (jinja2.idtracking)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\optimizer.py (jinja2.optimizer)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\visitor.py (jinja2.visitor)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\filters.py (jinja2.filters)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\tests.py (jinja2.tests)
+LOG:  Parsing .venv\Lib\site-packages\jinja2\_identifier.py (jinja2._identifier)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pprint.pyi (pprint)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\base_events.pyi (asyncio.base_events)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\coroutines.pyi (asyncio.coroutines)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\events.pyi (asyncio.events)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\exceptions.pyi (asyncio.exceptions)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\futures.pyi (asyncio.futures)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\locks.pyi (asyncio.locks)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\protocols.pyi (asyncio.protocols)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\queues.pyi (asyncio.queues)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\runners.pyi (asyncio.runners)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\streams.pyi (asyncio.streams)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\subprocess.pyi (asyncio.subprocess)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\tasks.pyi (asyncio.tasks)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\threads.pyi (asyncio.threads)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\transports.pyi (asyncio.transports)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\graph.pyi (asyncio.graph)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\taskgroups.pyi (asyncio.taskgroups)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\timeouts.pyi (asyncio.timeouts)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\windows_events.pyi (asyncio.windows_events)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_stat.pyi (_stat)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\parsers\__init__.pyi (xml.parsers)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\__init__.pyi (pyexpat)
+LOG:  Metadata not found for concurrent.futures
+LOG:  Metadata not found for _asyncio
+LOG:  Metadata not found for concurrent.futures._base
+LOG:  Metadata not found for asyncio.base_futures
+LOG:  Metadata not found for asyncio.mixins
+LOG:  Metadata not found for concurrent
+LOG:  Metadata not found for asyncio.proactor_events
+LOG:  Metadata not found for asyncio.selector_events
+LOG:  Metadata not found for asyncio.windows_utils
+LOG:  Metadata not found for pyexpat.errors
+LOG:  Metadata not found for pyexpat.model
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\__init__.pyi (concurrent.futures)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_asyncio.pyi (_asyncio)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\_base.pyi (concurrent.futures._base)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\base_futures.pyi (asyncio.base_futures)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\mixins.pyi (asyncio.mixins)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\__init__.pyi (concurrent)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\proactor_events.pyi (asyncio.proactor_events)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\selector_events.pyi (asyncio.selector_events)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\windows_utils.pyi (asyncio.windows_utils)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\errors.pyi (pyexpat.errors)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\model.pyi (pyexpat.model)
+LOG:  Metadata not found for concurrent.futures.process
+LOG:  Metadata not found for concurrent.futures.thread
+LOG:  Metadata not found for concurrent.futures.interpreter
+LOG:  Metadata not found for asyncio.constants
+LOG:  Metadata not found for selectors
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\process.pyi (concurrent.futures.process)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\thread.pyi (concurrent.futures.thread)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\interpreter.pyi (concurrent.futures.interpreter)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\constants.pyi (asyncio.constants)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\selectors.pyi (selectors)
+LOG:  Metadata not found for multiprocessing.connection
+LOG:  Metadata not found for multiprocessing.context
+LOG:  Metadata not found for multiprocessing.queues
+LOG:  Metadata not found for queue
+LOG:  Metadata not found for concurrent.interpreters
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\connection.pyi (multiprocessing.connection)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\context.pyi (multiprocessing.context)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\queues.pyi (multiprocessing.queues)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\queue.pyi (queue)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\__init__.pyi (concurrent.interpreters)
+LOG:  Metadata not found for multiprocessing
+LOG:  Metadata not found for multiprocessing.popen_fork
+LOG:  Metadata not found for multiprocessing.popen_forkserver
+LOG:  Metadata not found for multiprocessing.popen_spawn_posix
+LOG:  Metadata not found for multiprocessing.popen_spawn_win32
+LOG:  Metadata not found for multiprocessing.synchronize
+LOG:  Metadata not found for multiprocessing.managers
+LOG:  Metadata not found for multiprocessing.pool
+LOG:  Metadata not found for multiprocessing.process
+LOG:  Metadata not found for multiprocessing.sharedctypes
+LOG:  Metadata not found for ctypes
+LOG:  Metadata not found for _ctypes
+LOG:  Metadata not found for _queue
+LOG:  Metadata not found for concurrent.interpreters._queues
+LOG:  Metadata not found for _interpreters
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\__init__.pyi (multiprocessing)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_fork.pyi (multiprocessing.popen_fork)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_forkserver.pyi (multiprocessing.popen_forkserver)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_spawn_posix.pyi (multiprocessing.popen_spawn_posix)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_spawn_win32.pyi (multiprocessing.popen_spawn_win32)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\synchronize.pyi (multiprocessing.synchronize)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\managers.pyi (multiprocessing.managers)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\pool.pyi (multiprocessing.pool)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\process.pyi (multiprocessing.process)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\sharedctypes.pyi (multiprocessing.sharedctypes)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ctypes\__init__.pyi (ctypes)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_ctypes.pyi (_ctypes)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_queue.pyi (_queue)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\_queues.pyi (concurrent.interpreters._queues)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_interpreters.pyi (_interpreters)
+LOG:  Metadata not found for multiprocessing.reduction
+LOG:  Metadata not found for multiprocessing.spawn
+LOG:  Metadata not found for multiprocessing.util
+LOG:  Metadata not found for multiprocessing.shared_memory
+LOG:  Metadata not found for ctypes._endian
+LOG:  Metadata not found for concurrent.interpreters._crossinterp
+LOG:  Metadata not found for _interpqueues
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\reduction.pyi (multiprocessing.reduction)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\spawn.pyi (multiprocessing.spawn)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\util.pyi (multiprocessing.util)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\shared_memory.pyi (multiprocessing.shared_memory)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ctypes\_endian.pyi (ctypes._endian)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\_crossinterp.pyi (concurrent.interpreters._crossinterp)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_interpqueues.pyi (_interpqueues)
+LOG:  Metadata not found for multiprocessing.resource_sharer
+LOG:  Metadata not found for copyreg
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\resource_sharer.pyi (multiprocessing.resource_sharer)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\copyreg.pyi (copyreg)
+LOG:  Loaded graph with 352 nodes (0.566 sec)
+LOG:  Found 195 SCCs; largest has 54 nodes
+LOG:  Scheduling SCC of size 54 (_io importlib._bootstrap_external importlib _collections_abc typing typing_extensions zipfile codecs contextlib importlib.readers _typeshed importlib._bootstrap pathlib collections.abc re sys.__jit io _frozen_importlib types _ast importlib.metadata._meta subprocess importlib.resources._functional collections sys importlib.resources.abc _typeshed.importlib _frozen_importlib_external posixpath pathlib.types sys._monitoring enum os.path importlib.abc importlib.resources importlib.metadata _codecs genericpath ntpath _warnings builtins dataclasses ast os _winapi zipfile._path zipimport importlib._abc abc _sitebuiltins importlib.machinery annotationlib importlib.resources._common warnings) as inherently stale
+LOG:  Writing zipimport .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi zipimport.meta.ff zipimport.data.ff
+LOG:  Cached module zipimport has changed interface
+LOG:  Writing zipfile._path .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi zipfile\_path\__init__.meta.ff zipfile\_path\__init__.data.ff
+LOG:  Cached module zipfile._path has changed interface
+LOG:  Writing zipfile .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\__init__.pyi zipfile\__init__.meta.ff zipfile\__init__.data.ff
+LOG:  Cached module zipfile has changed interface
+LOG:  Writing warnings .venv\Lib\site-packages\mypy\typeshed\stdlib\warnings.pyi warnings.meta.ff warnings.data.ff
+LOG:  Cached module warnings has changed interface
+LOG:  Writing typing_extensions .venv\Lib\site-packages\mypy\typeshed\stdlib\typing_extensions.pyi typing_extensions.meta.ff typing_extensions.data.ff
+LOG:  Cached module typing_extensions has changed interface
+LOG:  Writing typing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi typing.meta.ff typing.data.ff
+LOG:  Cached module typing has changed interface
+LOG:  Writing types .venv\Lib\site-packages\mypy\typeshed\stdlib\types.pyi types.meta.ff types.data.ff
+LOG:  Cached module types has changed interface
+LOG:  Writing sys._monitoring .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\_monitoring.pyi sys\_monitoring.meta.ff sys\_monitoring.data.ff
+LOG:  Cached module sys._monitoring has changed interface
+LOG:  Writing sys.__jit .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__jit.pyi sys\__jit.meta.ff sys\__jit.data.ff
+LOG:  Cached module sys.__jit has changed interface
+LOG:  Writing sys .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__init__.pyi sys\__init__.meta.ff sys\__init__.data.ff
+LOG:  Cached module sys has changed interface
+LOG:  Writing subprocess .venv\Lib\site-packages\mypy\typeshed\stdlib\subprocess.pyi subprocess.meta.ff subprocess.data.ff
+LOG:  Cached module subprocess has changed interface
+LOG:  Writing re .venv\Lib\site-packages\mypy\typeshed\stdlib\re.pyi re.meta.ff re.data.ff
+LOG:  Cached module re has changed interface
+LOG:  Writing posixpath .venv\Lib\site-packages\mypy\typeshed\stdlib\posixpath.pyi posixpath.meta.ff posixpath.data.ff
+LOG:  Cached module posixpath has changed interface
+LOG:  Writing pathlib.types .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\types.pyi pathlib\types.meta.ff pathlib\types.data.ff
+LOG:  Cached module pathlib.types has changed interface
+LOG:  Writing pathlib .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\__init__.pyi pathlib\__init__.meta.ff pathlib\__init__.data.ff
+LOG:  Cached module pathlib has changed interface
+LOG:  Writing os.path .venv\Lib\site-packages\mypy\typeshed\stdlib\os\path.pyi os\path.meta.ff os\path.data.ff
+LOG:  Cached module os.path has changed interface
+LOG:  Writing os .venv\Lib\site-packages\mypy\typeshed\stdlib\os\__init__.pyi os\__init__.meta.ff os\__init__.data.ff
+LOG:  Cached module os has changed interface
+LOG:  Writing ntpath .venv\Lib\site-packages\mypy\typeshed\stdlib\ntpath.pyi ntpath.meta.ff ntpath.data.ff
+LOG:  Cached module ntpath has changed interface
+LOG:  Writing io .venv\Lib\site-packages\mypy\typeshed\stdlib\io.pyi io.meta.ff io.data.ff
+LOG:  Cached module io has changed interface
+LOG:  Writing importlib.resources.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\abc.pyi importlib\resources\abc.meta.ff importlib\resources\abc.data.ff
+LOG:  Cached module importlib.resources.abc has changed interface
+LOG:  Writing importlib.resources._functional .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_functional.pyi importlib\resources\_functional.meta.ff importlib\resources\_functional.data.ff
+LOG:  Cached module importlib.resources._functional has changed interface
+LOG:  Writing importlib.resources._common .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_common.pyi importlib\resources\_common.meta.ff importlib\resources\_common.data.ff
+LOG:  Cached module importlib.resources._common has changed interface
+LOG:  Writing importlib.resources .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\__init__.pyi importlib\resources\__init__.meta.ff importlib\resources\__init__.data.ff
+LOG:  Cached module importlib.resources has changed interface
+LOG:  Writing importlib.readers .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\readers.pyi importlib\readers.meta.ff importlib\readers.data.ff
+LOG:  Cached module importlib.readers has changed interface
+LOG:  Writing importlib.metadata._meta .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\_meta.pyi importlib\metadata\_meta.meta.ff importlib\metadata\_meta.data.ff
+LOG:  Cached module importlib.metadata._meta has changed interface
+LOG:  Writing importlib.metadata .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\__init__.pyi importlib\metadata\__init__.meta.ff importlib\metadata\__init__.data.ff
+LOG:  Cached module importlib.metadata has changed interface
+LOG:  Writing importlib.machinery .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\machinery.pyi importlib\machinery.meta.ff importlib\machinery.data.ff
+LOG:  Cached module importlib.machinery has changed interface
+LOG:  Writing importlib.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\abc.pyi importlib\abc.meta.ff importlib\abc.data.ff
+LOG:  Cached module importlib.abc has changed interface
+LOG:  Writing importlib._bootstrap_external .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap_external.pyi importlib\_bootstrap_external.meta.ff importlib\_bootstrap_external.data.ff
+LOG:  Cached module importlib._bootstrap_external has changed interface
+LOG:  Writing importlib._bootstrap .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap.pyi importlib\_bootstrap.meta.ff importlib\_bootstrap.data.ff
+LOG:  Cached module importlib._bootstrap has changed interface
+LOG:  Writing importlib._abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_abc.pyi importlib\_abc.meta.ff importlib\_abc.data.ff
+LOG:  Cached module importlib._abc has changed interface
+LOG:  Writing importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\__init__.pyi importlib\__init__.meta.ff importlib\__init__.data.ff
+LOG:  Cached module importlib has changed interface
+LOG:  Writing genericpath .venv\Lib\site-packages\mypy\typeshed\stdlib\genericpath.pyi genericpath.meta.ff genericpath.data.ff
+LOG:  Cached module genericpath has changed interface
+LOG:  Writing enum .venv\Lib\site-packages\mypy\typeshed\stdlib\enum.pyi enum.meta.ff enum.data.ff
+LOG:  Cached module enum has changed interface
+LOG:  Writing dataclasses .venv\Lib\site-packages\mypy\typeshed\stdlib\dataclasses.pyi dataclasses.meta.ff dataclasses.data.ff
+LOG:  Cached module dataclasses has changed interface
+LOG:  Writing contextlib .venv\Lib\site-packages\mypy\typeshed\stdlib\contextlib.pyi contextlib.meta.ff contextlib.data.ff
+LOG:  Cached module contextlib has changed interface
+LOG:  Writing collections.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi collections\abc.meta.ff collections\abc.data.ff
+LOG:  Cached module collections.abc has changed interface
+LOG:  Writing collections .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\__init__.pyi collections\__init__.meta.ff collections\__init__.data.ff
+LOG:  Cached module collections has changed interface
+LOG:  Writing codecs .venv\Lib\site-packages\mypy\typeshed\stdlib\codecs.pyi codecs.meta.ff codecs.data.ff
+LOG:  Cached module codecs has changed interface
+LOG:  Writing ast .venv\Lib\site-packages\mypy\typeshed\stdlib\ast.pyi ast.meta.ff ast.data.ff
+LOG:  Cached module ast has changed interface
+LOG:  Writing annotationlib .venv\Lib\site-packages\mypy\typeshed\stdlib\annotationlib.pyi annotationlib.meta.ff annotationlib.data.ff
+LOG:  Cached module annotationlib has changed interface
+LOG:  Writing abc .venv\Lib\site-packages\mypy\typeshed\stdlib\abc.pyi abc.meta.ff abc.data.ff
+LOG:  Cached module abc has changed interface
+LOG:  Writing _winapi .venv\Lib\site-packages\mypy\typeshed\stdlib\_winapi.pyi _winapi.meta.ff _winapi.data.ff
+LOG:  Cached module _winapi has changed interface
+LOG:  Writing _warnings .venv\Lib\site-packages\mypy\typeshed\stdlib\_warnings.pyi _warnings.meta.ff _warnings.data.ff
+LOG:  Cached module _warnings has changed interface
+LOG:  Writing _typeshed.importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\importlib.pyi _typeshed\importlib.meta.ff _typeshed\importlib.data.ff
+LOG:  Cached module _typeshed.importlib has changed interface
+LOG:  Writing _typeshed .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\__init__.pyi _typeshed\__init__.meta.ff _typeshed\__init__.data.ff
+LOG:  Cached module _typeshed has changed interface
+LOG:  Writing _sitebuiltins .venv\Lib\site-packages\mypy\typeshed\stdlib\_sitebuiltins.pyi _sitebuiltins.meta.ff _sitebuiltins.data.ff
+LOG:  Cached module _sitebuiltins has changed interface
+LOG:  Writing _io .venv\Lib\site-packages\mypy\typeshed\stdlib\_io.pyi _io.meta.ff _io.data.ff
+LOG:  Cached module _io has changed interface
+LOG:  Writing _frozen_importlib_external .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib_external.pyi _frozen_importlib_external.meta.ff _frozen_importlib_external.data.ff
+LOG:  Cached module _frozen_importlib_external has changed interface
+LOG:  Writing _frozen_importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib.pyi _frozen_importlib.meta.ff _frozen_importlib.data.ff
+LOG:  Cached module _frozen_importlib has changed interface
+LOG:  Writing _collections_abc .venv\Lib\site-packages\mypy\typeshed\stdlib\_collections_abc.pyi _collections_abc.meta.ff _collections_abc.data.ff
+LOG:  Cached module _collections_abc has changed interface
+LOG:  Writing _codecs .venv\Lib\site-packages\mypy\typeshed\stdlib\_codecs.pyi _codecs.meta.ff _codecs.data.ff
+LOG:  Cached module _codecs has changed interface
+LOG:  Writing _ast .venv\Lib\site-packages\mypy\typeshed\stdlib\_ast.pyi _ast.meta.ff _ast.data.ff
+LOG:  Cached module _ast has changed interface
+LOG:  Writing builtins .venv\Lib\site-packages\mypy\typeshed\stdlib\builtins.pyi builtins.meta.ff builtins.data.ff
+LOG:  Cached module builtins has changed interface
+LOG:  Scheduling SCC singleton (copyreg) as inherently stale
+LOG:  Scheduling SCC singleton (_interpqueues) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.shared_memory) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.spawn) as inherently stale
+LOG:  Scheduling SCC singleton (_interpreters) as inherently stale
+LOG:  Scheduling SCC singleton (_queue) as inherently stale
+LOG:  Scheduling SCC of size 3 (_ctypes ctypes ctypes._endian) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.process) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.queues) as inherently stale
+LOG:  Scheduling SCC singleton (selectors) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.constants) as inherently stale
+LOG:  Scheduling SCC singleton (pyexpat.model) as inherently stale
+LOG:  Scheduling SCC singleton (pyexpat.errors) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.windows_utils) as inherently stale
+LOG:  Scheduling SCC singleton (concurrent) as inherently stale
+LOG:  Scheduling SCC singleton (_stat) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.timeouts) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.threads) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.exceptions) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.coroutines) as inherently stale
+LOG:  Scheduling SCC singleton (pprint) as inherently stale
+LOG:  Scheduling SCC singleton (jinja2._identifier) as inherently stale
+LOG:  Scheduling SCC singleton (_random) as inherently stale
+LOG:  Scheduling SCC singleton (xml) as inherently stale
+LOG:  Scheduling SCC singleton (importlib.util) as inherently stale
+LOG:  Scheduling SCC singleton (fnmatch) as inherently stale
+LOG:  Scheduling SCC singleton (errno) as inherently stale
+LOG:  Scheduling SCC singleton (markupsafe._native) as inherently stale
+LOG:  Scheduling SCC singleton (markupsafe._speedups) as inherently stale
+LOG:  Scheduling SCC singleton (xml.etree) as inherently stale
+LOG:  Scheduling SCC singleton (urllib) as inherently stale
+LOG:  Scheduling SCC singleton (email.errors) as inherently stale
+LOG:  Scheduling SCC singleton (urllib.parse) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.bindings.conditions) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.bindings.grammar) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.bindings) as inherently stale
+LOG:  Scheduling SCC singleton (opcode) as inherently stale
+LOG:  Scheduling SCC singleton (_weakrefset) as inherently stale
+LOG:  Scheduling SCC singleton (zoneinfo._tzpath) as inherently stale
+LOG:  Scheduling SCC singleton (zoneinfo._common) as inherently stale
+LOG:  Scheduling SCC singleton (_struct) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.rendering) as inherently stale
+LOG:  Scheduling SCC singleton (_contextvars) as inherently stale
+LOG:  Scheduling SCC singleton (signal) as inherently stale
+LOG:  Scheduling SCC of size 2 (_pickle pickle) as inherently stale
+LOG:  Scheduling SCC singleton (itertools) as inherently stale
+LOG:  Scheduling SCC singleton (keyword) as inherently stale
+LOG:  Scheduling SCC singleton (textwrap) as inherently stale
+LOG:  Scheduling SCC singleton (marshal) as inherently stale
+LOG:  Scheduling SCC singleton (json.encoder) as inherently stale
+LOG:  Scheduling SCC singleton (json.decoder) as inherently stale
+LOG:  Scheduling SCC singleton (http) as inherently stale
+LOG:  Scheduling SCC singleton (string) as inherently stale
+LOG:  Scheduling SCC singleton (base64) as inherently stale
+LOG:  Scheduling SCC singleton (ipaddress) as inherently stale
+LOG:  Scheduling SCC of size 2 (operator _operator) as inherently stale
+LOG:  Scheduling SCC singleton (typing_inspection) as inherently stale
+LOG:  Scheduling SCC singleton (typing_inspection.typing_objects) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic._internal._internal_dataclass) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic._internal) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic.deprecated) as inherently stale
+LOG:  Scheduling SCC singleton (PySide6) as inherently stale
+LOG:  Scheduling SCC of size 2 (_socket socket) as inherently stale
+LOG:  Scheduling SCC singleton (traceback) as inherently stale
+LOG:  Scheduling SCC singleton (tempfile) as inherently stale
+LOG:  Scheduling SCC singleton (platform) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.diagnostics) as inherently stale
+LOG:  Scheduling SCC singleton (numbers) as inherently stale
+LOG:  Scheduling SCC singleton (time) as inherently stale
+LOG:  Scheduling SCC singleton (_markupbase) as inherently stale
+LOG:  Scheduling SCC singleton (html) as inherently stale
+LOG:  Scheduling SCC singleton (_hashlib) as inherently stale
+LOG:  Scheduling SCC singleton (_blake2) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.project_io) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.version) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.execution) as inherently stale
+LOG:  Scheduling SCC singleton (math) as inherently stale
+LOG:  Scheduling SCC singleton (functools) as inherently stale
+LOG:  Scheduling SCC singleton (copy) as inherently stale
+LOG:  Scheduling SCC singleton (unicodedata) as inherently stale
+LOG:  Scheduling SCC singleton (uuid) as inherently stale
+LOG:  Scheduling SCC singleton (__future__) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.schema) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.diagnostics) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application) as inherently stale
+LOG:  Writing copyreg .venv\Lib\site-packages\mypy\typeshed\stdlib\copyreg.pyi copyreg.meta.ff copyreg.data.ff
+LOG:  Cached module copyreg has changed interface
+LOG:  Writing _interpqueues .venv\Lib\site-packages\mypy\typeshed\stdlib\_interpqueues.pyi _interpqueues.meta.ff _interpqueues.data.ff
+LOG:  Cached module _interpqueues has changed interface
+LOG:  Scheduling SCC singleton (concurrent.interpreters._crossinterp) as inherently stale
+LOG:  Writing multiprocessing.shared_memory .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\shared_memory.pyi multiprocessing\shared_memory.meta.ff multiprocessing\shared_memory.data.ff
+LOG:  Cached module multiprocessing.shared_memory has changed interface
+LOG:  Writing multiprocessing.spawn .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\spawn.pyi multiprocessing\spawn.meta.ff multiprocessing\spawn.data.ff
+LOG:  Cached module multiprocessing.spawn has changed interface
+LOG:  Writing _interpreters .venv\Lib\site-packages\mypy\typeshed\stdlib\_interpreters.pyi _interpreters.meta.ff _interpreters.data.ff
+LOG:  Cached module _interpreters has changed interface
+LOG:  Writing _queue .venv\Lib\site-packages\mypy\typeshed\stdlib\_queue.pyi _queue.meta.ff _queue.data.ff
+LOG:  Cached module _queue has changed interface
+LOG:  Writing ctypes._endian .venv\Lib\site-packages\mypy\typeshed\stdlib\ctypes\_endian.pyi ctypes\_endian.meta.ff ctypes\_endian.data.ff
+LOG:  Cached module ctypes._endian has changed interface
+LOG:  Writing _ctypes .venv\Lib\site-packages\mypy\typeshed\stdlib\_ctypes.pyi _ctypes.meta.ff _ctypes.data.ff
+LOG:  Cached module _ctypes has changed interface
+LOG:  Writing ctypes .venv\Lib\site-packages\mypy\typeshed\stdlib\ctypes\__init__.pyi ctypes\__init__.meta.ff ctypes\__init__.data.ff
+LOG:  Cached module ctypes has changed interface
+LOG:  Writing multiprocessing.process .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\process.pyi multiprocessing\process.meta.ff multiprocessing\process.data.ff
+LOG:  Cached module multiprocessing.process has changed interface
+LOG:  Writing multiprocessing.queues .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\queues.pyi multiprocessing\queues.meta.ff multiprocessing\queues.data.ff
+LOG:  Cached module multiprocessing.queues has changed interface
+LOG:  Writing selectors .venv\Lib\site-packages\mypy\typeshed\stdlib\selectors.pyi selectors.meta.ff selectors.data.ff
+LOG:  Cached module selectors has changed interface
+LOG:  Writing asyncio.constants .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\constants.pyi asyncio\constants.meta.ff asyncio\constants.data.ff
+LOG:  Cached module asyncio.constants has changed interface
+LOG:  Writing pyexpat.model .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\model.pyi pyexpat\model.meta.ff pyexpat\model.data.ff
+LOG:  Cached module pyexpat.model has changed interface
+LOG:  Writing pyexpat.errors .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\errors.pyi pyexpat\errors.meta.ff pyexpat\errors.data.ff
+LOG:  Cached module pyexpat.errors has changed interface
+LOG:  Scheduling SCC of size 2 (xml.parsers.expat pyexpat) as inherently stale
+LOG:  Writing asyncio.windows_utils .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\windows_utils.pyi asyncio\windows_utils.meta.ff asyncio\windows_utils.data.ff
+LOG:  Cached module asyncio.windows_utils has changed interface
+LOG:  Writing concurrent .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\__init__.pyi concurrent\__init__.meta.ff concurrent\__init__.data.ff
+LOG:  Cached module concurrent has changed interface
+LOG:  Writing _stat .venv\Lib\site-packages\mypy\typeshed\stdlib\_stat.pyi _stat.meta.ff _stat.data.ff
+LOG:  Cached module _stat has changed interface
+LOG:  Scheduling SCC singleton (stat) as inherently stale
+LOG:  Writing asyncio.timeouts .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\timeouts.pyi asyncio\timeouts.meta.ff asyncio\timeouts.data.ff
+LOG:  Cached module asyncio.timeouts has changed interface
+LOG:  Writing asyncio.threads .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\threads.pyi asyncio\threads.meta.ff asyncio\threads.data.ff
+LOG:  Cached module asyncio.threads has changed interface
+LOG:  Writing asyncio.exceptions .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\exceptions.pyi asyncio\exceptions.meta.ff asyncio\exceptions.data.ff
+LOG:  Cached module asyncio.exceptions has changed interface
+LOG:  Writing asyncio.coroutines .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\coroutines.pyi asyncio\coroutines.meta.ff asyncio\coroutines.data.ff
+LOG:  Cached module asyncio.coroutines has changed interface
+LOG:  Writing pprint .venv\Lib\site-packages\mypy\typeshed\stdlib\pprint.pyi pprint.meta.ff pprint.data.ff
+LOG:  Cached module pprint has changed interface
+LOG:  Writing jinja2._identifier .venv\Lib\site-packages\jinja2\_identifier.py jinja2\_identifier.meta.ff jinja2\_identifier.data.ff
+LOG:  Cached module jinja2._identifier has changed interface
+LOG:  Writing _random .venv\Lib\site-packages\mypy\typeshed\stdlib\_random.pyi _random.meta.ff _random.data.ff
+LOG:  Cached module _random has changed interface
+LOG:  Writing xml .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\__init__.pyi xml\__init__.meta.ff xml\__init__.data.ff
+LOG:  Cached module xml has changed interface
+LOG:  Writing importlib.util .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\util.pyi importlib\util.meta.ff importlib\util.data.ff
+LOG:  Cached module importlib.util has changed interface
+LOG:  Writing fnmatch .venv\Lib\site-packages\mypy\typeshed\stdlib\fnmatch.pyi fnmatch.meta.ff fnmatch.data.ff
+LOG:  Cached module fnmatch has changed interface
+LOG:  Writing errno .venv\Lib\site-packages\mypy\typeshed\stdlib\errno.pyi errno.meta.ff errno.data.ff
+LOG:  Cached module errno has changed interface
+LOG:  Writing markupsafe._native .venv\Lib\site-packages\markupsafe\_native.py markupsafe\_native.meta.ff markupsafe\_native.data.ff
+LOG:  Cached module markupsafe._native has changed interface
+LOG:  Writing markupsafe._speedups .venv\Lib\site-packages\markupsafe\_speedups.pyi markupsafe\_speedups.meta.ff markupsafe\_speedups.data.ff
+LOG:  Cached module markupsafe._speedups has changed interface
+LOG:  Writing xml.etree .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\etree\__init__.pyi xml\etree\__init__.meta.ff xml\etree\__init__.data.ff
+LOG:  Cached module xml.etree has changed interface
+LOG:  Writing urllib .venv\Lib\site-packages\mypy\typeshed\stdlib\urllib\__init__.pyi urllib\__init__.meta.ff urllib\__init__.data.ff
+LOG:  Cached module urllib has changed interface
+LOG:  Writing email.errors .venv\Lib\site-packages\mypy\typeshed\stdlib\email\errors.pyi email\errors.meta.ff email\errors.data.ff
+LOG:  Cached module email.errors has changed interface
+LOG:  Scheduling SCC of size 7 (email.contentmanager email._policybase email.charset email.header email.policy email.message email) as inherently stale
+LOG:  Writing urllib.parse .venv\Lib\site-packages\mypy\typeshed\stdlib\urllib\parse.pyi urllib\parse.meta.ff urllib\parse.data.ff
+LOG:  Cached module urllib.parse has changed interface
+LOG:  Writing componentpress.bindings.conditions src\componentpress\bindings\conditions.py componentpress\bindings\conditions.meta.ff componentpress\bindings\conditions.data.ff
+LOG:  Cached module componentpress.bindings.conditions has changed interface
+LOG:  Writing componentpress.bindings.grammar src\componentpress\bindings\grammar.py componentpress\bindings\grammar.meta.ff componentpress\bindings\grammar.data.ff
+LOG:  Cached module componentpress.bindings.grammar has changed interface
+LOG:  Writing componentpress.bindings src\componentpress\bindings\__init__.py componentpress\bindings\__init__.meta.ff componentpress\bindings\__init__.data.ff
+LOG:  Cached module componentpress.bindings has changed interface
+LOG:  Writing opcode .venv\Lib\site-packages\mypy\typeshed\stdlib\opcode.pyi opcode.meta.ff opcode.data.ff
+LOG:  Cached module opcode has changed interface
+LOG:  Scheduling SCC singleton (dis) as inherently stale
+LOG:  Writing _weakrefset .venv\Lib\site-packages\mypy\typeshed\stdlib\_weakrefset.pyi _weakrefset.meta.ff _weakrefset.data.ff
+LOG:  Cached module _weakrefset has changed interface
+LOG:  Scheduling SCC of size 2 (_weakref weakref) as inherently stale
+LOG:  Writing zoneinfo._tzpath .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\_tzpath.pyi zoneinfo\_tzpath.meta.ff zoneinfo\_tzpath.data.ff
+LOG:  Cached module zoneinfo._tzpath has changed interface
+LOG:  Writing zoneinfo._common .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\_common.pyi zoneinfo\_common.meta.ff zoneinfo\_common.data.ff
+LOG:  Cached module zoneinfo._common has changed interface
+LOG:  Writing _struct .venv\Lib\site-packages\mypy\typeshed\stdlib\_struct.pyi _struct.meta.ff _struct.data.ff
+LOG:  Cached module _struct has changed interface
+LOG:  Scheduling SCC singleton (struct) as inherently stale
+LOG:  Writing componentpress.rendering src\componentpress\rendering\__init__.py componentpress\rendering\__init__.meta.ff componentpress\rendering\__init__.data.ff
+LOG:  Cached module componentpress.rendering has changed interface
+LOG:  Writing _contextvars .venv\Lib\site-packages\mypy\typeshed\stdlib\_contextvars.pyi _contextvars.meta.ff _contextvars.data.ff
+LOG:  Cached module _contextvars has changed interface
+LOG:  Scheduling SCC singleton (contextvars) as inherently stale
+LOG:  Writing signal .venv\Lib\site-packages\mypy\typeshed\stdlib\signal.pyi signal.meta.ff signal.data.ff
+LOG:  Cached module signal has changed interface
+LOG:  Writing _pickle .venv\Lib\site-packages\mypy\typeshed\stdlib\_pickle.pyi _pickle.meta.ff _pickle.data.ff
+LOG:  Cached module _pickle has changed interface
+LOG:  Writing pickle .venv\Lib\site-packages\mypy\typeshed\stdlib\pickle.pyi pickle.meta.ff pickle.data.ff
+LOG:  Cached module pickle has changed interface
+LOG:  Writing itertools .venv\Lib\site-packages\mypy\typeshed\stdlib\itertools.pyi itertools.meta.ff itertools.data.ff
+LOG:  Cached module itertools has changed interface
+LOG:  Writing keyword .venv\Lib\site-packages\mypy\typeshed\stdlib\keyword.pyi keyword.meta.ff keyword.data.ff
+LOG:  Cached module keyword has changed interface
+LOG:  Writing textwrap .venv\Lib\site-packages\mypy\typeshed\stdlib\textwrap.pyi textwrap.meta.ff textwrap.data.ff
+LOG:  Cached module textwrap has changed interface
+LOG:  Writing marshal .venv\Lib\site-packages\mypy\typeshed\stdlib\marshal.pyi marshal.meta.ff marshal.data.ff
+LOG:  Cached module marshal has changed interface
+LOG:  Writing json.encoder .venv\Lib\site-packages\mypy\typeshed\stdlib\json\encoder.pyi json\encoder.meta.ff json\encoder.data.ff
+LOG:  Cached module json.encoder has changed interface
+LOG:  Writing json.decoder .venv\Lib\site-packages\mypy\typeshed\stdlib\json\decoder.pyi json\decoder.meta.ff json\decoder.data.ff
+LOG:  Cached module json.decoder has changed interface
+LOG:  Scheduling SCC singleton (json) as inherently stale
+LOG:  Writing http .venv\Lib\site-packages\mypy\typeshed\stdlib\http\__init__.pyi http\__init__.meta.ff http\__init__.data.ff
+LOG:  Cached module http has changed interface
+LOG:  Writing string .venv\Lib\site-packages\mypy\typeshed\stdlib\string\__init__.pyi string\__init__.meta.ff string\__init__.data.ff
+LOG:  Cached module string has changed interface
+LOG:  Writing base64 .venv\Lib\site-packages\mypy\typeshed\stdlib\base64.pyi base64.meta.ff base64.data.ff
+LOG:  Cached module base64 has changed interface
+LOG:  Writing ipaddress .venv\Lib\site-packages\mypy\typeshed\stdlib\ipaddress.pyi ipaddress.meta.ff ipaddress.data.ff
+LOG:  Cached module ipaddress has changed interface
+LOG:  Writing _operator .venv\Lib\site-packages\mypy\typeshed\stdlib\_operator.pyi _operator.meta.ff _operator.data.ff
+LOG:  Cached module _operator has changed interface
+LOG:  Writing operator .venv\Lib\site-packages\mypy\typeshed\stdlib\operator.pyi operator.meta.ff operator.data.ff
+LOG:  Cached module operator has changed interface
+LOG:  Writing typing_inspection .venv\Lib\site-packages\typing_inspection\__init__.py typing_inspection\__init__.meta.ff typing_inspection\__init__.data.ff
+LOG:  Cached module typing_inspection has changed interface
+LOG:  Writing typing_inspection.typing_objects .venv\Lib\site-packages\typing_inspection\typing_objects.pyi typing_inspection\typing_objects.meta.ff typing_inspection\typing_objects.data.ff
+LOG:  Cached module typing_inspection.typing_objects has changed interface
+LOG:  Writing pydantic._internal._internal_dataclass .venv\Lib\site-packages\pydantic\_internal\_internal_dataclass.py pydantic\_internal\_internal_dataclass.meta.ff pydantic\_internal\_internal_dataclass.data.ff
+LOG:  Cached module pydantic._internal._internal_dataclass has changed interface
+LOG:  Writing pydantic._internal .venv\Lib\site-packages\pydantic\_internal\__init__.py pydantic\_internal\__init__.meta.ff pydantic\_internal\__init__.data.ff
+LOG:  Cached module pydantic._internal has changed interface
+LOG:  Writing pydantic.deprecated .venv\Lib\site-packages\pydantic\deprecated\__init__.py pydantic\deprecated\__init__.meta.ff pydantic\deprecated\__init__.data.ff
+LOG:  Cached module pydantic.deprecated has changed interface
+LOG:  Writing PySide6 .venv\Lib\site-packages\PySide6\__init__.py PySide6\__init__.meta.ff PySide6\__init__.data.ff
+LOG:  Cached module PySide6 has changed interface
+LOG:  Writing _socket .venv\Lib\site-packages\mypy\typeshed\stdlib\_socket.pyi _socket.meta.ff _socket.data.ff
+LOG:  Cached module _socket has changed interface
+LOG:  Writing socket .venv\Lib\site-packages\mypy\typeshed\stdlib\socket.pyi socket.meta.ff socket.data.ff
+LOG:  Cached module socket has changed interface
+LOG:  Scheduling SCC singleton (multiprocessing.resource_sharer) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.connection) as inherently stale
+LOG:  Scheduling SCC of size 2 (ssl _ssl) as inherently stale
+LOG:  Writing traceback .venv\Lib\site-packages\mypy\typeshed\stdlib\traceback.pyi traceback.meta.ff traceback.data.ff
+LOG:  Cached module traceback has changed interface
+LOG:  Writing tempfile .venv\Lib\site-packages\mypy\typeshed\stdlib\tempfile.pyi tempfile.meta.ff tempfile.data.ff
+LOG:  Cached module tempfile has changed interface
+LOG:  Writing platform .venv\Lib\site-packages\mypy\typeshed\stdlib\platform.pyi platform.meta.ff platform.data.ff
+LOG:  Cached module platform has changed interface
+LOG:  Writing componentpress.diagnostics src\componentpress\diagnostics\__init__.py componentpress\diagnostics\__init__.meta.ff componentpress\diagnostics\__init__.data.ff
+LOG:  Cached module componentpress.diagnostics has changed interface
+LOG:  Writing numbers .venv\Lib\site-packages\mypy\typeshed\stdlib\numbers.pyi numbers.meta.ff numbers.data.ff
+LOG:  Cached module numbers has changed interface
+LOG:  Scheduling SCC of size 2 (decimal _decimal) as inherently stale
+LOG:  Writing time .venv\Lib\site-packages\mypy\typeshed\stdlib\time.pyi time.meta.ff time.data.ff
+LOG:  Cached module time has changed interface
+LOG:  Scheduling SCC singleton (datetime) as inherently stale
+LOG:  Writing _markupbase .venv\Lib\site-packages\mypy\typeshed\stdlib\_markupbase.pyi _markupbase.meta.ff _markupbase.data.ff
+LOG:  Cached module _markupbase has changed interface
+LOG:  Scheduling SCC singleton (html.parser) as inherently stale
+LOG:  Writing html .venv\Lib\site-packages\mypy\typeshed\stdlib\html\__init__.pyi html\__init__.meta.ff html\__init__.data.ff
+LOG:  Cached module html has changed interface
+LOG:  Writing _hashlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_hashlib.pyi _hashlib.meta.ff _hashlib.data.ff
+LOG:  Cached module _hashlib has changed interface
+LOG:  Writing _blake2 .venv\Lib\site-packages\mypy\typeshed\stdlib\_blake2.pyi _blake2.meta.ff _blake2.data.ff
+LOG:  Cached module _blake2 has changed interface
+LOG:  Scheduling SCC singleton (hashlib) as inherently stale
+LOG:  Writing componentpress.project_io src\componentpress\project_io\__init__.py componentpress\project_io\__init__.meta.ff componentpress\project_io\__init__.data.ff
+LOG:  Cached module componentpress.project_io has changed interface
+LOG:  Writing componentpress.version src\componentpress\version.py componentpress\version.meta.ff componentpress\version.data.ff
+LOG:  Cached module componentpress.version has changed interface
+LOG:  Scheduling SCC singleton (componentpress) as inherently stale
+LOG:  Writing componentpress.execution src\componentpress\execution\__init__.py componentpress\execution\__init__.meta.ff componentpress\execution\__init__.data.ff
+LOG:  Cached module componentpress.execution has changed interface
+LOG:  Writing math .venv\Lib\site-packages\mypy\typeshed\stdlib\math\__init__.pyi math\__init__.meta.ff math\__init__.data.ff
+LOG:  Cached module math has changed interface
+LOG:  Writing functools .venv\Lib\site-packages\mypy\typeshed\stdlib\functools.pyi functools.meta.ff functools.data.ff
+LOG:  Cached module functools has changed interface
+LOG:  Writing copy .venv\Lib\site-packages\mypy\typeshed\stdlib\copy.pyi copy.meta.ff copy.data.ff
+LOG:  Cached module copy has changed interface
+LOG:  Writing unicodedata .venv\Lib\site-packages\mypy\typeshed\stdlib\unicodedata.pyi unicodedata.meta.ff unicodedata.data.ff
+LOG:  Cached module unicodedata has changed interface
+LOG:  Writing uuid .venv\Lib\site-packages\mypy\typeshed\stdlib\uuid.pyi uuid.meta.ff uuid.data.ff
+LOG:  Cached module uuid has changed interface
+LOG:  Writing __future__ .venv\Lib\site-packages\mypy\typeshed\stdlib\__future__.pyi __future__.meta.ff __future__.data.ff
+LOG:  Cached module __future__ has changed interface
+LOG:  Scheduling SCC singleton (markupsafe) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic._internal._forward_ref) as inherently stale
+LOG:  Scheduling SCC singleton (typing_inspection.introspection) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic._internal._namespace_utils) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.identifiers) as inherently stale
+LOG:  Writing componentpress.domain.schema src\componentpress\domain\schema.py componentpress\domain\schema.meta.ff componentpress\domain\schema.data.ff
+LOG:  Cached module componentpress.domain.schema has changed interface
+LOG:  Writing componentpress.domain.diagnostics src\componentpress\domain\diagnostics.py componentpress\domain\diagnostics.meta.ff componentpress\domain\diagnostics.data.ff
+LOG:  Cached module componentpress.domain.diagnostics has changed interface
+LOG:  Scheduling SCC singleton (componentpress.execution.cleanup) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.project_io.paths) as inherently stale
+LOG:  Writing componentpress.domain src\componentpress\domain\__init__.py componentpress\domain\__init__.meta.ff componentpress\domain\__init__.data.ff
+LOG:  Cached module componentpress.domain has changed interface
+LOG:  Writing componentpress.application src\componentpress\application\__init__.py componentpress\application\__init__.meta.ff componentpress\application\__init__.data.ff
+LOG:  Cached module componentpress.application has changed interface
+LOG:  Writing concurrent.interpreters._crossinterp .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\_crossinterp.pyi concurrent\interpreters\_crossinterp.meta.ff concurrent\interpreters\_crossinterp.data.ff
+LOG:  Cached module concurrent.interpreters._crossinterp has changed interface
+LOG:  Writing pyexpat .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\__init__.pyi pyexpat\__init__.meta.ff pyexpat\__init__.data.ff
+LOG:  Cached module pyexpat has changed interface
+LOG:  Writing xml.parsers.expat .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\parsers\expat\__init__.pyi xml\parsers\expat\__init__.meta.ff xml\parsers\expat\__init__.data.ff
+LOG:  Cached module xml.parsers.expat has changed interface
+LOG:  Scheduling SCC singleton (xml.parsers) as inherently stale
+LOG:  Scheduling SCC singleton (xml.etree.ElementTree) as inherently stale
+LOG:  Writing stat .venv\Lib\site-packages\mypy\typeshed\stdlib\stat.pyi stat.meta.ff stat.data.ff
+LOG:  Cached module stat has changed interface
+LOG:  Writing email.header .venv\Lib\site-packages\mypy\typeshed\stdlib\email\header.pyi email\header.meta.ff email\header.data.ff
+LOG:  Cached module email.header has changed interface
+LOG:  Writing email.policy .venv\Lib\site-packages\mypy\typeshed\stdlib\email\policy.pyi email\policy.meta.ff email\policy.data.ff
+LOG:  Cached module email.policy has changed interface
+LOG:  Writing email.contentmanager .venv\Lib\site-packages\mypy\typeshed\stdlib\email\contentmanager.pyi email\contentmanager.meta.ff email\contentmanager.data.ff
+LOG:  Cached module email.contentmanager has changed interface
+LOG:  Writing email.charset .venv\Lib\site-packages\mypy\typeshed\stdlib\email\charset.pyi email\charset.meta.ff email\charset.data.ff
+LOG:  Cached module email.charset has changed interface
+LOG:  Writing email .venv\Lib\site-packages\mypy\typeshed\stdlib\email\__init__.pyi email\__init__.meta.ff email\__init__.data.ff
+LOG:  Cached module email has changed interface
+LOG:  Writing email._policybase .venv\Lib\site-packages\mypy\typeshed\stdlib\email\_policybase.pyi email\_policybase.meta.ff email\_policybase.data.ff
+LOG:  Cached module email._policybase has changed interface
+LOG:  Writing email.message .venv\Lib\site-packages\mypy\typeshed\stdlib\email\message.pyi email\message.meta.ff email\message.data.ff
+LOG:  Cached module email.message has changed interface
+LOG:  Writing dis .venv\Lib\site-packages\mypy\typeshed\stdlib\dis.pyi dis.meta.ff dis.data.ff
+LOG:  Cached module dis has changed interface
+LOG:  Scheduling SCC singleton (inspect) as inherently stale
+LOG:  Writing _weakref .venv\Lib\site-packages\mypy\typeshed\stdlib\_weakref.pyi _weakref.meta.ff _weakref.data.ff
+LOG:  Cached module _weakref has changed interface
+LOG:  Writing weakref .venv\Lib\site-packages\mypy\typeshed\stdlib\weakref.pyi weakref.meta.ff weakref.data.ff
+LOG:  Cached module weakref has changed interface
+LOG:  Writing struct .venv\Lib\site-packages\mypy\typeshed\stdlib\struct.pyi struct.meta.ff struct.data.ff
+LOG:  Cached module struct has changed interface
+LOG:  Scheduling SCC of size 2 (shiboken6.Shiboken shiboken6) as inherently stale
+LOG:  Writing contextvars .venv\Lib\site-packages\mypy\typeshed\stdlib\contextvars.pyi contextvars.meta.ff contextvars.data.ff
+LOG:  Cached module contextvars has changed interface
+LOG:  Scheduling SCC of size 2 (threading _thread) as inherently stale
+LOG:  Writing json .venv\Lib\site-packages\mypy\typeshed\stdlib\json\__init__.pyi json\__init__.meta.ff json\__init__.data.ff
+LOG:  Cached module json has changed interface
+LOG:  Scheduling SCC singleton (componentpress.i18n) as inherently stale
+LOG:  Writing multiprocessing.resource_sharer .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\resource_sharer.pyi multiprocessing\resource_sharer.meta.ff multiprocessing\resource_sharer.data.ff
+LOG:  Cached module multiprocessing.resource_sharer has changed interface
+LOG:  Writing multiprocessing.connection .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\connection.pyi multiprocessing\connection.meta.ff multiprocessing\connection.data.ff
+LOG:  Cached module multiprocessing.connection has changed interface
+LOG:  Writing _ssl .venv\Lib\site-packages\mypy\typeshed\stdlib\_ssl.pyi _ssl.meta.ff _ssl.data.ff
+LOG:  Cached module _ssl has changed interface
+LOG:  Writing ssl .venv\Lib\site-packages\mypy\typeshed\stdlib\ssl.pyi ssl.meta.ff ssl.data.ff
+LOG:  Cached module ssl has changed interface
+LOG:  Scheduling SCC singleton (http.client) as inherently stale
+LOG:  Writing _decimal .venv\Lib\site-packages\mypy\typeshed\stdlib\_decimal.pyi _decimal.meta.ff _decimal.data.ff
+LOG:  Cached module _decimal has changed interface
+LOG:  Writing decimal .venv\Lib\site-packages\mypy\typeshed\stdlib\decimal.pyi decimal.meta.ff decimal.data.ff
+LOG:  Cached module decimal has changed interface
+LOG:  Scheduling SCC singleton (fractions) as inherently stale
+LOG:  Writing datetime .venv\Lib\site-packages\mypy\typeshed\stdlib\datetime.pyi datetime.meta.ff datetime.data.ff
+LOG:  Cached module datetime has changed interface
+LOG:  Scheduling SCC singleton (zoneinfo) as inherently stale
+LOG:  Scheduling SCC singleton (annotated_types) as inherently stale
+LOG:  Scheduling SCC of size 3 (pydantic_core pydantic_core.core_schema pydantic_core._pydantic_core) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.values) as inherently stale
+LOG:  Writing html.parser .venv\Lib\site-packages\mypy\typeshed\stdlib\html\parser.pyi html\parser.meta.ff html\parser.data.ff
+LOG:  Cached module html.parser has changed interface
+LOG:  Scheduling SCC singleton (componentpress.bindings.html_policy) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.html_resources) as inherently stale
+LOG:  Writing hashlib .venv\Lib\site-packages\mypy\typeshed\stdlib\hashlib.pyi hashlib.meta.ff hashlib.data.ff
+LOG:  Cached module hashlib has changed interface
+LOG:  Scheduling SCC singleton (componentpress.project_io.snapshot_capture) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.project_io.files) as inherently stale
+LOG:  Writing componentpress src\componentpress\__init__.py componentpress\__init__.meta.ff componentpress\__init__.data.ff
+LOG:  Cached module componentpress has changed interface
+LOG:  Writing markupsafe .venv\Lib\site-packages\markupsafe\__init__.py markupsafe\__init__.meta.ff markupsafe\__init__.data.ff
+LOG:  Cached module markupsafe has changed interface
+LOG:  Writing pydantic._internal._forward_ref .venv\Lib\site-packages\pydantic\_internal\_forward_ref.py pydantic\_internal\_forward_ref.meta.ff pydantic\_internal\_forward_ref.data.ff
+LOG:  Cached module pydantic._internal._forward_ref has changed interface
+LOG:  Writing typing_inspection.introspection .venv\Lib\site-packages\typing_inspection\introspection.py typing_inspection\introspection.meta.ff typing_inspection\introspection.data.ff
+LOG:  Cached module typing_inspection.introspection has changed interface
+LOG:  Writing pydantic._internal._namespace_utils .venv\Lib\site-packages\pydantic\_internal\_namespace_utils.py pydantic\_internal\_namespace_utils.meta.ff pydantic\_internal\_namespace_utils.data.ff
+LOG:  Cached module pydantic._internal._namespace_utils has changed interface
+LOG:  Writing componentpress.application.identifiers src\componentpress\application\identifiers.py componentpress\application\identifiers.meta.ff componentpress\application\identifiers.data.ff
+LOG:  Cached module componentpress.application.identifiers has changed interface
+LOG:  Writing componentpress.execution.cleanup src\componentpress\execution\cleanup.py componentpress\execution\cleanup.meta.ff componentpress\execution\cleanup.data.ff
+LOG:  Cached module componentpress.execution.cleanup has changed interface
+LOG:  Writing componentpress.project_io.paths src\componentpress\project_io\paths.py componentpress\project_io\paths.meta.ff componentpress\project_io\paths.data.ff
+LOG:  Cached module componentpress.project_io.paths has changed interface
+LOG:  Writing xml.parsers .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\parsers\__init__.pyi xml\parsers\__init__.meta.ff xml\parsers\__init__.data.ff
+LOG:  Cached module xml.parsers has changed interface
+LOG:  Writing xml.etree.ElementTree .venv\Lib\site-packages\mypy\typeshed\stdlib\xml\etree\ElementTree.pyi xml\etree\ElementTree.meta.ff xml\etree\ElementTree.data.ff
+LOG:  Cached module xml.etree.ElementTree has changed interface
+LOG:  Writing inspect .venv\Lib\site-packages\mypy\typeshed\stdlib\inspect.pyi inspect.meta.ff inspect.data.ff
+LOG:  Cached module inspect has changed interface
+LOG:  Scheduling SCC singleton (pydantic._internal._docs_extraction) as inherently stale
+LOG:  Writing shiboken6.Shiboken .venv\Lib\site-packages\shiboken6\Shiboken.pyi shiboken6\Shiboken.meta.ff shiboken6\Shiboken.data.ff
+LOG:  Cached module shiboken6.Shiboken has changed interface
+LOG:  Writing shiboken6 .venv\Lib\site-packages\shiboken6\__init__.py shiboken6\__init__.meta.ff shiboken6\__init__.data.ff
+LOG:  Cached module shiboken6 has changed interface
+LOG:  Scheduling SCC singleton (PySide6.QtCore) as inherently stale
+LOG:  Writing _thread .venv\Lib\site-packages\mypy\typeshed\stdlib\_thread.pyi _thread.meta.ff _thread.data.ff
+LOG:  Cached module _thread has changed interface
+LOG:  Writing threading .venv\Lib\site-packages\mypy\typeshed\stdlib\threading.pyi threading.meta.ff threading.data.ff
+LOG:  Cached module threading has changed interface
+LOG:  Scheduling SCC singleton (queue) as inherently stale
+LOG:  Scheduling SCC singleton (asyncio.mixins) as inherently stale
+LOG:  Scheduling SCC singleton (logging) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.execution.cancellation) as inherently stale
+LOG:  Writing componentpress.i18n src\componentpress\i18n\__init__.py componentpress\i18n\__init__.meta.ff componentpress\i18n\__init__.data.ff
+LOG:  Cached module componentpress.i18n has changed interface
+LOG:  Writing http.client .venv\Lib\site-packages\mypy\typeshed\stdlib\http\client.pyi http\client.meta.ff http\client.data.ff
+LOG:  Cached module http.client has changed interface
+LOG:  Writing fractions .venv\Lib\site-packages\mypy\typeshed\stdlib\fractions.pyi fractions.meta.ff fractions.data.ff
+LOG:  Cached module fractions has changed interface
+LOG:  Scheduling SCC singleton (random) as inherently stale
+LOG:  Writing zoneinfo .venv\Lib\site-packages\mypy\typeshed\stdlib\zoneinfo\__init__.pyi zoneinfo\__init__.meta.ff zoneinfo\__init__.data.ff
+LOG:  Cached module zoneinfo has changed interface
+LOG:  Writing annotated_types .venv\Lib\site-packages\annotated_types\__init__.py annotated_types\__init__.meta.ff annotated_types\__init__.data.ff
+LOG:  Cached module annotated_types has changed interface
+LOG:  Writing pydantic_core.core_schema .venv\Lib\site-packages\pydantic_core\core_schema.py pydantic_core\core_schema.meta.ff pydantic_core\core_schema.data.ff
+LOG:  Cached module pydantic_core.core_schema has changed interface
+LOG:  Writing pydantic_core._pydantic_core .venv\Lib\site-packages\pydantic_core\_pydantic_core.pyi pydantic_core\_pydantic_core.meta.ff pydantic_core\_pydantic_core.data.ff
+LOG:  Cached module pydantic_core._pydantic_core has changed interface
+LOG:  Writing pydantic_core .venv\Lib\site-packages\pydantic_core\__init__.py pydantic_core\__init__.meta.ff pydantic_core\__init__.data.ff
+LOG:  Cached module pydantic_core has changed interface
+LOG:  Scheduling SCC singleton (pydantic._internal._schema_gather) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic.aliases) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic.version) as inherently stale
+LOG:  Writing componentpress.domain.values src\componentpress\domain\values.py componentpress\domain\values.meta.ff componentpress\domain\values.data.ff
+LOG:  Cached module componentpress.domain.values has changed interface
+LOG:  Scheduling SCC singleton (componentpress.data_sources.xlsx_reader) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.copy_mode) as inherently stale
+LOG:  Writing componentpress.bindings.html_policy src\componentpress\bindings\html_policy.py componentpress\bindings\html_policy.meta.ff componentpress\bindings\html_policy.data.ff
+LOG:  Cached module componentpress.bindings.html_policy has changed interface
+LOG:  Writing componentpress.domain.html_resources src\componentpress\domain\html_resources.py componentpress\domain\html_resources.meta.ff componentpress\domain\html_resources.data.ff
+LOG:  Cached module componentpress.domain.html_resources has changed interface
+LOG:  Writing componentpress.project_io.snapshot_capture src\componentpress\project_io\snapshot_capture.py componentpress\project_io\snapshot_capture.meta.ff componentpress\project_io\snapshot_capture.data.ff
+LOG:  Cached module componentpress.project_io.snapshot_capture has changed interface
+LOG:  Writing componentpress.project_io.files src\componentpress\project_io\files.py componentpress\project_io\files.meta.ff componentpress\project_io\files.data.ff
+LOG:  Cached module componentpress.project_io.files has changed interface
+LOG:  Writing pydantic._internal._docs_extraction .venv\Lib\site-packages\pydantic\_internal\_docs_extraction.py pydantic\_internal\_docs_extraction.meta.ff pydantic\_internal\_docs_extraction.data.ff
+LOG:  Cached module pydantic._internal._docs_extraction has changed interface
+LOG:  Writing PySide6.QtCore .venv\Lib\site-packages\PySide6\QtCore.pyi PySide6\QtCore.meta.ff PySide6\QtCore.data.ff
+LOG:  Cached module PySide6.QtCore has changed interface
+LOG:  Scheduling SCC singleton (componentpress.rendering.geometry) as inherently stale
+LOG:  Scheduling SCC singleton (PySide6.QtGui) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.execution.job_store) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.execution.signals) as inherently stale
+LOG:  Writing queue .venv\Lib\site-packages\mypy\typeshed\stdlib\queue.pyi queue.meta.ff queue.data.ff
+LOG:  Cached module queue has changed interface
+LOG:  Scheduling SCC of size 2 (concurrent.interpreters._queues concurrent.interpreters) as inherently stale
+LOG:  Writing asyncio.mixins .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\mixins.pyi asyncio\mixins.meta.ff asyncio\mixins.data.ff
+LOG:  Cached module asyncio.mixins has changed interface
+LOG:  Scheduling SCC singleton (asyncio.queues) as inherently stale
+LOG:  Writing logging .venv\Lib\site-packages\mypy\typeshed\stdlib\logging\__init__.pyi logging\__init__.meta.ff logging\__init__.data.ff
+LOG:  Cached module logging has changed interface
+LOG:  Scheduling SCC singleton (multiprocessing.util) as inherently stale
+LOG:  Scheduling SCC singleton (concurrent.futures._base) as inherently stale
+LOG:  Scheduling SCC singleton (logging.handlers) as inherently stale
+LOG:  Writing componentpress.execution.cancellation src\componentpress\execution\cancellation.py componentpress\execution\cancellation.meta.ff componentpress\execution\cancellation.data.ff
+LOG:  Cached module componentpress.execution.cancellation has changed interface
+LOG:  Writing random .venv\Lib\site-packages\mypy\typeshed\stdlib\random.pyi random.meta.ff random.data.ff
+LOG:  Cached module random has changed interface
+LOG:  Scheduling SCC singleton (jinja2.utils) as inherently stale
+LOG:  Writing pydantic._internal._schema_gather .venv\Lib\site-packages\pydantic\_internal\_schema_gather.py pydantic\_internal\_schema_gather.meta.ff pydantic\_internal\_schema_gather.data.ff
+LOG:  Cached module pydantic._internal._schema_gather has changed interface
+LOG:  Writing pydantic.aliases .venv\Lib\site-packages\pydantic\aliases.py pydantic\aliases.meta.ff pydantic\aliases.data.ff
+LOG:  Cached module pydantic.aliases has changed interface
+LOG:  Writing pydantic.version .venv\Lib\site-packages\pydantic\version.py pydantic\version.meta.ff pydantic\version.data.ff
+LOG:  Cached module pydantic.version has changed interface
+LOG:  Scheduling SCC singleton (pydantic.warnings) as inherently stale
+LOG:  Writing componentpress.data_sources.xlsx_reader src\componentpress\data_sources\xlsx_reader.py componentpress\data_sources\xlsx_reader.meta.ff componentpress\data_sources\xlsx_reader.data.ff
+LOG:  Cached module componentpress.data_sources.xlsx_reader has changed interface
+LOG:  Scheduling SCC singleton (componentpress.data_sources) as inherently stale
+LOG:  Writing componentpress.domain.copy_mode src\componentpress\domain\copy_mode.py componentpress\domain\copy_mode.meta.ff componentpress\domain\copy_mode.data.ff
+LOG:  Cached module componentpress.domain.copy_mode has changed interface
+LOG:  Writing componentpress.rendering.geometry src\componentpress\rendering\geometry.py componentpress\rendering\geometry.meta.ff componentpress\rendering\geometry.data.ff
+LOG:  Cached module componentpress.rendering.geometry has changed interface
+LOG:  Writing PySide6.QtGui .venv\Lib\site-packages\PySide6\QtGui.pyi PySide6\QtGui.meta.ff PySide6\QtGui.data.ff
+LOG:  Cached module PySide6.QtGui has changed interface
+LOG:  Scheduling SCC singleton (componentpress.rendering.resources) as inherently stale
+LOG:  Writing componentpress.execution.job_store src\componentpress\execution\job_store.py componentpress\execution\job_store.meta.ff componentpress\execution\job_store.data.ff
+LOG:  Cached module componentpress.execution.job_store has changed interface
+LOG:  Writing componentpress.execution.signals src\componentpress\execution\signals.py componentpress\execution\signals.meta.ff componentpress\execution\signals.data.ff
+LOG:  Cached module componentpress.execution.signals has changed interface
+LOG:  Writing concurrent.interpreters._queues .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\_queues.pyi concurrent\interpreters\_queues.meta.ff concurrent\interpreters\_queues.data.ff
+LOG:  Cached module concurrent.interpreters._queues has changed interface
+LOG:  Writing concurrent.interpreters .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\__init__.pyi concurrent\interpreters\__init__.meta.ff concurrent\interpreters\__init__.data.ff
+LOG:  Cached module concurrent.interpreters has changed interface
+LOG:  Writing asyncio.queues .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\queues.pyi asyncio\queues.meta.ff asyncio\queues.data.ff
+LOG:  Cached module asyncio.queues has changed interface
+LOG:  Writing multiprocessing.util .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\util.pyi multiprocessing\util.meta.ff multiprocessing\util.data.ff
+LOG:  Cached module multiprocessing.util has changed interface
+LOG:  Scheduling SCC singleton (multiprocessing.popen_spawn_win32) as inherently stale
+LOG:  Scheduling SCC singleton (multiprocessing.popen_fork) as inherently stale
+LOG:  Writing concurrent.futures._base .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\_base.pyi concurrent\futures\_base.meta.ff concurrent\futures\_base.data.ff
+LOG:  Cached module concurrent.futures._base has changed interface
+LOG:  Scheduling SCC singleton (concurrent.futures.thread) as inherently stale
+LOG:  Writing logging.handlers .venv\Lib\site-packages\mypy\typeshed\stdlib\logging\handlers.pyi logging\handlers.meta.ff logging\handlers.data.ff
+LOG:  Cached module logging.handlers has changed interface
+LOG:  Scheduling SCC singleton (componentpress.diagnostics.logging) as inherently stale
+LOG:  Writing jinja2.utils .venv\Lib\site-packages\jinja2\utils.py jinja2\utils.meta.ff jinja2\utils.data.ff
+LOG:  Cached module jinja2.utils has changed interface
+LOG:  Scheduling SCC singleton (jinja2.async_utils) as inherently stale
+LOG:  Writing pydantic.warnings .venv\Lib\site-packages\pydantic\warnings.py pydantic\warnings.meta.ff pydantic\warnings.data.ff
+LOG:  Cached module pydantic.warnings has changed interface
+LOG:  Scheduling SCC singleton (pydantic.deprecated.parse) as inherently stale
+LOG:  Scheduling SCC singleton (pydantic._migration) as inherently stale
+LOG:  Writing componentpress.data_sources src\componentpress\data_sources\__init__.py componentpress\data_sources\__init__.meta.ff componentpress\data_sources\__init__.data.ff
+LOG:  Cached module componentpress.data_sources has changed interface
+LOG:  Writing componentpress.rendering.resources src\componentpress\rendering\resources.py componentpress\rendering\resources.meta.ff componentpress\rendering\resources.data.ff
+LOG:  Cached module componentpress.rendering.resources has changed interface
+LOG:  Writing multiprocessing.popen_spawn_win32 .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_spawn_win32.pyi multiprocessing\popen_spawn_win32.meta.ff multiprocessing\popen_spawn_win32.data.ff
+LOG:  Cached module multiprocessing.popen_spawn_win32 has changed interface
+LOG:  Writing multiprocessing.popen_fork .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_fork.pyi multiprocessing\popen_fork.meta.ff multiprocessing\popen_fork.data.ff
+LOG:  Cached module multiprocessing.popen_fork has changed interface
+LOG:  Scheduling SCC of size 9 (multiprocessing multiprocessing.popen_forkserver multiprocessing.context multiprocessing.popen_spawn_posix multiprocessing.managers multiprocessing.sharedctypes multiprocessing.synchronize multiprocessing.reduction multiprocessing.pool) as inherently stale
+LOG:  Writing concurrent.futures.thread .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\thread.pyi concurrent\futures\thread.meta.ff concurrent\futures\thread.data.ff
+LOG:  Cached module concurrent.futures.thread has changed interface
+LOG:  Writing componentpress.diagnostics.logging src\componentpress\diagnostics\logging.py componentpress\diagnostics\logging.meta.ff componentpress\diagnostics\logging.data.ff
+LOG:  Cached module componentpress.diagnostics.logging has changed interface
+LOG:  Writing jinja2.async_utils .venv\Lib\site-packages\jinja2\async_utils.py jinja2\async_utils.meta.ff jinja2\async_utils.data.ff
+LOG:  Cached module jinja2.async_utils has changed interface
+LOG:  Writing pydantic.deprecated.parse .venv\Lib\site-packages\pydantic\deprecated\parse.py pydantic\deprecated\parse.meta.ff pydantic\deprecated\parse.data.ff
+LOG:  Cached module pydantic.deprecated.parse has changed interface
+LOG:  Writing pydantic._migration .venv\Lib\site-packages\pydantic\_migration.py pydantic\_migration.meta.ff pydantic\_migration.data.ff
+LOG:  Cached module pydantic._migration has changed interface
+LOG:  Scheduling SCC of size 41 (pydantic.type_adapter pydantic._internal._import_utils pydantic.main pydantic._internal._decorators pydantic.dataclasses pydantic.functional_serializers pydantic._internal._dataclasses pydantic._internal._core_metadata pydantic._internal._repr pydantic.plugin pydantic._internal._fields pydantic._internal._mock_val_ser pydantic.errors pydantic._internal._decorators_v1 pydantic.deprecated.tools pydantic.annotated_handlers pydantic._internal._known_annotated_metadata pydantic.deprecated.class_validators pydantic._internal._generate_schema pydantic._internal._signature pydantic._internal._utils pydantic.functional_validators pydantic.json_schema pydantic.types pydantic.config pydantic._internal._core_utils pydantic._internal._typing_extra pydantic pydantic.deprecated.config pydantic._internal._model_construction pydantic._internal._discriminated_union pydantic._internal._schema_generation_shared pydantic._internal._config pydantic.fields pydantic.plugin._schema_validator pydantic.networks pydantic._internal._validators pydantic._internal._validate_call pydantic.root_model pydantic._internal._generics pydantic.validate_call_decorator) as inherently stale
+LOG:  Writing multiprocessing.popen_spawn_posix .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_spawn_posix.pyi multiprocessing\popen_spawn_posix.meta.ff multiprocessing\popen_spawn_posix.data.ff
+LOG:  Cached module multiprocessing.popen_spawn_posix has changed interface
+LOG:  Writing multiprocessing.popen_forkserver .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_forkserver.pyi multiprocessing\popen_forkserver.meta.ff multiprocessing\popen_forkserver.data.ff
+LOG:  Cached module multiprocessing.popen_forkserver has changed interface
+LOG:  Writing multiprocessing.reduction .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\reduction.pyi multiprocessing\reduction.meta.ff multiprocessing\reduction.data.ff
+LOG:  Cached module multiprocessing.reduction has changed interface
+LOG:  Writing multiprocessing.sharedctypes .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\sharedctypes.pyi multiprocessing\sharedctypes.meta.ff multiprocessing\sharedctypes.data.ff
+LOG:  Cached module multiprocessing.sharedctypes has changed interface
+LOG:  Writing multiprocessing.pool .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\pool.pyi multiprocessing\pool.meta.ff multiprocessing\pool.data.ff
+LOG:  Cached module multiprocessing.pool has changed interface
+LOG:  Writing multiprocessing.managers .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\managers.pyi multiprocessing\managers.meta.ff multiprocessing\managers.data.ff
+LOG:  Cached module multiprocessing.managers has changed interface
+LOG:  Writing multiprocessing.synchronize .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\synchronize.pyi multiprocessing\synchronize.meta.ff multiprocessing\synchronize.data.ff
+LOG:  Cached module multiprocessing.synchronize has changed interface
+LOG:  Writing multiprocessing.context .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\context.pyi multiprocessing\context.meta.ff multiprocessing\context.data.ff
+LOG:  Cached module multiprocessing.context has changed interface
+LOG:  Writing multiprocessing .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\__init__.pyi multiprocessing\__init__.meta.ff multiprocessing\__init__.data.ff
+LOG:  Cached module multiprocessing has changed interface
+LOG:  Scheduling SCC singleton (concurrent.futures.process) as inherently stale
+LOG:  Writing pydantic._internal._import_utils .venv\Lib\site-packages\pydantic\_internal\_import_utils.py pydantic\_internal\_import_utils.meta.ff pydantic\_internal\_import_utils.data.ff
+LOG:  Cached module pydantic._internal._import_utils has changed interface
+LOG:  Writing pydantic.plugin._schema_validator .venv\Lib\site-packages\pydantic\plugin\_schema_validator.py pydantic\plugin\_schema_validator.meta.ff pydantic\plugin\_schema_validator.data.ff
+LOG:  Cached module pydantic.plugin._schema_validator has changed interface
+LOG:  Writing pydantic._internal._core_metadata .venv\Lib\site-packages\pydantic\_internal\_core_metadata.py pydantic\_internal\_core_metadata.meta.ff pydantic\_internal\_core_metadata.data.ff
+LOG:  Cached module pydantic._internal._core_metadata has changed interface
+LOG:  Writing pydantic._internal._typing_extra .venv\Lib\site-packages\pydantic\_internal\_typing_extra.py pydantic\_internal\_typing_extra.meta.ff pydantic\_internal\_typing_extra.data.ff
+LOG:  Cached module pydantic._internal._typing_extra has changed interface
+LOG:  Writing pydantic.annotated_handlers .venv\Lib\site-packages\pydantic\annotated_handlers.py pydantic\annotated_handlers.meta.ff pydantic\annotated_handlers.data.ff
+LOG:  Cached module pydantic.annotated_handlers has changed interface
+LOG:  Writing pydantic .venv\Lib\site-packages\pydantic\__init__.py pydantic\__init__.meta.ff pydantic\__init__.data.ff
+LOG:  Cached module pydantic has changed interface
+LOG:  Writing pydantic._internal._schema_generation_shared .venv\Lib\site-packages\pydantic\_internal\_schema_generation_shared.py pydantic\_internal\_schema_generation_shared.meta.ff pydantic\_internal\_schema_generation_shared.data.ff
+LOG:  Cached module pydantic._internal._schema_generation_shared has changed interface
+LOG:  Writing pydantic._internal._repr .venv\Lib\site-packages\pydantic\_internal\_repr.py pydantic\_internal\_repr.meta.ff pydantic\_internal\_repr.data.ff
+LOG:  Cached module pydantic._internal._repr has changed interface
+LOG:  Writing pydantic._internal._core_utils .venv\Lib\site-packages\pydantic\_internal\_core_utils.py pydantic\_internal\_core_utils.meta.ff pydantic\_internal\_core_utils.data.ff
+LOG:  Cached module pydantic._internal._core_utils has changed interface
+LOG:  Writing pydantic._internal._utils .venv\Lib\site-packages\pydantic\_internal\_utils.py pydantic\_internal\_utils.meta.ff pydantic\_internal\_utils.data.ff
+LOG:  Cached module pydantic._internal._utils has changed interface
+LOG:  Writing pydantic.errors .venv\Lib\site-packages\pydantic\errors.py pydantic\errors.meta.ff pydantic\errors.data.ff
+LOG:  Cached module pydantic.errors has changed interface
+LOG:  Writing pydantic._internal._discriminated_union .venv\Lib\site-packages\pydantic\_internal\_discriminated_union.py pydantic\_internal\_discriminated_union.meta.ff pydantic\_internal\_discriminated_union.data.ff
+LOG:  Cached module pydantic._internal._discriminated_union has changed interface
+LOG:  Writing pydantic._internal._signature .venv\Lib\site-packages\pydantic\_internal\_signature.py pydantic\_internal\_signature.meta.ff pydantic\_internal\_signature.data.ff
+LOG:  Cached module pydantic._internal._signature has changed interface
+LOG:  Writing pydantic._internal._validators .venv\Lib\site-packages\pydantic\_internal\_validators.py pydantic\_internal\_validators.meta.ff pydantic\_internal\_validators.data.ff
+LOG:  Cached module pydantic._internal._validators has changed interface
+LOG:  Writing pydantic._internal._generics .venv\Lib\site-packages\pydantic\_internal\_generics.py pydantic\_internal\_generics.meta.ff pydantic\_internal\_generics.data.ff
+LOG:  Cached module pydantic._internal._generics has changed interface
+LOG:  Writing pydantic._internal._mock_val_ser .venv\Lib\site-packages\pydantic\_internal\_mock_val_ser.py pydantic\_internal\_mock_val_ser.meta.ff pydantic\_internal\_mock_val_ser.data.ff
+LOG:  Cached module pydantic._internal._mock_val_ser has changed interface
+LOG:  Writing pydantic._internal._decorators_v1 .venv\Lib\site-packages\pydantic\_internal\_decorators_v1.py pydantic\_internal\_decorators_v1.meta.ff pydantic\_internal\_decorators_v1.data.ff
+LOG:  Cached module pydantic._internal._decorators_v1 has changed interface
+LOG:  Writing pydantic.config .venv\Lib\site-packages\pydantic\config.py pydantic\config.meta.ff pydantic\config.data.ff
+LOG:  Cached module pydantic.config has changed interface
+LOG:  Writing pydantic.plugin .venv\Lib\site-packages\pydantic\plugin\__init__.py pydantic\plugin\__init__.meta.ff pydantic\plugin\__init__.data.ff
+LOG:  Cached module pydantic.plugin has changed interface
+LOG:  Writing pydantic._internal._config .venv\Lib\site-packages\pydantic\_internal\_config.py pydantic\_internal\_config.meta.ff pydantic\_internal\_config.data.ff
+LOG:  Cached module pydantic._internal._config has changed interface
+LOG:  Writing pydantic._internal._fields .venv\Lib\site-packages\pydantic\_internal\_fields.py pydantic\_internal\_fields.meta.ff pydantic\_internal\_fields.data.ff
+LOG:  Cached module pydantic._internal._fields has changed interface
+LOG:  Writing pydantic.deprecated.config .venv\Lib\site-packages\pydantic\deprecated\config.py pydantic\deprecated\config.meta.ff pydantic\deprecated\config.data.ff
+LOG:  Cached module pydantic.deprecated.config has changed interface
+LOG:  Writing pydantic._internal._known_annotated_metadata .venv\Lib\site-packages\pydantic\_internal\_known_annotated_metadata.py pydantic\_internal\_known_annotated_metadata.meta.ff pydantic\_internal\_known_annotated_metadata.data.ff
+LOG:  Cached module pydantic._internal._known_annotated_metadata has changed interface
+LOG:  Writing pydantic._internal._decorators .venv\Lib\site-packages\pydantic\_internal\_decorators.py pydantic\_internal\_decorators.meta.ff pydantic\_internal\_decorators.data.ff
+LOG:  Cached module pydantic._internal._decorators has changed interface
+LOG:  Writing pydantic.json_schema .venv\Lib\site-packages\pydantic\json_schema.py pydantic\json_schema.meta.ff pydantic\json_schema.data.ff
+LOG:  Cached module pydantic.json_schema has changed interface
+LOG:  Writing pydantic.types .venv\Lib\site-packages\pydantic\types.py pydantic\types.meta.ff pydantic\types.data.ff
+LOG:  Cached module pydantic.types has changed interface
+LOG:  Writing pydantic.fields .venv\Lib\site-packages\pydantic\fields.py pydantic\fields.meta.ff pydantic\fields.data.ff
+LOG:  Cached module pydantic.fields has changed interface
+LOG:  Writing pydantic.functional_validators .venv\Lib\site-packages\pydantic\functional_validators.py pydantic\functional_validators.meta.ff pydantic\functional_validators.data.ff
+LOG:  Cached module pydantic.functional_validators has changed interface
+LOG:  Writing pydantic.functional_serializers .venv\Lib\site-packages\pydantic\functional_serializers.py pydantic\functional_serializers.meta.ff pydantic\functional_serializers.data.ff
+LOG:  Cached module pydantic.functional_serializers has changed interface
+LOG:  Writing pydantic.deprecated.class_validators .venv\Lib\site-packages\pydantic\deprecated\class_validators.py pydantic\deprecated\class_validators.meta.ff pydantic\deprecated\class_validators.data.ff
+LOG:  Cached module pydantic.deprecated.class_validators has changed interface
+LOG:  Writing pydantic._internal._generate_schema .venv\Lib\site-packages\pydantic\_internal\_generate_schema.py pydantic\_internal\_generate_schema.meta.ff pydantic\_internal\_generate_schema.data.ff
+LOG:  Cached module pydantic._internal._generate_schema has changed interface
+LOG:  Writing pydantic._internal._validate_call .venv\Lib\site-packages\pydantic\_internal\_validate_call.py pydantic\_internal\_validate_call.meta.ff pydantic\_internal\_validate_call.data.ff
+LOG:  Cached module pydantic._internal._validate_call has changed interface
+LOG:  Writing pydantic._internal._model_construction .venv\Lib\site-packages\pydantic\_internal\_model_construction.py pydantic\_internal\_model_construction.meta.ff pydantic\_internal\_model_construction.data.ff
+LOG:  Cached module pydantic._internal._model_construction has changed interface
+LOG:  Writing pydantic._internal._dataclasses .venv\Lib\site-packages\pydantic\_internal\_dataclasses.py pydantic\_internal\_dataclasses.meta.ff pydantic\_internal\_dataclasses.data.ff
+LOG:  Cached module pydantic._internal._dataclasses has changed interface
+LOG:  Writing pydantic.validate_call_decorator .venv\Lib\site-packages\pydantic\validate_call_decorator.py pydantic\validate_call_decorator.meta.ff pydantic\validate_call_decorator.data.ff
+LOG:  Cached module pydantic.validate_call_decorator has changed interface
+LOG:  Writing pydantic.main .venv\Lib\site-packages\pydantic\main.py pydantic\main.meta.ff pydantic\main.data.ff
+LOG:  Cached module pydantic.main has changed interface
+LOG:  Writing pydantic.dataclasses .venv\Lib\site-packages\pydantic\dataclasses.py pydantic\dataclasses.meta.ff pydantic\dataclasses.data.ff
+LOG:  Cached module pydantic.dataclasses has changed interface
+LOG:  Writing pydantic.root_model .venv\Lib\site-packages\pydantic\root_model.py pydantic\root_model.meta.ff pydantic\root_model.data.ff
+LOG:  Cached module pydantic.root_model has changed interface
+LOG:  Writing pydantic.type_adapter .venv\Lib\site-packages\pydantic\type_adapter.py pydantic\type_adapter.meta.ff pydantic\type_adapter.data.ff
+LOG:  Cached module pydantic.type_adapter has changed interface
+LOG:  Writing pydantic.networks .venv\Lib\site-packages\pydantic\networks.py pydantic\networks.meta.ff pydantic\networks.data.ff
+LOG:  Cached module pydantic.networks has changed interface
+LOG:  Writing pydantic.deprecated.tools .venv\Lib\site-packages\pydantic\deprecated\tools.py pydantic\deprecated\tools.meta.ff pydantic\deprecated\tools.data.ff
+LOG:  Cached module pydantic.deprecated.tools has changed interface
+LOG:  Scheduling SCC singleton (componentpress.domain.project) as inherently stale
+LOG:  Writing concurrent.futures.process .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\process.pyi concurrent\futures\process.meta.ff concurrent\futures\process.data.ff
+LOG:  Cached module concurrent.futures.process has changed interface
+LOG:  Scheduling SCC of size 2 (concurrent.futures concurrent.futures.interpreter) as inherently stale
+LOG:  Writing componentpress.domain.project src\componentpress\domain\project.py componentpress\domain\project.meta.ff componentpress\domain\project.data.ff
+LOG:  Cached module componentpress.domain.project has changed interface
+LOG:  Scheduling SCC singleton (componentpress.bindings.icons) as inherently stale
+LOG:  Scheduling SCC of size 2 (componentpress.domain.geometry componentpress.domain.nodes) as inherently stale
+LOG:  Writing concurrent.futures.interpreter .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\interpreter.pyi concurrent\futures\interpreter.meta.ff concurrent\futures\interpreter.data.ff
+LOG:  Cached module concurrent.futures.interpreter has changed interface
+LOG:  Writing concurrent.futures .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\__init__.pyi concurrent\futures\__init__.meta.ff concurrent\futures\__init__.data.ff
+LOG:  Cached module concurrent.futures has changed interface
+LOG:  Scheduling SCC of size 18 (asyncio.runners asyncio.events _asyncio asyncio.subprocess asyncio.windows_events asyncio.locks asyncio.proactor_events asyncio.base_events asyncio.selector_events asyncio.futures asyncio.taskgroups asyncio.transports asyncio.protocols asyncio.base_futures asyncio.tasks asyncio.graph asyncio.streams asyncio) as inherently stale
+LOG:  Writing componentpress.bindings.icons src\componentpress\bindings\icons.py componentpress\bindings\icons.meta.ff componentpress\bindings\icons.data.ff
+LOG:  Cached module componentpress.bindings.icons has changed interface
+LOG:  Writing componentpress.domain.nodes src\componentpress\domain\nodes.py componentpress\domain\nodes.meta.ff componentpress\domain\nodes.data.ff
+LOG:  Cached module componentpress.domain.nodes has changed interface
+LOG:  Writing componentpress.domain.geometry src\componentpress\domain\geometry.py componentpress\domain\geometry.meta.ff componentpress\domain\geometry.data.ff
+LOG:  Cached module componentpress.domain.geometry has changed interface
+LOG:  Scheduling SCC singleton (componentpress.rendering.html_document) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.component) as inherently stale
+LOG:  Writing asyncio.selector_events .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\selector_events.pyi asyncio\selector_events.meta.ff asyncio\selector_events.data.ff
+LOG:  Cached module asyncio.selector_events has changed interface
+LOG:  Writing asyncio.proactor_events .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\proactor_events.pyi asyncio\proactor_events.meta.ff asyncio\proactor_events.data.ff
+LOG:  Cached module asyncio.proactor_events has changed interface
+LOG:  Writing asyncio.windows_events .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\windows_events.pyi asyncio\windows_events.meta.ff asyncio\windows_events.data.ff
+LOG:  Cached module asyncio.windows_events has changed interface
+LOG:  Writing asyncio.subprocess .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\subprocess.pyi asyncio\subprocess.meta.ff asyncio\subprocess.data.ff
+LOG:  Cached module asyncio.subprocess has changed interface
+LOG:  Writing asyncio.protocols .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\protocols.pyi asyncio\protocols.meta.ff asyncio\protocols.data.ff
+LOG:  Cached module asyncio.protocols has changed interface
+LOG:  Writing asyncio.base_futures .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\base_futures.pyi asyncio\base_futures.meta.ff asyncio\base_futures.data.ff
+LOG:  Cached module asyncio.base_futures has changed interface
+LOG:  Writing _asyncio .venv\Lib\site-packages\mypy\typeshed\stdlib\_asyncio.pyi _asyncio.meta.ff _asyncio.data.ff
+LOG:  Cached module _asyncio has changed interface
+LOG:  Writing asyncio.taskgroups .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\taskgroups.pyi asyncio\taskgroups.meta.ff asyncio\taskgroups.data.ff
+LOG:  Cached module asyncio.taskgroups has changed interface
+LOG:  Writing asyncio.graph .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\graph.pyi asyncio\graph.meta.ff asyncio\graph.data.ff
+LOG:  Cached module asyncio.graph has changed interface
+LOG:  Writing asyncio.transports .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\transports.pyi asyncio\transports.meta.ff asyncio\transports.data.ff
+LOG:  Cached module asyncio.transports has changed interface
+LOG:  Writing asyncio.tasks .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\tasks.pyi asyncio\tasks.meta.ff asyncio\tasks.data.ff
+LOG:  Cached module asyncio.tasks has changed interface
+LOG:  Writing asyncio.streams .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\streams.pyi asyncio\streams.meta.ff asyncio\streams.data.ff
+LOG:  Cached module asyncio.streams has changed interface
+LOG:  Writing asyncio.runners .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\runners.pyi asyncio\runners.meta.ff asyncio\runners.data.ff
+LOG:  Cached module asyncio.runners has changed interface
+LOG:  Writing asyncio.locks .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\locks.pyi asyncio\locks.meta.ff asyncio\locks.data.ff
+LOG:  Cached module asyncio.locks has changed interface
+LOG:  Writing asyncio.futures .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\futures.pyi asyncio\futures.meta.ff asyncio\futures.data.ff
+LOG:  Cached module asyncio.futures has changed interface
+LOG:  Writing asyncio.events .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\events.pyi asyncio\events.meta.ff asyncio\events.data.ff
+LOG:  Cached module asyncio.events has changed interface
+LOG:  Writing asyncio.base_events .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\base_events.pyi asyncio\base_events.meta.ff asyncio\base_events.data.ff
+LOG:  Cached module asyncio.base_events has changed interface
+LOG:  Writing asyncio .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\__init__.pyi asyncio\__init__.meta.ff asyncio\__init__.data.ff
+LOG:  Cached module asyncio has changed interface
+LOG:  Scheduling SCC of size 18 (jinja2.environment jinja2.tests jinja2.visitor jinja2.defaults jinja2.idtracking jinja2.sandbox jinja2.exceptions jinja2.nodes jinja2.bccache jinja2.loaders jinja2.parser jinja2.optimizer jinja2.filters jinja2.ext jinja2.runtime jinja2 jinja2.compiler jinja2.lexer) as inherently stale
+LOG:  Writing componentpress.rendering.html_document src\componentpress\rendering\html_document.py componentpress\rendering\html_document.meta.ff componentpress\rendering\html_document.data.ff
+LOG:  Cached module componentpress.rendering.html_document has changed interface
+LOG:  Writing componentpress.domain.component src\componentpress\domain\component.py componentpress\domain\component.meta.ff componentpress\domain\component.data.ff
+LOG:  Cached module componentpress.domain.component has changed interface
+LOG:  Scheduling SCC singleton (componentpress.rendering.image_quality) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.rendering.painter) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.tree) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.domain.render_plan) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.contracts) as inherently stale
+LOG:  Writing jinja2.bccache .venv\Lib\site-packages\jinja2\bccache.py jinja2\bccache.meta.ff jinja2\bccache.data.ff
+LOG:  Cached module jinja2.bccache has changed interface
+LOG:  Writing jinja2.nodes .venv\Lib\site-packages\jinja2\nodes.py jinja2\nodes.meta.ff jinja2\nodes.data.ff
+LOG:  Cached module jinja2.nodes has changed interface
+LOG:  Writing jinja2.visitor .venv\Lib\site-packages\jinja2\visitor.py jinja2\visitor.meta.ff jinja2\visitor.data.ff
+LOG:  Cached module jinja2.visitor has changed interface
+LOG:  Writing jinja2.exceptions .venv\Lib\site-packages\jinja2\exceptions.py jinja2\exceptions.meta.ff jinja2\exceptions.data.ff
+LOG:  Cached module jinja2.exceptions has changed interface
+LOG:  Writing jinja2.runtime .venv\Lib\site-packages\jinja2\runtime.py jinja2\runtime.meta.ff jinja2\runtime.data.ff
+LOG:  Cached module jinja2.runtime has changed interface
+LOG:  Writing jinja2.tests .venv\Lib\site-packages\jinja2\tests.py jinja2\tests.meta.ff jinja2\tests.data.ff
+LOG:  Cached module jinja2.tests has changed interface
+LOG:  Writing jinja2.filters .venv\Lib\site-packages\jinja2\filters.py jinja2\filters.meta.ff jinja2\filters.data.ff
+LOG:  Cached module jinja2.filters has changed interface
+LOG:  Writing jinja2.lexer .venv\Lib\site-packages\jinja2\lexer.py jinja2\lexer.meta.ff jinja2\lexer.data.ff
+LOG:  Cached module jinja2.lexer has changed interface
+LOG:  Writing jinja2.loaders .venv\Lib\site-packages\jinja2\loaders.py jinja2\loaders.meta.ff jinja2\loaders.data.ff
+LOG:  Cached module jinja2.loaders has changed interface
+LOG:  Writing jinja2.defaults .venv\Lib\site-packages\jinja2\defaults.py jinja2\defaults.meta.ff jinja2\defaults.data.ff
+LOG:  Cached module jinja2.defaults has changed interface
+LOG:  Writing jinja2.optimizer .venv\Lib\site-packages\jinja2\optimizer.py jinja2\optimizer.meta.ff jinja2\optimizer.data.ff
+LOG:  Cached module jinja2.optimizer has changed interface
+LOG:  Writing jinja2.idtracking .venv\Lib\site-packages\jinja2\idtracking.py jinja2\idtracking.meta.ff jinja2\idtracking.data.ff
+LOG:  Cached module jinja2.idtracking has changed interface
+LOG:  Writing jinja2.parser .venv\Lib\site-packages\jinja2\parser.py jinja2\parser.meta.ff jinja2\parser.data.ff
+LOG:  Cached module jinja2.parser has changed interface
+LOG:  Writing jinja2.compiler .venv\Lib\site-packages\jinja2\compiler.py jinja2\compiler.meta.ff jinja2\compiler.data.ff
+LOG:  Cached module jinja2.compiler has changed interface
+LOG:  Writing jinja2.environment .venv\Lib\site-packages\jinja2\environment.py jinja2\environment.meta.ff jinja2\environment.data.ff
+LOG:  Cached module jinja2.environment has changed interface
+LOG:  Writing jinja2 .venv\Lib\site-packages\jinja2\__init__.py jinja2\__init__.meta.ff jinja2\__init__.data.ff
+LOG:  Cached module jinja2 has changed interface
+LOG:  Writing jinja2.ext .venv\Lib\site-packages\jinja2\ext.py jinja2\ext.meta.ff jinja2\ext.data.ff
+LOG:  Cached module jinja2.ext has changed interface
+LOG:  Writing jinja2.sandbox .venv\Lib\site-packages\jinja2\sandbox.py jinja2\sandbox.meta.ff jinja2\sandbox.data.ff
+LOG:  Cached module jinja2.sandbox has changed interface
+LOG:  Writing componentpress.rendering.image_quality src\componentpress\rendering\image_quality.py componentpress\rendering\image_quality.meta.ff componentpress\rendering\image_quality.data.ff
+LOG:  Cached module componentpress.rendering.image_quality has changed interface
+LOG:  Writing componentpress.rendering.painter src\componentpress\rendering\painter.py componentpress\rendering\painter.meta.ff componentpress\rendering\painter.data.ff
+LOG:  Cached module componentpress.rendering.painter has changed interface
+LOG:  Writing componentpress.domain.tree src\componentpress\domain\tree.py componentpress\domain\tree.meta.ff componentpress\domain\tree.data.ff
+LOG:  Cached module componentpress.domain.tree has changed interface
+LOG:  Scheduling SCC singleton (componentpress.application.edits) as inherently stale
+LOG:  Writing componentpress.domain.render_plan src\componentpress\domain\render_plan.py componentpress\domain\render_plan.meta.ff componentpress\domain\render_plan.data.ff
+LOG:  Cached module componentpress.domain.render_plan has changed interface
+LOG:  Scheduling SCC singleton (componentpress.bindings.resolver) as inherently stale
+LOG:  Writing componentpress.application.contracts src\componentpress\application\contracts.py componentpress\application\contracts.meta.ff componentpress\application\contracts.data.ff
+LOG:  Cached module componentpress.application.contracts has changed interface
+LOG:  Scheduling SCC singleton (componentpress.rendering.snapshot_fonts) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.rendering.snapshot_resources) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.build.imposition) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.sessions) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.ports) as inherently stale
+LOG:  Writing componentpress.application.edits src\componentpress\application\edits.py componentpress\application\edits.meta.ff componentpress\application\edits.data.ff
+LOG:  Cached module componentpress.application.edits has changed interface
+LOG:  Writing componentpress.bindings.resolver src\componentpress\bindings\resolver.py componentpress\bindings\resolver.meta.ff componentpress\bindings\resolver.data.ff
+LOG:  Cached module componentpress.bindings.resolver has changed interface
+LOG:  Writing componentpress.rendering.snapshot_fonts src\componentpress\rendering\snapshot_fonts.py componentpress\rendering\snapshot_fonts.meta.ff componentpress\rendering\snapshot_fonts.data.ff
+LOG:  Cached module componentpress.rendering.snapshot_fonts has changed interface
+LOG:  Writing componentpress.rendering.snapshot_resources src\componentpress\rendering\snapshot_resources.py componentpress\rendering\snapshot_resources.meta.ff componentpress\rendering\snapshot_resources.data.ff
+LOG:  Cached module componentpress.rendering.snapshot_resources has changed interface
+LOG:  Writing componentpress.build.imposition src\componentpress\build\imposition.py componentpress\build\imposition.meta.ff componentpress\build\imposition.data.ff
+LOG:  Cached module componentpress.build.imposition has changed interface
+LOG:  Scheduling SCC singleton (componentpress.build.report) as inherently stale
+LOG:  Writing componentpress.application.sessions src\componentpress\application\sessions.py componentpress\application\sessions.meta.ff componentpress\application\sessions.data.ff
+LOG:  Cached module componentpress.application.sessions has changed interface
+LOG:  Writing componentpress.application.ports src\componentpress\application\ports.py componentpress\application\ports.meta.ff componentpress\application\ports.data.ff
+LOG:  Cached module componentpress.application.ports has changed interface
+LOG:  Scheduling SCC singleton (componentpress.build.input_snapshot) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.execution.tasks) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.build.pdf_writer) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.version_service) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.preview_service) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.png_archive) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.application.build_service) as inherently stale
+LOG:  Writing componentpress.build.report src\componentpress\build\report.py componentpress\build\report.meta.ff componentpress\build\report.data.ff
+LOG:  Cached module componentpress.build.report has changed interface
+LOG:  Writing componentpress.build.input_snapshot src\componentpress\build\input_snapshot.py componentpress\build\input_snapshot.meta.ff componentpress\build\input_snapshot.data.ff
+LOG:  Cached module componentpress.build.input_snapshot has changed interface
+LOG:  Scheduling SCC singleton (componentpress.build) as inherently stale
+LOG:  Writing componentpress.execution.tasks src\componentpress\execution\tasks.py componentpress\execution\tasks.meta.ff componentpress\execution\tasks.data.ff
+LOG:  Cached module componentpress.execution.tasks has changed interface
+LOG:  Scheduling SCC singleton (componentpress.execution.render_pool) as inherently stale
+LOG:  Writing componentpress.build.pdf_writer src\componentpress\build\pdf_writer.py componentpress\build\pdf_writer.meta.ff componentpress\build\pdf_writer.data.ff
+LOG:  Cached module componentpress.build.pdf_writer has changed interface
+LOG:  Scheduling SCC singleton (componentpress.build.engine) as inherently stale
+LOG:  Writing componentpress.application.version_service src\componentpress\application\version_service.py componentpress\application\version_service.meta.ff componentpress\application\version_service.data.ff
+LOG:  Cached module componentpress.application.version_service has changed interface
+LOG:  Scheduling SCC singleton (componentpress.application.project_service) as inherently stale
+LOG:  Writing componentpress.application.preview_service src\componentpress\application\preview_service.py componentpress\application\preview_service.meta.ff componentpress\application\preview_service.data.ff
+LOG:  Cached module componentpress.application.preview_service has changed interface
+LOG:  Writing componentpress.application.png_archive src\componentpress\application\png_archive.py componentpress\application\png_archive.meta.ff componentpress\application\png_archive.data.ff
+LOG:  Cached module componentpress.application.png_archive has changed interface
+LOG:  Writing componentpress.application.build_service src\componentpress\application\build_service.py componentpress\application\build_service.meta.ff componentpress\application\build_service.data.ff
+LOG:  Cached module componentpress.application.build_service has changed interface
+LOG:  Writing componentpress.build src\componentpress\build\__init__.py componentpress\build\__init__.meta.ff componentpress\build\__init__.data.ff
+LOG:  Cached module componentpress.build has changed interface
+LOG:  Writing componentpress.execution.render_pool src\componentpress\execution\render_pool.py componentpress\execution\render_pool.meta.ff componentpress\execution\render_pool.data.ff
+LOG:  Cached module componentpress.execution.render_pool has changed interface
+LOG:  Writing componentpress.build.engine src\componentpress\build\engine.py componentpress\build\engine.meta.ff componentpress\build\engine.data.ff
+LOG:  Cached module componentpress.build.engine has changed interface
+LOG:  Scheduling SCC singleton (componentpress.execution.thread_runner) as inherently stale
+LOG:  Writing componentpress.application.project_service src\componentpress\application\project_service.py componentpress\application\project_service.meta.ff componentpress\application\project_service.data.ff
+LOG:  Cached module componentpress.application.project_service has changed interface
+LOG:  Writing componentpress.execution.thread_runner src\componentpress\execution\thread_runner.py componentpress\execution\thread_runner.meta.ff componentpress\execution\thread_runner.data.ff
+LOG:  Cached module componentpress.execution.thread_runner has changed interface
+LOG:  Build finished in 3.863 seconds with 352 modules, and 56 errors

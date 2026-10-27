@@ -2,7 +2,7 @@ PYTHON ?= python3.14
 VENV_PYTHON := .venv/bin/python
 READY := .venv/.componentpress-ready
 
-.PHONY: run cli test lint setup
+.PHONY: run cli test lint typecheck setup
 
 run: $(READY)
 	$(VENV_PYTHON) -m componentpress $(ARGS)
@@ -16,6 +16,9 @@ test: $(READY)
 lint: $(READY)
 	$(VENV_PYTHON) -X utf8 tests/support/ruff_guard.py $(ARGS)
 
+typecheck: $(READY)
+	$(VENV_PYTHON) -X utf8 tests/support/mypy_guard.py $(ARGS)
+
 setup: $(READY)
 
 $(READY): Makefile pyproject.toml
@@ -24,5 +27,5 @@ $(READY): Makefile pyproject.toml
 		exit 1; \
 	fi
 	@if [ ! -x "$(VENV_PYTHON)" ]; then "$(PYTHON)" -m venv .venv; fi
-	"$(VENV_PYTHON)" -m pip install -e '.[test,lint]'
+	"$(VENV_PYTHON)" -m pip install -e '.[test,lint,typecheck]'
 	@touch "$(READY)"

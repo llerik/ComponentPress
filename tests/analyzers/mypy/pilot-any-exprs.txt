@@ -1,0 +1,27 @@
+                                      Name   Anys   Exprs   Coverage
+--------------------------------------------------------------------
+  componentpress.application.build_service     12     453     97.35%
+      componentpress.application.contracts      0     488    100.00%
+          componentpress.application.edits      2      79     97.47%
+    componentpress.application.identifiers      0     113    100.00%
+    componentpress.application.png_archive      6      41     85.37%
+          componentpress.application.ports      4     227     98.24%
+componentpress.application.preview_service     47    1815     97.41%
+componentpress.application.project_service     64    1417     95.48%
+       componentpress.application.sessions      0     407    100.00%
+componentpress.application.version_service     12      59     79.66%
+           componentpress.domain.component      6     158     96.20%
+           componentpress.domain.copy_mode      0      27    100.00%
+         componentpress.domain.diagnostics      0      72    100.00%
+            componentpress.domain.geometry      2     483     99.59%
+      componentpress.domain.html_resources      0      40    100.00%
+               componentpress.domain.nodes      6     540     98.89%
+             componentpress.domain.project      6     397     98.49%
+         componentpress.domain.render_plan      0      27    100.00%
+              componentpress.domain.schema      3      21     85.71%
+                componentpress.domain.tree     66    1871     96.47%
+              componentpress.domain.values      2     240     99.17%
+          componentpress.execution.signals      0       8    100.00%
+    componentpress.execution.thread_runner      4     302     98.68%
+--------------------------------------------------------------------
+                                     Total    242    9285     97.39%
