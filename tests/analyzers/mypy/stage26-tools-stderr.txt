@@ -1,0 +1,374 @@
+
+LOG:  Mypy Version:           2.4.0
+LOG:  Config File:            pyproject.toml
+LOG:  Configured Executable:  .venv\Scripts\python.exe
+LOG:  Current Executable:     .venv\Scripts\python.exe
+LOG:  Cache Dir:              .mypy_cache
+LOG:  Compiled:               True
+LOG:  Exclude:                []
+LOG:  Found source:           BuildSource(path='tests\\support\\mypy_guard.py', module='mypy_guard', has_text=False, base_dir='tests\\support', followed=False)
+LOG:  Found source:           BuildSource(path='tests\\support\\ruff_guard.py', module='ruff_guard', has_text=False, base_dir='tests\\support', followed=False)
+LOG:  Found source:           BuildSource(path='tests\\test_mypy_guard.py', module='test_mypy_guard', has_text=False, base_dir='tests', followed=False)
+LOG:  Metadata not found for mypy_guard
+LOG:  Metadata not found for ruff_guard
+LOG:  Metadata not found for test_mypy_guard
+LOG:  Parsing tests\support\mypy_guard.py (mypy_guard)
+LOG:  Parsing tests\support\ruff_guard.py (ruff_guard)
+LOG:  Parsing tests\test_mypy_guard.py (test_mypy_guard)
+LOG:  Metadata not found for componentpress.i18n
+LOG:  Metadata not found for __future__
+LOG:  Metadata not found for ast
+LOG:  Metadata not found for collections
+LOG:  Metadata not found for hashlib
+LOG:  Metadata not found for io
+LOG:  Metadata not found for json
+LOG:  Metadata not found for os
+LOG:  Metadata not found for pathlib
+LOG:  Metadata not found for re
+LOG:  Metadata not found for shutil
+LOG:  Metadata not found for subprocess
+LOG:  Metadata not found for sys
+LOG:  Metadata not found for tokenize
+LOG:  Metadata not found for types
+LOG:  Metadata not found for typing
+LOG:  Metadata not found for builtins
+LOG:  Metadata not found for contextlib
+LOG:  Metadata not found for tomllib
+LOG:  Parsing src\componentpress\i18n\__init__.py (componentpress.i18n)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\__future__.pyi (__future__)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ast.pyi (ast)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\__init__.pyi (collections)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\hashlib.pyi (hashlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\io.pyi (io)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\__init__.pyi (json)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\os\__init__.pyi (os)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\__init__.pyi (pathlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\re.pyi (re)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\shutil.pyi (shutil)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\subprocess.pyi (subprocess)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__init__.pyi (sys)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\tokenize.pyi (tokenize)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\types.pyi (types)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi (typing)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\builtins.pyi (builtins)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\contextlib.pyi (contextlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\tomllib.pyi (tomllib)
+LOG:  Metadata not found for componentpress
+LOG:  Metadata not found for importlib.resources
+LOG:  Metadata not found for string
+LOG:  Metadata not found for typing_extensions
+LOG:  Metadata not found for collections.abc
+LOG:  Metadata not found for _ast
+LOG:  Metadata not found for _typeshed
+LOG:  Metadata not found for _collections_abc
+LOG:  Metadata not found for _blake2
+LOG:  Metadata not found for _hashlib
+LOG:  Metadata not found for abc
+LOG:  Metadata not found for _io
+LOG:  Metadata not found for json.decoder
+LOG:  Metadata not found for json.encoder
+LOG:  Metadata not found for os.path
+LOG:  Metadata not found for pathlib.types
+LOG:  Metadata not found for enum
+LOG:  Metadata not found for tarfile
+LOG:  Metadata not found for _winapi
+LOG:  Metadata not found for _typeshed.importlib
+LOG:  Metadata not found for sys._monitoring
+LOG:  Metadata not found for sys.__jit
+LOG:  Metadata not found for token
+LOG:  Metadata not found for importlib.machinery
+LOG:  Metadata not found for annotationlib
+LOG:  Metadata not found for _sitebuiltins
+LOG:  Parsing src\componentpress\__init__.py (componentpress)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\__init__.pyi (importlib.resources)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\string\__init__.pyi (string)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing_extensions.pyi (typing_extensions)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi (collections.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_ast.pyi (_ast)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\__init__.pyi (_typeshed)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_collections_abc.pyi (_collections_abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_blake2.pyi (_blake2)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_hashlib.pyi (_hashlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\abc.pyi (abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_io.pyi (_io)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\decoder.pyi (json.decoder)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\json\encoder.pyi (json.encoder)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\os\path.pyi (os.path)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\types.pyi (pathlib.types)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\enum.pyi (enum)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\tarfile.pyi (tarfile)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_winapi.pyi (_winapi)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\importlib.pyi (_typeshed.importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\_monitoring.pyi (sys._monitoring)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__jit.pyi (sys.__jit)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\token.pyi (token)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\machinery.pyi (importlib.machinery)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\annotationlib.pyi (annotationlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_sitebuiltins.pyi (_sitebuiltins)
+LOG:  Metadata not found for componentpress.version
+LOG:  Metadata not found for importlib
+LOG:  Metadata not found for importlib.resources.abc
+LOG:  Metadata not found for importlib.resources._common
+LOG:  Metadata not found for importlib.resources._functional
+LOG:  Metadata not found for warnings
+LOG:  Metadata not found for dataclasses
+LOG:  Metadata not found for codecs
+LOG:  Metadata not found for ntpath
+LOG:  Metadata not found for compression.zstd
+LOG:  Metadata not found for bz2
+LOG:  Metadata not found for gzip
+LOG:  Metadata not found for importlib._bootstrap
+LOG:  Metadata not found for importlib._bootstrap_external
+LOG:  Parsing src\componentpress\version.py (componentpress.version)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\__init__.pyi (importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\abc.pyi (importlib.resources.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_common.pyi (importlib.resources._common)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_functional.pyi (importlib.resources._functional)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\warnings.pyi (warnings)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\dataclasses.pyi (dataclasses)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\codecs.pyi (codecs)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\ntpath.pyi (ntpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\zstd\__init__.pyi (compression.zstd)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\bz2.pyi (bz2)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\gzip.pyi (gzip)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap.pyi (importlib._bootstrap)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap_external.pyi (importlib._bootstrap_external)
+LOG:  Metadata not found for importlib.abc
+LOG:  Metadata not found for _warnings
+LOG:  Metadata not found for _codecs
+LOG:  Metadata not found for genericpath
+LOG:  Metadata not found for posixpath
+LOG:  Metadata not found for compression
+LOG:  Metadata not found for compression.zstd._zstdfile
+LOG:  Metadata not found for _zstd
+LOG:  Metadata not found for compression._common._streams
+LOG:  Metadata not found for _bz2
+LOG:  Metadata not found for zlib
+LOG:  Metadata not found for _frozen_importlib
+LOG:  Metadata not found for _frozen_importlib_external
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\abc.pyi (importlib.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_warnings.pyi (_warnings)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_codecs.pyi (_codecs)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\genericpath.pyi (genericpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\posixpath.pyi (posixpath)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\__init__.pyi (compression)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\zstd\_zstdfile.pyi (compression.zstd._zstdfile)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_zstd.pyi (_zstd)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\_common\_streams.pyi (compression._common._streams)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_bz2.pyi (_bz2)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zlib.pyi (zlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib.pyi (_frozen_importlib)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib_external.pyi (_frozen_importlib_external)
+LOG:  Metadata not found for importlib._abc
+LOG:  Metadata not found for compression._common
+LOG:  Metadata not found for importlib.readers
+LOG:  Metadata not found for importlib.metadata
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_abc.pyi (importlib._abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\_common\__init__.pyi (compression._common)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\readers.pyi (importlib.readers)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\__init__.pyi (importlib.metadata)
+LOG:  Metadata not found for zipfile
+LOG:  Metadata not found for zipimport
+LOG:  Metadata not found for importlib.metadata._meta
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\__init__.pyi (zipfile)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi (zipimport)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\_meta.pyi (importlib.metadata._meta)
+LOG:  Metadata not found for zipfile._path
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi (zipfile._path)
+LOG:  Loaded graph with 83 nodes (0.131 sec)
+LOG:  Found 28 SCCs; largest has 54 nodes
+LOG:  Scheduling SCC of size 54 (zipfile os.path importlib._abc importlib._bootstrap sys.__jit subprocess sys os codecs importlib.readers importlib._bootstrap_external _frozen_importlib importlib.machinery _typeshed ntpath posixpath annotationlib importlib.metadata._meta io importlib.resources._common zipimport pathlib.types importlib importlib.abc zipfile._path importlib.resources.abc _collections_abc _warnings collections _io _winapi pathlib enum _ast ast genericpath typing_extensions _typeshed.importlib typing sys._monitoring contextlib builtins importlib.resources re types _codecs importlib.metadata dataclasses abc _sitebuiltins importlib.resources._functional warnings _frozen_importlib_external collections.abc) as inherently stale
+LOG:  Writing zipimport .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi zipimport.meta.ff zipimport.data.ff
+LOG:  Cached module zipimport has changed interface
+LOG:  Writing zipfile._path .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi zipfile\_path\__init__.meta.ff zipfile\_path\__init__.data.ff
+LOG:  Cached module zipfile._path has changed interface
+LOG:  Writing zipfile .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\__init__.pyi zipfile\__init__.meta.ff zipfile\__init__.data.ff
+LOG:  Cached module zipfile has changed interface
+LOG:  Writing warnings .venv\Lib\site-packages\mypy\typeshed\stdlib\warnings.pyi warnings.meta.ff warnings.data.ff
+LOG:  Cached module warnings has changed interface
+LOG:  Writing typing_extensions .venv\Lib\site-packages\mypy\typeshed\stdlib\typing_extensions.pyi typing_extensions.meta.ff typing_extensions.data.ff
+LOG:  Cached module typing_extensions has changed interface
+LOG:  Writing typing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi typing.meta.ff typing.data.ff
+LOG:  Cached module typing has changed interface
+LOG:  Writing types .venv\Lib\site-packages\mypy\typeshed\stdlib\types.pyi types.meta.ff types.data.ff
+LOG:  Cached module types has changed interface
+LOG:  Writing sys._monitoring .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\_monitoring.pyi sys\_monitoring.meta.ff sys\_monitoring.data.ff
+LOG:  Cached module sys._monitoring has changed interface
+LOG:  Writing sys.__jit .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__jit.pyi sys\__jit.meta.ff sys\__jit.data.ff
+LOG:  Cached module sys.__jit has changed interface
+LOG:  Writing sys .venv\Lib\site-packages\mypy\typeshed\stdlib\sys\__init__.pyi sys\__init__.meta.ff sys\__init__.data.ff
+LOG:  Cached module sys has changed interface
+LOG:  Writing subprocess .venv\Lib\site-packages\mypy\typeshed\stdlib\subprocess.pyi subprocess.meta.ff subprocess.data.ff
+LOG:  Cached module subprocess has changed interface
+LOG:  Writing re .venv\Lib\site-packages\mypy\typeshed\stdlib\re.pyi re.meta.ff re.data.ff
+LOG:  Cached module re has changed interface
+LOG:  Writing posixpath .venv\Lib\site-packages\mypy\typeshed\stdlib\posixpath.pyi posixpath.meta.ff posixpath.data.ff
+LOG:  Cached module posixpath has changed interface
+LOG:  Writing pathlib.types .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\types.pyi pathlib\types.meta.ff pathlib\types.data.ff
+LOG:  Cached module pathlib.types has changed interface
+LOG:  Writing pathlib .venv\Lib\site-packages\mypy\typeshed\stdlib\pathlib\__init__.pyi pathlib\__init__.meta.ff pathlib\__init__.data.ff
+LOG:  Cached module pathlib has changed interface
+LOG:  Writing os.path .venv\Lib\site-packages\mypy\typeshed\stdlib\os\path.pyi os\path.meta.ff os\path.data.ff
+LOG:  Cached module os.path has changed interface
+LOG:  Writing os .venv\Lib\site-packages\mypy\typeshed\stdlib\os\__init__.pyi os\__init__.meta.ff os\__init__.data.ff
+LOG:  Cached module os has changed interface
+LOG:  Writing ntpath .venv\Lib\site-packages\mypy\typeshed\stdlib\ntpath.pyi ntpath.meta.ff ntpath.data.ff
+LOG:  Cached module ntpath has changed interface
+LOG:  Writing io .venv\Lib\site-packages\mypy\typeshed\stdlib\io.pyi io.meta.ff io.data.ff
+LOG:  Cached module io has changed interface
+LOG:  Writing importlib.resources.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\abc.pyi importlib\resources\abc.meta.ff importlib\resources\abc.data.ff
+LOG:  Cached module importlib.resources.abc has changed interface
+LOG:  Writing importlib.resources._functional .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_functional.pyi importlib\resources\_functional.meta.ff importlib\resources\_functional.data.ff
+LOG:  Cached module importlib.resources._functional has changed interface
+LOG:  Writing importlib.resources._common .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_common.pyi importlib\resources\_common.meta.ff importlib\resources\_common.data.ff
+LOG:  Cached module importlib.resources._common has changed interface
+LOG:  Writing importlib.resources .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\__init__.pyi importlib\resources\__init__.meta.ff importlib\resources\__init__.data.ff
+LOG:  Cached module importlib.resources has changed interface
+LOG:  Writing importlib.readers .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\readers.pyi importlib\readers.meta.ff importlib\readers.data.ff
+LOG:  Cached module importlib.readers has changed interface
+LOG:  Writing importlib.metadata._meta .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\_meta.pyi importlib\metadata\_meta.meta.ff importlib\metadata\_meta.data.ff
+LOG:  Cached module importlib.metadata._meta has changed interface
+LOG:  Writing importlib.metadata .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\__init__.pyi importlib\metadata\__init__.meta.ff importlib\metadata\__init__.data.ff
+LOG:  Cached module importlib.metadata has changed interface
+LOG:  Writing importlib.machinery .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\machinery.pyi importlib\machinery.meta.ff importlib\machinery.data.ff
+LOG:  Cached module importlib.machinery has changed interface
+LOG:  Writing importlib.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\abc.pyi importlib\abc.meta.ff importlib\abc.data.ff
+LOG:  Cached module importlib.abc has changed interface
+LOG:  Writing importlib._bootstrap_external .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap_external.pyi importlib\_bootstrap_external.meta.ff importlib\_bootstrap_external.data.ff
+LOG:  Cached module importlib._bootstrap_external has changed interface
+LOG:  Writing importlib._bootstrap .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_bootstrap.pyi importlib\_bootstrap.meta.ff importlib\_bootstrap.data.ff
+LOG:  Cached module importlib._bootstrap has changed interface
+LOG:  Writing importlib._abc .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\_abc.pyi importlib\_abc.meta.ff importlib\_abc.data.ff
+LOG:  Cached module importlib._abc has changed interface
+LOG:  Writing importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\__init__.pyi importlib\__init__.meta.ff importlib\__init__.data.ff
+LOG:  Cached module importlib has changed interface
+LOG:  Writing genericpath .venv\Lib\site-packages\mypy\typeshed\stdlib\genericpath.pyi genericpath.meta.ff genericpath.data.ff
+LOG:  Cached module genericpath has changed interface
+LOG:  Writing enum .venv\Lib\site-packages\mypy\typeshed\stdlib\enum.pyi enum.meta.ff enum.data.ff
+LOG:  Cached module enum has changed interface
+LOG:  Writing dataclasses .venv\Lib\site-packages\mypy\typeshed\stdlib\dataclasses.pyi dataclasses.meta.ff dataclasses.data.ff
+LOG:  Cached module dataclasses has changed interface
+LOG:  Writing contextlib .venv\Lib\site-packages\mypy\typeshed\stdlib\contextlib.pyi contextlib.meta.ff contextlib.data.ff
+LOG:  Cached module contextlib has changed interface
+LOG:  Writing collections.abc .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi collections\abc.meta.ff collections\abc.data.ff
+LOG:  Cached module collections.abc has changed interface
+LOG:  Writing collections .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\__init__.pyi collections\__init__.meta.ff collections\__init__.data.ff
+LOG:  Cached module collections has changed interface
+LOG:  Writing codecs .venv\Lib\site-packages\mypy\typeshed\stdlib\codecs.pyi codecs.meta.ff codecs.data.ff
+LOG:  Cached module codecs has changed interface
+LOG:  Writing ast .venv\Lib\site-packages\mypy\typeshed\stdlib\ast.pyi ast.meta.ff ast.data.ff
+LOG:  Cached module ast has changed interface
+LOG:  Writing annotationlib .venv\Lib\site-packages\mypy\typeshed\stdlib\annotationlib.pyi annotationlib.meta.ff annotationlib.data.ff
+LOG:  Cached module annotationlib has changed interface
+LOG:  Writing abc .venv\Lib\site-packages\mypy\typeshed\stdlib\abc.pyi abc.meta.ff abc.data.ff
+LOG:  Cached module abc has changed interface
+LOG:  Writing _winapi .venv\Lib\site-packages\mypy\typeshed\stdlib\_winapi.pyi _winapi.meta.ff _winapi.data.ff
+LOG:  Cached module _winapi has changed interface
+LOG:  Writing _warnings .venv\Lib\site-packages\mypy\typeshed\stdlib\_warnings.pyi _warnings.meta.ff _warnings.data.ff
+LOG:  Cached module _warnings has changed interface
+LOG:  Writing _typeshed.importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\importlib.pyi _typeshed\importlib.meta.ff _typeshed\importlib.data.ff
+LOG:  Cached module _typeshed.importlib has changed interface
+LOG:  Writing _typeshed .venv\Lib\site-packages\mypy\typeshed\stdlib\_typeshed\__init__.pyi _typeshed\__init__.meta.ff _typeshed\__init__.data.ff
+LOG:  Cached module _typeshed has changed interface
+LOG:  Writing _sitebuiltins .venv\Lib\site-packages\mypy\typeshed\stdlib\_sitebuiltins.pyi _sitebuiltins.meta.ff _sitebuiltins.data.ff
+LOG:  Cached module _sitebuiltins has changed interface
+LOG:  Writing _io .venv\Lib\site-packages\mypy\typeshed\stdlib\_io.pyi _io.meta.ff _io.data.ff
+LOG:  Cached module _io has changed interface
+LOG:  Writing _frozen_importlib_external .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib_external.pyi _frozen_importlib_external.meta.ff _frozen_importlib_external.data.ff
+LOG:  Cached module _frozen_importlib_external has changed interface
+LOG:  Writing _frozen_importlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_frozen_importlib.pyi _frozen_importlib.meta.ff _frozen_importlib.data.ff
+LOG:  Cached module _frozen_importlib has changed interface
+LOG:  Writing _collections_abc .venv\Lib\site-packages\mypy\typeshed\stdlib\_collections_abc.pyi _collections_abc.meta.ff _collections_abc.data.ff
+LOG:  Cached module _collections_abc has changed interface
+LOG:  Writing _codecs .venv\Lib\site-packages\mypy\typeshed\stdlib\_codecs.pyi _codecs.meta.ff _codecs.data.ff
+LOG:  Cached module _codecs has changed interface
+LOG:  Writing _ast .venv\Lib\site-packages\mypy\typeshed\stdlib\_ast.pyi _ast.meta.ff _ast.data.ff
+LOG:  Cached module _ast has changed interface
+LOG:  Writing builtins .venv\Lib\site-packages\mypy\typeshed\stdlib\builtins.pyi builtins.meta.ff builtins.data.ff
+LOG:  Cached module builtins has changed interface
+LOG:  Scheduling SCC singleton (compression._common) as inherently stale
+LOG:  Scheduling SCC singleton (zlib) as inherently stale
+LOG:  Scheduling SCC singleton (_bz2) as inherently stale
+LOG:  Scheduling SCC singleton (compression._common._streams) as inherently stale
+LOG:  Scheduling SCC singleton (compression) as inherently stale
+LOG:  Scheduling SCC singleton (componentpress.version) as inherently stale
+LOG:  Scheduling SCC singleton (token) as inherently stale
+LOG:  Scheduling SCC singleton (json.encoder) as inherently stale
+LOG:  Scheduling SCC singleton (json.decoder) as inherently stale
+LOG:  Scheduling SCC singleton (_hashlib) as inherently stale
+LOG:  Scheduling SCC singleton (_blake2) as inherently stale
+LOG:  Scheduling SCC singleton (string) as inherently stale
+LOG:  Scheduling SCC singleton (tomllib) as inherently stale
+LOG:  Scheduling SCC singleton (__future__) as inherently stale
+LOG:  Writing compression._common .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\_common\__init__.pyi compression\_common\__init__.meta.ff compression\_common\__init__.data.ff
+LOG:  Cached module compression._common has changed interface
+LOG:  Writing zlib .venv\Lib\site-packages\mypy\typeshed\stdlib\zlib.pyi zlib.meta.ff zlib.data.ff
+LOG:  Cached module zlib has changed interface
+LOG:  Writing _bz2 .venv\Lib\site-packages\mypy\typeshed\stdlib\_bz2.pyi _bz2.meta.ff _bz2.data.ff
+LOG:  Cached module _bz2 has changed interface
+LOG:  Writing compression._common._streams .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\_common\_streams.pyi compression\_common\_streams.meta.ff compression\_common\_streams.data.ff
+LOG:  Cached module compression._common._streams has changed interface
+LOG:  Scheduling SCC singleton (gzip) as inherently stale
+LOG:  Scheduling SCC singleton (bz2) as inherently stale
+LOG:  Scheduling SCC of size 3 (compression.zstd _zstd compression.zstd._zstdfile) as inherently stale
+LOG:  Writing compression .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\__init__.pyi compression\__init__.meta.ff compression\__init__.data.ff
+LOG:  Cached module compression has changed interface
+LOG:  Writing componentpress.version src\componentpress\version.py componentpress\version.meta.ff componentpress\version.data.ff
+LOG:  Cached module componentpress.version has changed interface
+LOG:  Scheduling SCC singleton (componentpress) as inherently stale
+LOG:  Writing token .venv\Lib\site-packages\mypy\typeshed\stdlib\token.pyi token.meta.ff token.data.ff
+LOG:  Cached module token has changed interface
+LOG:  Scheduling SCC singleton (tokenize) as inherently stale
+LOG:  Writing json.encoder .venv\Lib\site-packages\mypy\typeshed\stdlib\json\encoder.pyi json\encoder.meta.ff json\encoder.data.ff
+LOG:  Cached module json.encoder has changed interface
+LOG:  Writing json.decoder .venv\Lib\site-packages\mypy\typeshed\stdlib\json\decoder.pyi json\decoder.meta.ff json\decoder.data.ff
+LOG:  Cached module json.decoder has changed interface
+LOG:  Scheduling SCC singleton (json) as inherently stale
+LOG:  Writing _hashlib .venv\Lib\site-packages\mypy\typeshed\stdlib\_hashlib.pyi _hashlib.meta.ff _hashlib.data.ff
+LOG:  Cached module _hashlib has changed interface
+LOG:  Writing _blake2 .venv\Lib\site-packages\mypy\typeshed\stdlib\_blake2.pyi _blake2.meta.ff _blake2.data.ff
+LOG:  Cached module _blake2 has changed interface
+LOG:  Scheduling SCC singleton (hashlib) as inherently stale
+LOG:  Writing string .venv\Lib\site-packages\mypy\typeshed\stdlib\string\__init__.pyi string\__init__.meta.ff string\__init__.data.ff
+LOG:  Cached module string has changed interface
+LOG:  Writing tomllib .venv\Lib\site-packages\mypy\typeshed\stdlib\tomllib.pyi tomllib.meta.ff tomllib.data.ff
+LOG:  Cached module tomllib has changed interface
+LOG:  Writing __future__ .venv\Lib\site-packages\mypy\typeshed\stdlib\__future__.pyi __future__.meta.ff __future__.data.ff
+LOG:  Cached module __future__ has changed interface
+LOG:  Writing gzip .venv\Lib\site-packages\mypy\typeshed\stdlib\gzip.pyi gzip.meta.ff gzip.data.ff
+LOG:  Cached module gzip has changed interface
+LOG:  Writing bz2 .venv\Lib\site-packages\mypy\typeshed\stdlib\bz2.pyi bz2.meta.ff bz2.data.ff
+LOG:  Cached module bz2 has changed interface
+LOG:  Writing _zstd .venv\Lib\site-packages\mypy\typeshed\stdlib\_zstd.pyi _zstd.meta.ff _zstd.data.ff
+LOG:  Cached module _zstd has changed interface
+LOG:  Writing compression.zstd._zstdfile .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\zstd\_zstdfile.pyi compression\zstd\_zstdfile.meta.ff compression\zstd\_zstdfile.data.ff
+LOG:  Cached module compression.zstd._zstdfile has changed interface
+LOG:  Writing compression.zstd .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\zstd\__init__.pyi compression\zstd\__init__.meta.ff compression\zstd\__init__.data.ff
+LOG:  Cached module compression.zstd has changed interface
+LOG:  Scheduling SCC singleton (tarfile) as inherently stale
+LOG:  Writing componentpress src\componentpress\__init__.py componentpress\__init__.meta.ff componentpress\__init__.data.ff
+LOG:  Cached module componentpress has changed interface
+LOG:  Writing tokenize .venv\Lib\site-packages\mypy\typeshed\stdlib\tokenize.pyi tokenize.meta.ff tokenize.data.ff
+LOG:  Cached module tokenize has changed interface
+LOG:  Writing json .venv\Lib\site-packages\mypy\typeshed\stdlib\json\__init__.pyi json\__init__.meta.ff json\__init__.data.ff
+LOG:  Cached module json has changed interface
+LOG:  Scheduling SCC singleton (componentpress.i18n) as inherently stale
+LOG:  Writing hashlib .venv\Lib\site-packages\mypy\typeshed\stdlib\hashlib.pyi hashlib.meta.ff hashlib.data.ff
+LOG:  Cached module hashlib has changed interface
+LOG:  Writing tarfile .venv\Lib\site-packages\mypy\typeshed\stdlib\tarfile.pyi tarfile.meta.ff tarfile.data.ff
+LOG:  Cached module tarfile has changed interface
+LOG:  Scheduling SCC singleton (shutil) as inherently stale
+LOG:  Writing componentpress.i18n src\componentpress\i18n\__init__.py componentpress\i18n\__init__.meta.ff componentpress\i18n\__init__.data.ff
+LOG:  Cached module componentpress.i18n has changed interface
+LOG:  Writing shutil .venv\Lib\site-packages\mypy\typeshed\stdlib\shutil.pyi shutil.meta.ff shutil.data.ff
+LOG:  Cached module shutil has changed interface
+LOG:  Scheduling SCC singleton (ruff_guard) as inherently stale
+LOG:  Writing ruff_guard tests\support\ruff_guard.py ruff_guard.meta.ff ruff_guard.data.ff
+LOG:  Cached module ruff_guard has changed interface
+LOG:  Scheduling SCC singleton (mypy_guard) as inherently stale
+LOG:  Writing mypy_guard tests\support\mypy_guard.py mypy_guard.meta.ff mypy_guard.data.ff
+LOG:  Cached module mypy_guard has changed interface
+LOG:  Scheduling SCC singleton (test_mypy_guard) as inherently stale
+LOG:  Writing test_mypy_guard tests\test_mypy_guard.py test_mypy_guard.meta.ff test_mypy_guard.data.ff
+LOG:  Cached module test_mypy_guard has changed interface
+LOG:  Build finished in 1.120 seconds with 83 modules, and 0 errors

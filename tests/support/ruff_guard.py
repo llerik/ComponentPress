@@ -77,18 +77,31 @@ def identity(row: dict, root: Path = ROOT) -> dict:
 
 
 def syntax_context(tree: ast.AST, line: int) -> tuple[str, str]:
+    return syntax_contexts(tree, {line})[line]
+
+
+def syntax_contexts(tree: ast.AST, lines: set[int]) -> dict[int, tuple[str, str]]:
     parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
-    statements = [node for node in ast.walk(tree) if isinstance(node, ast.stmt)
-                  and cast(int, node.lineno) <= line <= cast(int, node.end_lineno)]
-    statement = min(statements, key=lambda node: cast(int, node.end_lineno) - cast(int, node.lineno)) if statements else tree
-    scope, branches = [], []
-    node, child = statement, statement
+    statements: dict[int, list[ast.stmt]] = {}
+    for item in (node for node in ast.walk(tree) if isinstance(node, ast.stmt)):
+        for current in range(cast(int, item.lineno), cast(int, item.end_lineno) + 1):
+            if current in lines:
+                statements.setdefault(current, []).append(item)
+    result = {}
+    for line in lines:
+        candidates = statements.get(line, [])
+        statement = min(candidates, key=lambda node: cast(int, node.end_lineno) - cast(int, node.lineno)) if candidates else tree
+        result[line] = statement_context(statement, parents)
+    return result
+
+
+def statement_context(statement: ast.AST, parents: dict[ast.AST, ast.AST]) -> tuple[str, str]:
+    scope, branches, node, child = [], [], statement, statement
     while node in parents:
         child, node = node, parents[node]
         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             scope.append(node.name)
-        branch = branch_context(node, child)
-        if branch:
+        if branch := branch_context(node, child):
             branches.append(branch)
     context = "|".join((*reversed(branches), ast.dump(statement, include_attributes=False)))
     return ".".join(reversed(scope)), context

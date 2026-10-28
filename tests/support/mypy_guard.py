@@ -1,7 +1,8 @@
-"""Run the fixed mypy pilot and reject changes to its diagnostic baseline."""
+"""Check the full mypy source inventory against its diagnostic baseline."""
 
 from __future__ import annotations
 
+import ast
 from collections import Counter
 import hashlib
 import io
@@ -17,27 +18,33 @@ from types import SimpleNamespace
 from typing import cast
 
 from componentpress.i18n import tr
-from ruff_guard import identity as ruff_identity
+from ruff_guard import syntax_contexts
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "2.4.0"
-PILOT_ROOTS = ("src/componentpress/domain", "src/componentpress/application")
-QT_FILES = ("src/componentpress/execution/thread_runner.py", "src/componentpress/execution/signals.py")
+SOURCE_ROOTS = ("src/componentpress", "tests", "packaging", "examples")
 TOOL_FILES = ("tests/support/mypy_guard.py", "tests/support/ruff_guard.py", "tests/test_mypy_guard.py")
-BASELINE = ROOT / "tests/analyzers/mypy/pilot-baseline.json"
+BASELINE = ROOT / "tests/analyzers/mypy/extended-baseline.json"
+FOLLOW_UP = {"src/componentpress": "Аннотации приложения и адаптеров; отдельное решение для внешних stubs.",
+             "tests": "Аннотации тестов и средств контроля.",
+             "packaging": "Аннотации сценариев сборки.", "examples": "Аннотации вспомогательных сценариев."}
 SUPPRESSION = re.compile(r"#\s*(type:\s*ignore\b.*|mypy:\s*.*)", re.I)
 
 
 def python_files(root: Path, paths: tuple[str, ...]) -> list[Path]:
-    files = [path for name in paths for path in (root / name).rglob("*.py")]
+    folders = [root / name for name in paths]
+    if any(not folder.is_dir() for folder in folders):
+        raise ValueError("mypy source inventory is invalid")
+    files = [path for folder in folders for path in folder.rglob("*.py")]
     if len(files) != len(set(files)) or any(not path.is_file() for path in files):
         raise ValueError("mypy source inventory is invalid")
+    if any(not any(path.is_relative_to(folder) for path in files) for folder in folders):
+        raise ValueError("mypy source root is empty")
     return sorted(files)
 
 
 def source_groups(root: Path = ROOT) -> dict[str, list[Path]]:
-    groups = {"pilot": python_files(root, PILOT_ROOTS) + [root / path for path in QT_FILES],
-              "tools": [root / path for path in TOOL_FILES]}
+    groups = {"full": python_files(root, SOURCE_ROOTS), "tools": [root / path for path in TOOL_FILES]}
     if any(not path.is_file() for paths in groups.values() for path in paths):
         raise ValueError("mypy source inventory has a missing file")
     return groups
@@ -51,7 +58,7 @@ def mypy_executable() -> str:
 
 def command_for(executable: str, files: list[Path], group: str, root: Path = ROOT) -> list[str]:
     return [executable, "--config-file", "pyproject.toml", "--output=json", "--no-color-output",
-            "--no-incremental", "--verbose", "--any-exprs-report", f".mypy_cache/{group}-any",
+            "--no-incremental", "--verbose", "--any-exprs-report", f".mypy_cache/stage26-{group}-any",
             *[str(path.relative_to(root)) for path in files]]
 
 
@@ -61,21 +68,42 @@ def run(command: list[str], root: Path = ROOT) -> subprocess.CompletedProcess[st
 
 def diagnostic_rows(raw: str, result_code: int, root: Path = ROOT) -> list[dict[str, object]]:
     rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
-    if any(not isinstance(row, dict) or not {"file", "line", "code", "message", "severity"} <= row.keys()
+    fields = {"file": str, "line": int, "code": str, "message": str, "severity": str}
+    if any(not isinstance(row, dict) or any(not isinstance(row.get(key), kind) for key, kind in fields.items())
            or row["severity"] not in ("error", "note")
            for row in rows) or result_code != (1 if any(row["severity"] == "error" for row in rows) else 0):
         raise ValueError("mypy report and exit code disagree")
-    return [diagnostic_identity(row, root) for row in rows]
+    contexts = source_contexts(rows, root)
+    return [diagnostic_identity(row, root, contexts) for row in rows]
 
 
-def diagnostic_identity(row: dict[str, object], root: Path = ROOT) -> dict[str, object]:
+def source_contexts(rows: list[dict[str, object]], root: Path) -> dict[tuple[Path, int], tuple[str, str]]:
+    paths: dict[Path, set[int]] = {}
+    for row in rows:
+        paths.setdefault((root / str(row["file"])).resolve(), set()).add(cast(int, row["line"]))
+    contexts = {}
+    for path, lines in paths.items():
+        path.relative_to(root.resolve())
+        source = path.read_text(encoding="utf-8")
+        try:
+            tree = ast.parse(source)
+        except SyntaxError:
+            values = source.splitlines()
+            contexts.update({(path, line): ("", values[line - 1].strip()) for line in lines})
+        else:
+            contexts.update({(path, line): value for line, value in syntax_contexts(tree, lines).items()})
+    return contexts
+
+
+def diagnostic_identity(row: dict[str, object], root: Path = ROOT,
+                        contexts: dict[tuple[Path, int], tuple[str, str]] | None = None) -> dict[str, object]:
     path = (root / str(row["file"])).resolve()
     path.relative_to(root.resolve())
-    identity = cast(dict[str, object], ruff_identity({"filename": str(path), "code": row["code"],
-        "message": row["message"], "location": {"row": row["line"]}}, root))
-    return {"code": identity["rule"], "path": identity["path"], "scope": identity["scope"],
-            "context": identity["context"], "message": identity["message"], "severity": row["severity"],
-            "line": identity["line"]}
+    if contexts is None:
+        contexts = source_contexts([row], root)
+    scope, context = contexts[path, cast(int, row["line"])]
+    return {"code": row["code"], "path": path.relative_to(root.resolve()).as_posix(), "scope": scope,
+            "context": context, "message": row["message"], "severity": row["severity"], "line": row["line"]}
 
 
 def record_key(row: dict[str, object]) -> str:
@@ -85,6 +113,10 @@ def record_key(row: dict[str, object]) -> str:
 
 def added_records(current: list[dict[str, object]], approved: list[dict[str, object]]) -> int:
     return sum((Counter(map(record_key, current)) - Counter(map(record_key, approved))).values())
+
+
+def tool_diagnostics(rows: list[dict[str, object]]) -> list[dict[str, object]]:
+    return [row for row in rows if row["path"] in TOOL_FILES]
 
 
 def compare(current: list[dict[str, object]], approved: list[dict[str, object]]) -> list[str]:
@@ -124,9 +156,9 @@ def config_hash(root: Path = ROOT) -> str:
 
 
 def checked_files(root: Path, groups: dict[str, list[Path]]) -> list[Path]:
-    logs = "\n".join(load_raw_stderr(root, key) for key in groups)
+    logs = "\n".join(load_raw_stderr(root, key, "stage26") for key in groups)
     paths = re.findall(r"LOG:  Parsing (.+?) \([^)]*\)$", logs, re.M)
-    allowed = tuple(root / path for path in (*PILOT_ROOTS, "tests", "packaging", "examples"))
+    allowed = tuple(root / path for path in SOURCE_ROOTS)
     return sorted({(root / path).resolve() for path in paths if (root / path).is_file()
                    and any((root / path).resolve().is_relative_to(folder.resolve()) for folder in allowed)})
 
@@ -154,7 +186,7 @@ def inventory(root: Path = ROOT) -> tuple[dict[str, list[dict[str, object]]], di
         validate_explicit_coverage(result.stderr, paths, root)
         outputs[name] = rows
         modules.extend(parsed_modules(result.stderr))
-        write_run(name, result, root)
+        write_run(name, result, root, "stage26")
     all_files = checked_files(root, groups)
     suppressions = suppression_rows(all_files, root)
     metadata = {"modules_checked": sorted(set(modules)), "source_files_checked": [p.relative_to(root).as_posix()
@@ -162,37 +194,38 @@ def inventory(root: Path = ROOT) -> tuple[dict[str, list[dict[str, object]]], di
     return outputs, metadata
 
 
-def write_run(group: str, result: subprocess.CompletedProcess[str], root: Path) -> None:
+def write_run(group: str, result: subprocess.CompletedProcess[str], root: Path, prefix: str) -> None:
     folder = root / "tests/analyzers/mypy"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{group}-output.json").write_text(result.stdout, encoding="utf-8")
+    (folder / f"{prefix}-{group}-output.json").write_text(result.stdout, encoding="utf-8")
     escaped_root = str(root).replace("\\", "\\\\")
     safe_stderr = result.stderr.replace(f"{root}{os.sep}", "").replace(escaped_root + "\\\\", "").replace(escaped_root, "")
-    (folder / f"{group}-stderr.txt").write_text(safe_stderr, encoding="utf-8")
+    (folder / f"{prefix}-{group}-stderr.txt").write_text(safe_stderr, encoding="utf-8")
     for report in ("any-exprs.txt", "types-of-anys.txt"):
-        shutil.copyfile(root / f".mypy_cache/{group}-any/{report}", folder / f"{group}-{report}")
+        shutil.copyfile(root / f".mypy_cache/{prefix}-{group}-any/{report}", folder / f"{prefix}-{group}-{report}")
 
 
-def load_raw_stderr(root: Path, group: str) -> str:
-    return (root / f"tests/analyzers/mypy/{group}-stderr.txt").read_text(encoding="utf-8")
+def load_raw_stderr(root: Path, group: str, prefix: str) -> str:
+    return (root / f"tests/analyzers/mypy/{prefix}-{group}-stderr.txt").read_text(encoding="utf-8")
 
 
 def make_baseline(current: dict[str, list[dict[str, object]]], metadata: dict[str, object], root: Path) -> None:
     if BASELINE.exists():
-        raise ValueError("mypy baseline already exists")
-    if current["tools"]:
+        raise ValueError("full mypy baseline already exists")
+    if current["tools"] or tool_diagnostics(current["full"]):
         raise ValueError("mypy checker tooling must have zero diagnostics")
     revision, status = run(["git", "rev-parse", "HEAD"], root), run(["git", "status", "--short"], root)
     if revision.returncode or status.returncode:
         raise ValueError("could not record the source revision and working-tree state")
     data = {"source_revision": revision.stdout.strip(), "dirty_paths": status.stdout.splitlines(),
             "python": sys.version.split()[0],
-            "version": VERSION, "config_sha256": config_hash(root), "roots": list(PILOT_ROOTS),
-            "qt_files": list(QT_FILES), "tool_files": list(TOOL_FILES),
+            "version": VERSION, "config_sha256": config_hash(root), "roots": list(SOURCE_ROOTS),
+            "tool_files": list(TOOL_FILES),
             "groups": {key: [p.relative_to(root).as_posix() for p in values]
                        for key, values in source_groups(root).items()},
             "command": "mypy --config-file pyproject.toml --output=json --no-color-output --no-incremental --verbose <explicit files>",
-            "metadata": metadata, "diagnostics": current}
+            "metadata": metadata, "diagnostics": current, "follow_up_stage": 27,
+            "follow_up_owners": FOLLOW_UP}
     BASELINE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

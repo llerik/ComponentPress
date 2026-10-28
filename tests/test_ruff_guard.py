@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from refactoring_guard import Inventory
-from ruff_guard import ROOT, ROOTS, VERSION, check, command_for, compare, diagnostic_rows, identity, source_files, validate_coverage
+from ruff_guard import ROOT, ROOTS, VERSION, check, command_for, compare, diagnostic_rows, identity, source_files, syntax_context, syntax_contexts, validate_coverage
 
 
 def diagnostic(path: Path, line: int) -> dict:
@@ -23,6 +23,12 @@ def test_violation_identity_includes_expression_and_branch(tmp_path):
     first, second = identity(diagnostic(source, 3), tmp_path), identity(diagnostic(source, 5), tmp_path)
     assert first["path"] == second["path"] and first["scope"] == second["scope"]
     assert first["context"] != second["context"]
+
+
+def test_batched_syntax_contexts_match_single_line_results():
+    tree = ast.parse("def run(value):\n    if value:\n        try:\n            return 1\n        except ValueError:\n            return 2\n    return 3\n")
+    lines = set(range(1, 8))
+    assert syntax_contexts(tree, lines) == {line: syntax_context(tree, line) for line in lines}
 
 
 @pytest.mark.parametrize("handler", ["except ValueError:", "except* ValueError:"])

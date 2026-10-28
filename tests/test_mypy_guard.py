@@ -10,10 +10,11 @@ import sys
 import tomllib
 from typing import cast
 
-from mypy_guard import ROOT, added_records, compare, diagnostic_rows, inventory, load_baseline, python_files, report, source_groups, suppression_rows
+from mypy_guard import ROOT, TOOL_FILES, added_records, compare, diagnostic_rows, inventory, load_baseline, report, source_groups, suppression_rows, tool_diagnostics
 
 
 def run_fixture(path: Path, source: str) -> tuple[int, list[dict[str, object]]]:
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(source, encoding="utf-8")
     result = subprocess.run([sys.executable, "-m", "mypy", "--config-file", str(ROOT / "pyproject.toml"),
         "--output=json", "--no-color-output", "--no-incremental", str(path)], cwd=ROOT,
@@ -22,25 +23,31 @@ def run_fixture(path: Path, source: str) -> tuple[int, list[dict[str, object]]]:
     return result.returncode, rows
 
 
-def test_full_pilot_baseline_runs_and_reports_in_both_languages() -> None:
+def test_full_baseline_runs_and_reports_in_both_languages() -> None:
     current, metadata = inventory()
     baseline = cast(dict[str, object], load_baseline())
     approved = cast(dict[str, list[dict[str, object]]], baseline["diagnostics"])
     errors = {key: compare(current[key], approved[key]) for key in current}
-    old = cast(dict[str, object], baseline["metadata"])["suppressions"]
+    old_metadata = cast(dict[str, object], baseline["metadata"])
+    old = old_metadata["suppressions"]
     ignores = ["new"] * added_records(cast(list[dict[str, object]], metadata["suppressions"]),
                                         cast(list[dict[str, object]], old))
+    changed_coverage = any(metadata[key] != old_metadata[key]
+                           for key in ("modules_checked", "source_files_checked"))
     with redirect_stdout(StringIO()) as output:
-        assert report(current, errors, ignores, False, "ru") == 0
+        assert report(current, errors, ignores, changed_coverage, "ru") == 0
     assert "Полная проверка mypy" in output.getvalue()
     with redirect_stdout(StringIO()) as output:
-        assert report(current, errors, ignores, False, "en") == 0
+        assert report(current, errors, ignores, changed_coverage, "en") == 0
     assert "Full mypy check passed" in output.getvalue()
 
 
-def test_source_groups_include_qt_and_tooling_as_separate_groups() -> None:
+def test_source_groups_cover_each_root_and_keep_tooling_separate() -> None:
     groups = source_groups()
-    assert {path.name for path in groups["pilot"] if "execution" in path.parts} == {"thread_runner.py", "signals.py"}
+    assert set(groups) == {"full", "tools"}
+    assert all(any(path.relative_to(ROOT).as_posix().startswith(f"{root}/") for path in groups["full"])
+               for root in ("src/componentpress", "tests", "packaging", "examples"))
+    assert {path.name for path in groups["full"] if "execution" in path.parts} >= {"thread_runner.py", "signals.py"}
     assert "mypy_guard.py" in {path.name for path in groups["tools"]}
     assert "test_mypy_guard.py" in {path.name for path in groups["tools"]}
 
@@ -52,12 +59,43 @@ def test_checker_functions_follow_the_architecture_length_limit() -> None:
                 if cast(int, node.end_lineno) - cast(int, node.lineno) + 1 > 20]
 
 
-def test_new_source_files_join_the_pilot_inventory(tmp_path: Path) -> None:
-    root = tmp_path / "src/componentpress/domain"
-    root.mkdir(parents=True)
-    source = root / "future.py"
-    source.write_text("VALUE = 1\n", encoding="utf-8")
-    assert python_files(tmp_path, ("src/componentpress/domain",)) == [source]
+def test_new_files_in_all_roots_join_the_inventory(tmp_path: Path) -> None:
+    roots = ("src/componentpress", "tests", "packaging", "examples")
+    for name in roots:
+        folder = tmp_path / name
+        folder.mkdir(parents=True)
+        (folder / "future.py").write_text("VALUE = 1\n", encoding="utf-8")
+    for name in TOOL_FILES:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("VALUE = 1\n", encoding="utf-8")
+    groups = source_groups(tmp_path)
+    expected = {f"{name}/future.py" for name in roots} | set(TOOL_FILES)
+    assert {path.relative_to(tmp_path).as_posix() for path in groups["full"]} == expected
+
+
+def test_missing_or_empty_root_blocks_the_inventory(tmp_path: Path) -> None:
+    for name in ("src/componentpress", "tests", "packaging", "examples"):
+        (tmp_path / name).mkdir(parents=True)
+    (tmp_path / "packaging/future.py").write_text("VALUE = 1\n", encoding="utf-8")
+    try:
+        source_groups(tmp_path)
+    except ValueError as exc:
+        assert "empty" in str(exc)
+    else:
+        raise AssertionError("empty source roots were accepted")
+    try:
+        source_groups(tmp_path / "missing")
+    except ValueError as exc:
+        assert "invalid" in str(exc)
+    else:
+        raise AssertionError("missing source roots were accepted")
+
+
+def test_source_bodies_in_each_root_are_type_checked(tmp_path: Path) -> None:
+    for name in ("src/componentpress", "tests", "packaging", "examples"):
+        code, rows = run_fixture(tmp_path / name / "sample.py", "def run():\n    return 1 + 'bad'\n")
+        assert code == 1 and "operator" in {row["code"] for row in rows}
 
 
 def test_diagnostic_parser_fails_closed_for_malformed_reports(tmp_path: Path) -> None:
@@ -76,6 +114,12 @@ def test_diagnostic_parser_fails_closed_for_malformed_reports(tmp_path: Path) ->
         pass
     else:
         raise AssertionError("unknown diagnostic severity was accepted")
+    assert diagnostic_rows("", 0, tmp_path) == []
+
+
+def test_full_graph_tool_diagnostics_block_bootstrap() -> None:
+    row: dict[str, object] = {"path": TOOL_FILES[0], "code": "operator"}
+    assert tool_diagnostics([row]) == [row]
 
 
 def test_ratchet_detects_replacement_repeats_and_stale_diagnostics() -> None:
@@ -83,6 +127,7 @@ def test_ratchet_detects_replacement_repeats_and_stale_diagnostics() -> None:
         "message": "old", "severity": "error"}]
     new: list[dict[str, object]] = [dict(old[0], message="new"), old[0]]
     assert compare(new, old) == ["new"]
+    assert compare([dict(old[0], message="new")], old) == ["new", "stale"]
     assert compare([old[0], old[0]], old) == ["new"]
     assert compare([], old) == ["stale"]
 
