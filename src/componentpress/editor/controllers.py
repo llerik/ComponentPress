@@ -1,13 +1,28 @@
 """Controllers joining editor intent to application use cases."""
 
+from collections.abc import Callable
 from pathlib import Path
+from typing import NotRequired, TypedDict, Unpack
 
 from componentpress.application.project_service import ProjectService
 from componentpress.application.preview_service import PreviewService
 from componentpress.application.build_service import BuildService
-from componentpress.application.contracts import BuildRequest, ComponentHistoryEntry
+from componentpress.application.contracts import (
+    BuildProgress, BuildRequest, BuildResult, ComponentHistoryEntry, ComponentOperation,
+    DocumentSnapshot, RemovedComponent,
+)
 from componentpress.application.sessions import DocumentSession, ProjectSession
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
+from componentpress.domain.component import ComponentDefinition, DataBinding
+
+
+class ProjectSettings(TypedDict):
+    name: str
+    version: str
+    prod: str
+    test: str
+    data_source_file: NotRequired[Path | None]
+    clear_data_source: NotRequired[bool]
 
 
 class ProjectController:
@@ -58,12 +73,15 @@ class ProjectController:
             raise RuntimeError("проект не открыт")
         return self.session.documents[component_id]
 
-    def add_component(self, name: str, component_id: str | None = None, *, width_mm: float = 63, height_mm: float = 88, data=None) -> str:
+    def add_component(
+        self, name: str, component_id: str | None = None, *, width_mm: float = 63,
+        height_mm: float = 88, data: DataBinding | None = None,
+    ) -> str:
         if self.session is None:
             raise RuntimeError("проект не открыт")
         return self.service.add_to_session(self.session, name, component_id, width_mm=width_mm, height_mm=height_mm, data=data)
 
-    def remove_component_for_history(self, component_id: str, *, backup_path: str):
+    def remove_component_for_history(self, component_id: str, *, backup_path: str) -> RemovedComponent:
         if self.session is None:
             raise RuntimeError("проект не открыт")
         return self.service.remove_component_for_history(self.session, component_id, backup_path=backup_path)
@@ -73,7 +91,9 @@ class ProjectController:
             raise RuntimeError("проект не открыт")
         self.service.restore_component_from_history(self.session, entry, document)
 
-    def component_history_entry(self, operation, component_id: str, document: DocumentSession) -> ComponentHistoryEntry:
+    def component_history_entry(
+        self, operation: ComponentOperation, component_id: str, document: DocumentSession,
+    ) -> ComponentHistoryEntry:
         if self.session is None:
             raise RuntimeError("проект не открыт")
         return self.service.component_history_entry(self.session, operation, component_id, document)
@@ -90,12 +110,12 @@ class ProjectController:
         )
         document.replace_snapshot(prepared)
 
-    def prepare_model(self, component_id: str, model):
+    def prepare_model(self, component_id: str, model: ComponentDefinition) -> DocumentSnapshot:
         if self.session is None:
             raise RuntimeError("проект не открыт")
         return self.service.prepare_model(self.session, component_id, model)
 
-    def prepare_text(self, component_id: str, text: str):
+    def prepare_text(self, component_id: str, text: str) -> DocumentSnapshot:
         if self.session is None:
             raise RuntimeError("проект не открыт")
         return self.service.prepare_text(self.session, component_id, text)
@@ -128,12 +148,16 @@ class ProjectController:
             raise RuntimeError("проект не открыт")
         return self.service.import_data(self.session, source)
 
-    def update_project_settings(self, **values: object) -> None:
-        if self.session is None:
+    def update_project_settings(self, **values: Unpack[ProjectSettings]) -> None:
+        session = self.session
+        if session is None:
             raise RuntimeError("проект не открыт")
-        self.service.update_project_settings(self.session, **values)
+        self.service.update_project_settings(session, **values)
 
-    def start_build(self, request: BuildRequest, *, on_progress=None, on_finished=None) -> str:
+    def start_build(
+        self, request: BuildRequest, *, on_progress: Callable[[BuildProgress], None] | None = None,
+        on_finished: Callable[[BuildResult], None] | None = None,
+    ) -> str:
         if self.session is None or self.build is None:
             raise RuntimeError("сервис сборки недоступен")
         return self.build.start(self.session, request, on_progress=on_progress, on_finished=on_finished)

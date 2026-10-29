@@ -224,9 +224,7 @@
       "scope": "",
       "context": "ImportFrom(module='openpyxl', names=[alias(name='load_workbook')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 26,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 26
     },
     {
       "rule": "E402",
@@ -234,9 +232,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QSize')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 27,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 27
     },
     {
       "rule": "E402",
@@ -244,9 +240,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QGuiApplication')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 28,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 28
     },
     {
       "rule": "F401",
@@ -254,9 +248,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QGuiApplication')], level=0)",
       "message": "`PySide6.QtGui.QGuiApplication` imported but unused",
-      "line": 28,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 28
     },
     {
       "rule": "E402",
@@ -264,9 +256,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtPdf', names=[alias(name='QPdfDocument')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 29,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 29
     },
     {
       "rule": "E402",
@@ -274,9 +264,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.bootstrap', names=[alias(name='build_service')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 31,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 31
     },
     {
       "rule": "E402",
@@ -284,9 +272,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.application.contracts', names=[alias(name='BuildRequest')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 32,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 32
     },
     {
       "rule": "E402",
@@ -294,9 +280,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.application.preview_service', names=[alias(name='ValidationIssues')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 33,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 33
     },
     {
       "rule": "E402",
@@ -304,9 +288,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.bootstrap', names=[alias(name='preview_service'), alias(name='project_service')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 34,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 34
     },
     {
       "rule": "E402",
@@ -314,9 +296,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.build.input_snapshot', names=[alias(name='InputSnapshotBuilder')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 35,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 35
     },
     {
       "rule": "E402",
@@ -324,9 +304,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.execution', names=[alias(name='thread_runner')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 36,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 36
     },
     {
       "rule": "E402",
@@ -334,9 +312,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.execution.qt_wait', names=[alias(name='run_build')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 37,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 37
     },
     {
       "rule": "E402",
@@ -344,9 +320,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.data_sources', names=[alias(name='XlsxReader')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 38,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 38
     },
     {
       "rule": "E402",
@@ -354,9 +328,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.i18n', names=[alias(name='set_language')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 39,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 39
     },
     {
       "rule": "E402",
@@ -364,9 +336,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.rendering.exporter', names=[alias(name='ensure_gui_application')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 40,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 40
     },
     {
       "rule": "F841",
@@ -374,9 +344,7 @@
       "scope": "check_workbook",
       "context": "For:body:Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), Constant(value=4)])|Assign(targets=[Name(id='sheet_xml', ctx=Store())], value=Call(func=Attribute(value=Name(id='ET', ctx=Load()), attr='fromstring', ctx=Load()), args=[Call(func=Attribute(value=Name(id='archive', ctx=Load()), attr='read', ctx=Load()), args=[JoinedStr(values=[Constant(value='xl/worksheets/sheet'), FormattedValue(value=Name(id='sheet_index', ctx=Load()), conversion=-1), Constant(value='.xml')])])]))",
       "message": "Local variable `sheet_xml` is assigned to but never used",
-      "line": 117,
-      "stage": "27",
-      "owner": "coder:examples/load-test"
+      "line": 117
     },
     {
       "rule": "F401",
@@ -384,9 +352,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.version', names=[alias(name='APPLICATION_VERSION', asname='__version__')], level=0)",
       "message": "`componentpress.version.APPLICATION_VERSION` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
-      "line": 3,
-      "stage": "27",
-      "owner": "coder:src/componentpress"
+      "line": 3
     },
     {
       "rule": "F401",
@@ -394,9 +360,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='DataSource'), alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.DataSource` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:src/componentpress/application"
+      "line": 7
     },
     {
       "rule": "F401",
@@ -404,9 +368,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='DataSource'), alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 22,
-      "stage": "27",
-      "owner": "coder:src/componentpress/application"
+      "line": 22
     },
     {
       "rule": "F401",
@@ -414,9 +376,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='re')])",
       "message": "`re` imported but unused",
-      "line": 12,
-      "stage": "27",
-      "owner": "coder:src/componentpress/application"
+      "line": 15
     },
     {
       "rule": "F401",
@@ -424,9 +384,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='unicodedata')])",
       "message": "`unicodedata` imported but unused",
-      "line": 13,
-      "stage": "27",
-      "owner": "coder:src/componentpress/application"
+      "line": 16
     },
     {
       "rule": "F401",
@@ -434,9 +392,7 @@
       "scope": "ProjectService.update_project_settings",
       "context": "Import(names=[alias(name='hashlib')])",
       "message": "`hashlib` imported but unused",
-      "line": 316,
-      "stage": "27",
-      "owner": "coder:src/componentpress/application"
+      "line": 341
     },
     {
       "rule": "F401",
@@ -444,9 +400,7 @@
       "scope": "",
       "context": "ImportFrom(module='pathlib', names=[alias(name='Path')], level=0)",
       "message": "`pathlib.Path` imported but unused",
-      "line": 7,
-      "stage": "27",
-      "owner": "coder:src/componentpress/build"
+      "line": 7
     },
     {
       "rule": "E731",
@@ -454,9 +408,7 @@
       "scope": "BuildEngine._write_pdf",
       "context": "Assign(targets=[Name(id='page_progress', ctx=Store())], value=Lambda(args=arguments(args=[arg(arg='done'), arg(arg='total'), arg(arg='message'), arg(arg='names')], defaults=[Tuple(ctx=Load())]), body=Call(func=Name(id='progress', ctx=Load()), args=[Call(func=Name(id='BuildProgress', ctx=Load()), args=[Attribute(value=Name(id='snapshot', ctx=Load()), attr='job_id', ctx=Load()), Constant(value='assembling_pdf'), Name(id='done', ctx=Load()), Name(id='total', ctx=Load()), Name(id='message', ctx=Load()), Name(id='names', ctx=Load())])])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 53,
-      "stage": "27",
-      "owner": "coder:src/componentpress/build"
+      "line": 53
     },
     {
       "rule": "F401",
@@ -464,9 +416,7 @@
       "scope": "",
       "context": "ImportFrom(module='nodes', names=[alias(name='GroupNode'), alias(name='HtmlNode'), alias(name='ImageNode'), alias(name='Node')], level=1)",
       "message": "`.nodes.HtmlNode` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
+      "line": 5
     },
     {
       "rule": "F401",
@@ -474,49 +424,7 @@
       "scope": "",
       "context": "ImportFrom(module='nodes', names=[alias(name='GroupNode'), alias(name='HtmlNode'), alias(name='ImageNode'), alias(name='Node')], level=1)",
       "message": "`.nodes.ImageNode` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/domain/geometry.py",
-      "scope": "",
-      "context": "ImportFrom(module='nodes', names=[alias(name='GroupFrame'), alias(name='GroupNode'), alias(name='LineNode'), alias(name='PositionedNode'), alias(name='ShapeNode'), alias(name='Transform')], level=1)",
-      "message": "`.nodes.ShapeNode` imported but unused",
-      "line": 8,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/domain/tree.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='HtmlNode'), alias(name='ImageNode'), alias(name='LineNode'), alias(name='Node'), alias(name='ShapeNode')], level=0)",
-      "message": "`componentpress.domain.nodes.HtmlNode` imported but unused",
-      "line": 15,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/domain/tree.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='HtmlNode'), alias(name='ImageNode'), alias(name='LineNode'), alias(name='Node'), alias(name='ShapeNode')], level=0)",
-      "message": "`componentpress.domain.nodes.ImageNode` imported but unused",
-      "line": 15,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/domain/tree.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='HtmlNode'), alias(name='ImageNode'), alias(name='LineNode'), alias(name='Node'), alias(name='ShapeNode')], level=0)",
-      "message": "`componentpress.domain.nodes.ShapeNode` imported but unused",
-      "line": 15,
-      "stage": "27",
-      "owner": "coder:src/componentpress/domain"
+      "line": 5
     },
     {
       "rule": "F401",
@@ -524,9 +432,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QLabel'), alias(name='QFrame'), alias(name='QGraphicsPixmapItem'), alias(name='QGraphicsRectItem'), alias(name='QGraphicsScene'), alias(name='QGraphicsView'), alias(name='QGraphicsLineItem')], level=0)",
       "message": "`PySide6.QtWidgets.QGraphicsLineItem` imported but unused",
-      "line": 10,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor/canvas"
+      "line": 10
     },
     {
       "rule": "F401",
@@ -534,9 +440,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='LineNode'), alias(name='Node')], level=0)",
       "message": "`componentpress.domain.nodes.Node` imported but unused",
-      "line": 13,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor/canvas"
+      "line": 13
     },
     {
       "rule": "F401",
@@ -544,9 +448,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.geometry', names=[alias(name='Affine'), alias(name='local_bounds')], level=0)",
       "message": "`componentpress.domain.geometry.Affine` imported but unused",
-      "line": 14,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor/canvas"
+      "line": 14
     },
     {
       "rule": "F401",
@@ -554,9 +456,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QPoint'), alias(name='QPointF'), alias(name='Qt')], level=0)",
       "message": "`PySide6.QtCore.Qt` imported but unused",
-      "line": 7,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 7
     },
     {
       "rule": "F841",
@@ -564,9 +464,7 @@
       "scope": "CanvasRuler._draw_ticks",
       "context": "Assign(targets=[Name(id='axis', ctx=Store())], value=IfExp(test=Name(id='horizontal', ctx=Load()), body=Constant(value=0), orelse=Constant(value=1)))",
       "message": "Local variable `axis` is assigned to but never used",
-      "line": 41,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 41
     },
     {
       "rule": "F401",
@@ -574,9 +472,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.diagnostics', names=[alias(name='ProjectError')], level=0)",
       "message": "`componentpress.domain.diagnostics.ProjectError` imported but unused",
-      "line": 23,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 23
     },
     {
       "rule": "E702",
@@ -584,9 +480,7 @@
       "scope": "DocumentTab.__init__",
       "context": "AnnAssign(target=Attribute(value=Name(id='self', ctx=Load()), attr='_preview_arguments', ctx=Store()), annotation=BinOp(left=Name(id='PreviewArguments', ctx=Load()), op=BitOr(), right=Constant(value=None)), value=Constant(value=None), simple=0)",
       "message": "Multiple statements on one line (semicolon)",
-      "line": 107,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 107
     },
     {
       "rule": "E701",
@@ -594,9 +488,7 @@
       "scope": "DocumentTab.queue_preview",
       "context": "If(test=Compare(left=Name(id='active_component', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[Return(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_drop_preview', ctx=Load())))])",
       "message": "Multiple statements on one line (colon)",
-      "line": 360,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 360
     },
     {
       "rule": "F401",
@@ -604,9 +496,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QEvent'), alias(name='QItemSelectionModel'), alias(name='QModelIndex'), alias(name='QSignalBlocker'), alias(name='QSize'), alias(name='QThreadPool'), alias(name='QTimer'), alias(name='Qt'), alias(name='QPoint')], level=0)",
       "message": "`PySide6.QtCore.QSize` imported but unused",
-      "line": 12,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 12
     },
     {
       "rule": "F401",
@@ -614,9 +504,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QAction'), alias(name='QColor'), alias(name='QCloseEvent'), alias(name='QImage'), alias(name='QKeySequence'), alias(name='QPalette'), alias(name='QUndoGroup')], level=0)",
       "message": "`PySide6.QtGui.QAction` imported but unused",
-      "line": 13,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 13
     },
     {
       "rule": "F401",
@@ -624,9 +512,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QAction'), alias(name='QColor'), alias(name='QCloseEvent'), alias(name='QImage'), alias(name='QKeySequence'), alias(name='QPalette'), alias(name='QUndoGroup')], level=0)",
       "message": "`PySide6.QtGui.QKeySequence` imported but unused",
-      "line": 13,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 13
     },
     {
       "rule": "F401",
@@ -634,9 +520,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QAction'), alias(name='QColor'), alias(name='QCloseEvent'), alias(name='QImage'), alias(name='QKeySequence'), alias(name='QPalette'), alias(name='QUndoGroup')], level=0)",
       "message": "`PySide6.QtGui.QPalette` imported but unused",
-      "line": 13,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 13
     },
     {
       "rule": "F401",
@@ -644,9 +528,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QGroupBox` imported but unused",
-      "line": 19,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 19
     },
     {
       "rule": "F401",
@@ -654,9 +536,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QHBoxLayout` imported but unused",
-      "line": 20,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 20
     },
     {
       "rule": "F401",
@@ -664,9 +544,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QLabel` imported but unused",
-      "line": 22,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 22
     },
     {
       "rule": "F401",
@@ -674,9 +552,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QLineEdit` imported but unused",
-      "line": 23,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 23
     },
     {
       "rule": "F401",
@@ -684,9 +560,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QListWidget` imported but unused",
-      "line": 24,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 24
     },
     {
       "rule": "F401",
@@ -694,9 +568,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QPushButton` imported but unused",
-      "line": 28,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 28
     },
     {
       "rule": "F401",
@@ -704,9 +576,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QSplitter` imported but unused",
-      "line": 30,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 30
     },
     {
       "rule": "F401",
@@ -714,9 +584,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QTabWidget` imported but unused",
-      "line": 31,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 31
     },
     {
       "rule": "F401",
@@ -724,9 +592,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QDialog` imported but unused",
-      "line": 33,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 33
     },
     {
       "rule": "F401",
@@ -734,9 +600,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QDialogButtonBox` imported but unused",
-      "line": 34,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 34
     },
     {
       "rule": "F401",
@@ -744,9 +608,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QFormLayout` imported but unused",
-      "line": 35,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 35
     },
     {
       "rule": "F401",
@@ -754,9 +616,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QToolButton` imported but unused",
-      "line": 37,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 37
     },
     {
       "rule": "F401",
@@ -764,9 +624,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QScrollArea` imported but unused",
-      "line": 39,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 39
     },
     {
       "rule": "F401",
@@ -774,9 +632,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QTreeView` imported but unused",
-      "line": 40,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 40
     },
     {
       "rule": "F401",
@@ -784,9 +640,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QVBoxLayout` imported but unused",
-      "line": 41,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 41
     },
     {
       "rule": "F401",
@@ -794,9 +648,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QWidget` imported but unused",
-      "line": 42,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 42
     },
     {
       "rule": "F401",
@@ -804,9 +656,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QApplication'), alias(name='QColorDialog'), alias(name='QComboBox'), alias(name='QFileDialog'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QInputDialog'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QListWidgetItem'), alias(name='QMainWindow'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QProgressDialog'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QDockWidget'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFormLayout'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QMenu'), alias(name='QScrollArea'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget'), alias(name='QCheckBox'), alias(name='QToolTip')], level=0)",
       "message": "`PySide6.QtWidgets.QCheckBox` imported but unused",
-      "line": 43,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 43
     },
     {
       "rule": "F401",
@@ -814,9 +664,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QHelpEvent')], level=0)",
       "message": "`PySide6.QtGui.QHelpEvent` imported but unused",
-      "line": 46,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 46
     },
     {
       "rule": "F401",
@@ -824,9 +672,7 @@
       "scope": "",
       "context": "ImportFrom(module='properties', names=[alias(name='ComponentProperties'), alias(name='ElementProperties')], level=1)",
       "message": "`.properties.ComponentProperties` imported but unused",
-      "line": 93,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 93
     },
     {
       "rule": "F401",
@@ -834,9 +680,7 @@
       "scope": "",
       "context": "ImportFrom(module='properties', names=[alias(name='ComponentProperties'), alias(name='ElementProperties')], level=1)",
       "message": "`.properties.ElementProperties` imported but unused",
-      "line": 93,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 93
     },
     {
       "rule": "F401",
@@ -844,9 +688,7 @@
       "scope": "",
       "context": "ImportFrom(module='copy_mode_switch', names=[alias(name='CopyModeSwitch')], level=1)",
       "message": "`.copy_mode_switch.CopyModeSwitch` imported but unused",
-      "line": 120,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 120
     },
     {
       "rule": "F401",
@@ -854,9 +696,7 @@
       "scope": "",
       "context": "ImportFrom(module='program_settings_dialog', names=[alias(name='ProgramSettingsDialog')], level=1)",
       "message": "`.program_settings_dialog.ProgramSettingsDialog` imported but unused",
-      "line": 125,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 125
     },
     {
       "rule": "F401",
@@ -864,9 +704,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.i18n', names=[alias(name='language'), alias(name='set_language'), alias(name='tr')], level=0)",
       "message": "`componentpress.i18n.set_language` imported but unused",
-      "line": 128,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 128
     },
     {
       "rule": "F811",
@@ -874,9 +712,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.i18n', names=[alias(name='language'), alias(name='set_language'), alias(name='tr')], level=0)",
       "message": "Redefinition of unused `tr` from line 48: `tr` redefined here",
-      "line": 128,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 128
     },
     {
       "rule": "F401",
@@ -884,9 +720,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='zipfile')])",
       "message": "`zipfile` imported but unused",
-      "line": 130,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 130
     },
     {
       "rule": "E701",
@@ -894,9 +728,7 @@
       "scope": "MainWindow._refresh_preview",
       "context": "If(test=UnaryOp(op=Not(), operand=Attribute(value=Name(id='document', ctx=Load()), attr='model_ready', ctx=Load())), body=[Return(value=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_clear_invalid_component_preview', ctx=Load()), args=[Name(id='tab', ctx=Load())]))])",
       "message": "Multiple statements on one line (colon)",
-      "line": 1782,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 1782
     },
     {
       "rule": "E701",
@@ -904,9 +736,7 @@
       "scope": "MainWindow._step_preview",
       "context": "If(test=Compare(left=NamedExpr(target=Name(id='data', ctx=Store()), value=Call(func=Attribute(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='controller', ctx=Load()), attr='preview', ctx=Load()), attr='cached_data', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='session', ctx=Load()), attr='snapshot', ctx=Load()), Attribute(value=Name(id='tab', ctx=Load()), attr='component_id', ctx=Load())], keywords=[keyword(arg='component', value=Name(id='component', ctx=Load()))])), ops=[Is()], comparators=[Constant(value=None)]), body=[Return()])",
       "message": "Multiple statements on one line (colon)",
-      "line": 1871,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 1871
     },
     {
       "rule": "E701",
@@ -914,9 +744,7 @@
       "scope": "MainWindow._start_build",
       "context": "If(test=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='session', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='controller', ctx=Load()), attr='build', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), UnaryOp(op=Not(), operand=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_operation_allowed', ctx=Load()), args=[Constant(value='build')]))]), body=[Return()])",
       "message": "Multiple statements on one line (colon)",
-      "line": 2401,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 2401
     },
     {
       "rule": "F821",
@@ -924,9 +752,7 @@
       "scope": "MainWindow",
       "context": "FunctionDef(name='_is_default_name', args=arguments(args=[arg(arg='cls'), arg(arg='node', annotation=Name(id='Node', ctx=Load()))]), body=[Assign(targets=[Name(id='key', ctx=Store())], value=Call(func=Attribute(value=Name(id='cls', ctx=Load()), attr='_default_name_key', ctx=Load()), args=[Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load())])), If(test=Compare(left=Name(id='key', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[Return(value=Constant(value=False))]), Assign(targets=[Name(id='bases', ctx=Store())], value=SetComp(elt=Subscript(value=Name(id='value', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), generators=[comprehension(target=Name(id='value', ctx=Store()), iter=Call(func=Attribute(value=Call(func=Name(id='catalogs', ctx=Load())), attr='values', ctx=Load())), is_async=0)])), If(test=Compare(left=Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load()), ops=[Eq()], comparators=[Constant(value='group')]), body=[Expr(value=Call(func=Attribute(value=Name(id='bases', ctx=Load()), attr='update', ctx=Load()), args=[GeneratorExp(elt=Subscript(value=Name(id='value', ctx=Load()), slice=Constant(value='ui.component_type_group'), ctx=Load()), generators=[comprehension(target=Name(id='value', ctx=Store()), iter=Call(func=Attribute(value=Call(func=Name(id='catalogs', ctx=Load())), attr='values', ctx=Load())), is_async=0)])]))]), Return(value=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='node', ctx=Load()), attr='name', ctx=Load()), ops=[Eq()], comparators=[Name(id='base', ctx=Load())]), Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='fullmatch', ctx=Load()), args=[BinOp(left=Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='escape', ctx=Load()), args=[Name(id='base', ctx=Load())]), op=Add(), right=Constant(value=' [1-9]\\\\d*')), Attribute(value=Name(id='node', ctx=Load()), attr='name', ctx=Load())])]), generators=[comprehension(target=Name(id='base', ctx=Store()), iter=Name(id='bases', ctx=Load()), is_async=0)])]))], decorator_list=[Name(id='classmethod', ctx=Load())], returns=Name(id='bool', ctx=Load()))",
       "message": "Undefined name `Node`",
-      "line": 3139,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 3139
     },
     {
       "rule": "F821",
@@ -934,9 +760,7 @@
       "scope": "MainWindow._duplicate_callbacks",
       "context": "FunctionDef(name='new_id', args=arguments(args=[arg(arg='node', annotation=Name(id='Node', ctx=Load())), arg(arg='name', annotation=Name(id='str', ctx=Load()))]), body=[Assign(targets=[Name(id='candidate', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='controller', ctx=Load()), attr='node_id', ctx=Load()), args=[Name(id='component_id', ctx=Load()), Name(id='name', ctx=Load()), Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load())])), While(test=Compare(left=Name(id='candidate', ctx=Load()), ops=[In()], comparators=[Name(id='used_ids', ctx=Load())]), body=[Assign(targets=[Name(id='candidate', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='controller', ctx=Load()), attr='node_id', ctx=Load()), args=[Name(id='component_id', ctx=Load()), Name(id='name', ctx=Load()), Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load())]))]), Expr(value=Call(func=Attribute(value=Name(id='used_ids', ctx=Load()), attr='add', ctx=Load()), args=[Name(id='candidate', ctx=Load())])), Assign(targets=[Subscript(value=Name(id='created_ids', ctx=Load()), slice=Attribute(value=Name(id='node', ctx=Load()), attr='id', ctx=Load()), ctx=Store())], value=Name(id='candidate', ctx=Load())), Return(value=Name(id='candidate', ctx=Load()))], returns=Name(id='str', ctx=Load()))",
       "message": "Undefined name `Node`",
-      "line": 3167,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 3167
     },
     {
       "rule": "F821",
@@ -944,9 +768,7 @@
       "scope": "MainWindow._duplicate_callbacks",
       "context": "FunctionDef(name='new_name', args=arguments(args=[arg(arg='node', annotation=Name(id='Node', ctx=Load()))]), body=[Return(value=IfExp(test=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_is_default_name', ctx=Load()), args=[Name(id='node', ctx=Load())]), body=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_next_default_name', ctx=Load()), args=[Attribute(value=Name(id='node', ctx=Load()), attr='type', ctx=Load()), Name(id='used_names', ctx=Load())]), orelse=Constant(value=None)))], returns=BinOp(left=Name(id='str', ctx=Load()), op=BitOr(), right=Constant(value=None)))",
       "message": "Undefined name `Node`",
-      "line": 3175,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 3175
     },
     {
       "rule": "F841",
@@ -954,9 +776,7 @@
       "scope": "MainWindow.group_selected",
       "context": "Assign(targets=[Name(id='component', ctx=Store())], value=Attribute(value=Subscript(value=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='session', ctx=Load()), attr='documents', ctx=Load()), slice=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='active_tab', ctx=Load()), attr='component_id', ctx=Load()), ctx=Load()), attr='model', ctx=Load()))",
       "message": "Local variable `component` is assigned to but never used",
-      "line": 3318,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 3318
     },
     {
       "rule": "F401",
@@ -964,9 +784,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QCheckBox'), alias(name='QComboBox'), alias(name='QDockWidget'), alias(name='QGroupBox'), alias(name='QHBoxLayout'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QListWidget'), alias(name='QMainWindow'), alias(name='QMenu'), alias(name='QMessageBox'), alias(name='QPushButton'), alias(name='QScrollArea'), alias(name='QSplitter'), alias(name='QTabWidget'), alias(name='QToolBar'), alias(name='QToolButton'), alias(name='QTreeView'), alias(name='QVBoxLayout'), alias(name='QWidget')], level=0)",
       "message": "`PySide6.QtWidgets.QMainWindow` imported but unused",
-      "line": 11,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 11
     },
     {
       "rule": "F401",
@@ -974,9 +792,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QComboBox'), alias(name='QDialog'), alias(name='QDialogButtonBox'), alias(name='QFileDialog'), alias(name='QFormLayout'), alias(name='QHBoxLayout'), alias(name='QLabel'), alias(name='QLineEdit'), alias(name='QPushButton'), alias(name='QVBoxLayout'), alias(name='QWidget')], level=0)",
       "message": "`PySide6.QtWidgets.QComboBox` imported but unused",
-      "line": 7,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 8
     },
     {
       "rule": "F401",
@@ -984,9 +800,7 @@
       "scope": "apply_theme",
       "context": "Import(names=[alias(name='qdarktheme')])",
       "message": "`qdarktheme` imported but unused",
-      "line": 19,
-      "stage": "27",
-      "owner": "coder:src/componentpress/editor"
+      "line": 19
     },
     {
       "rule": "F401",
@@ -994,9 +808,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.application.ports', names=[alias(name='BuildRuntime'), alias(name='Cancellation'), alias(name='WriteLockFactory')], level=0)",
       "message": "`componentpress.application.ports.BuildRuntime` imported but unused",
-      "line": 12,
-      "stage": "27",
-      "owner": "coder:src/componentpress/execution"
+      "line": 12
     },
     {
       "rule": "F401",
@@ -1004,9 +816,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='shutil')])",
       "message": "`shutil` imported but unused",
-      "line": 10,
-      "stage": "27",
-      "owner": "coder:src/componentpress/execution"
+      "line": 10
     },
     {
       "rule": "F401",
@@ -1014,9 +824,7 @@
       "scope": "",
       "context": "ImportFrom(module='pathlib', names=[alias(name='Path')], level=0)",
       "message": "`pathlib.Path` imported but unused",
-      "line": 4,
-      "stage": "27",
-      "owner": "coder:src/componentpress/execution"
+      "line": 4
     },
     {
       "rule": "E731",
@@ -1024,9 +832,7 @@
       "scope": "format_diagnostic",
       "context": "Assign(targets=[Name(id='translate', ctx=Store())], value=Lambda(args=arguments(args=[arg(arg='key')], kwarg=arg(arg='params')), body=Call(func=Name(id='tr', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[keyword(arg='locale', value=Name(id='selected', ctx=Load())), keyword(value=Name(id='params', ctx=Load()))])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 36,
-      "stage": "27",
-      "owner": "coder:src/componentpress/i18n"
+      "line": 36
     },
     {
       "rule": "E731",
@@ -1034,9 +840,7 @@
       "scope": "format_diagnostic_event",
       "context": "Assign(targets=[Name(id='translate', ctx=Store())], value=Lambda(args=arguments(args=[arg(arg='key')], kwarg=arg(arg='params')), body=Call(func=Name(id='tr', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[keyword(arg='locale', value=Name(id='selected', ctx=Load())), keyword(value=Name(id='params', ctx=Load()))])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 58,
-      "stage": "27",
-      "owner": "coder:src/componentpress/i18n"
+      "line": 58
     },
     {
       "rule": "F401",
@@ -1044,9 +848,7 @@
       "scope": "",
       "context": "ImportFrom(module='paths', names=[alias(name='PROJECT_MANIFEST'), alias(name='project_manifest_path')], level=1)",
       "message": "`.paths.PROJECT_MANIFEST` imported but unused",
-      "line": 15,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io"
+      "line": 15
     },
     {
       "rule": "F401",
@@ -1054,9 +856,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 16,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io"
+      "line": 16
     },
     {
       "rule": "F401",
@@ -1064,9 +864,7 @@
       "scope": "",
       "context": "ImportFrom(module='yaml_codec', names=[alias(name='_load'), alias(name='dump_yaml'), alias(name='parse_component'), alias(name='parse_project'), alias(name='update_tree')], level=1)",
       "message": "`.yaml_codec._load` imported but unused",
-      "line": 26,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io"
+      "line": 26
     },
     {
       "rule": "F401",
@@ -1074,9 +872,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='json')])",
       "message": "`json` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io/schema_migrations"
+      "line": 6
     },
     {
       "rule": "F401",
@@ -1084,9 +880,7 @@
       "scope": "",
       "context": "ImportFrom(module='yaml_read', names=[alias(name='_load')], level=1)",
       "message": "`.yaml_read._load` imported but unused",
-      "line": 5,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io"
+      "line": 5
     },
     {
       "rule": "F401",
@@ -1094,9 +888,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.diagnostics', names=[alias(name='ProjectError')], level=0)",
       "message": "`componentpress.domain.diagnostics.ProjectError` imported but unused",
-      "line": 8,
-      "stage": "27",
-      "owner": "coder:src/componentpress/project_io"
+      "line": 8
     },
     {
       "rule": "F401",
@@ -1104,9 +896,7 @@
       "scope": "",
       "context": "ImportFrom(module='dataclasses', names=[alias(name='dataclass')], level=0)",
       "message": "`dataclasses.dataclass` imported but unused",
-      "line": 1,
-      "stage": "27",
-      "owner": "coder:src/componentpress/resources"
+      "line": 1
     },
     {
       "rule": "F401",
@@ -1114,9 +904,7 @@
       "scope": "",
       "context": "ImportFrom(module='uuid', names=[alias(name='uuid4')], level=0)",
       "message": "`uuid.uuid4` imported but unused",
-      "line": 5,
-      "stage": "27",
-      "owner": "coder:src/componentpress/resources"
+      "line": 5
     },
     {
       "rule": "F401",
@@ -1124,9 +912,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.project_io.files', names=[alias(name='atomic_create'), alias(name='atomic_write'), alias(name='file_hash')], level=0)",
       "message": "`componentpress.project_io.files.atomic_write` imported but unused",
-      "line": 8,
-      "stage": "27",
-      "owner": "coder:src/componentpress/resources"
+      "line": 8
     },
     {
       "rule": "E731",
@@ -1134,9 +920,7 @@
       "scope": "ResourceRepository.import_image_folder",
       "context": "Assign(targets=[Name(id='verify', ctx=Store())], value=Lambda(args=arguments(), body=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_verify_folder_entries', ctx=Load()), args=[Name(id='root', ctx=Load()), Name(id='entries', ctx=Load()), Name(id='cancellation', ctx=Load())])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 161,
-      "stage": "27",
-      "owner": "coder:src/componentpress/resources"
+      "line": 161
     },
     {
       "rule": "F401",
@@ -1144,9 +928,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='json')])",
       "message": "`json` imported but unused",
-      "line": 5,
-      "stage": "27",
-      "owner": "coder:src/componentpress"
+      "line": 5
     },
     {
       "rule": "E402",
@@ -1154,9 +936,7 @@
       "scope": "",
       "context": "ImportFrom(module='isolate_settings', names=[alias(name='install'), alias(name='set_test_id')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 23,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 23
     },
     {
       "rule": "E402",
@@ -1164,9 +944,7 @@
       "scope": "",
       "context": "ImportFrom(module='refactoring_guard', names=[alias(name='forbidden_runtime')], level=0)",
       "message": "Module level import not at top of file",
-      "line": 14,
-      "stage": "27",
-      "owner": "coder:tests/support"
+      "line": 14
     },
     {
       "rule": "E402",
@@ -1174,9 +952,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='_thread')])",
       "message": "Module level import not at top of file",
-      "line": 39,
-      "stage": "27",
-      "owner": "coder:tests/support"
+      "line": 39
     },
     {
       "rule": "F401",
@@ -1184,9 +960,7 @@
       "scope": "",
       "context": "ImportFrom(module='pathlib', names=[alias(name='Path')], level=0)",
       "message": "`pathlib.Path` imported but unused",
-      "line": 3,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 3
     },
     {
       "rule": "F401",
@@ -1194,9 +968,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.editor.main_window', names=[alias(name='MainWindow')], level=0)",
       "message": "`componentpress.editor.main_window.MainWindow` imported but unused",
-      "line": 12,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 12
     },
     {
       "rule": "F401",
@@ -1204,9 +976,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='os')])",
       "message": "`os` imported but unused",
-      "line": 5,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 5
     },
     {
       "rule": "F401",
@@ -1214,9 +984,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QColor'), alias(name='QFocusEvent'), alias(name='QImage'), alias(name='QKeyEvent'), alias(name='QPainter'), alias(name='QTextCursor')], level=0)",
       "message": "`PySide6.QtGui.QTextCursor` imported but unused",
-      "line": 9,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 9
     },
     {
       "rule": "F401",
@@ -1224,9 +992,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='HtmlNode'), alias(name='ImageNode')], level=0)",
       "message": "`componentpress.domain.nodes.HtmlNode` imported but unused",
-      "line": 20,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 20
     },
     {
       "rule": "F401",
@@ -1234,9 +1000,7 @@
       "scope": "",
       "context": "ImportFrom(module='pydantic', names=[alias(name='ValidationError')], level=0)",
       "message": "`pydantic.ValidationError` imported but unused",
-      "line": 14,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 14
     },
     {
       "rule": "F401",
@@ -1244,9 +1008,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.component', names=[alias(name='ComponentDefinition'), alias(name='DataBinding'), alias(name='SizeMM')], level=0)",
       "message": "`componentpress.domain.component.DataBinding` imported but unused",
-      "line": 19,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 19
     },
     {
       "rule": "F401",
@@ -1254,9 +1016,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='DataSource'), alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.DataSource` imported but unused",
-      "line": 22,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 22
     },
     {
       "rule": "F401",
@@ -1264,9 +1024,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.tree', names=[alias(name='add_node'), alias(name='move_nodes'), alias(name='node_bounds'), alias(name='resize_line_endpoint')], level=0)",
       "message": "`componentpress.domain.tree.add_node` imported but unused",
-      "line": 24,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 24
     },
     {
       "rule": "F401",
@@ -1274,9 +1032,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.project_io.schema_checks', names=[alias(name='preflight_project_schemas')], level=0)",
       "message": "`componentpress.project_io.schema_checks.preflight_project_schemas` imported but unused",
-      "line": 27,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 27
     },
     {
       "rule": "F401",
@@ -1284,9 +1040,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='subprocess')])",
       "message": "`subprocess` imported but unused",
-      "line": 9,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 9
     },
     {
       "rule": "F401",
@@ -1294,9 +1048,7 @@
       "scope": "",
       "context": "Import(names=[alias(name='sys')])",
       "message": "`sys` imported but unused",
-      "line": 10,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 10
     },
     {
       "rule": "E714",
@@ -1304,9 +1056,7 @@
       "scope": "test_menu_popup_renders_native_window_contents_with_effects_disabled",
       "context": "Assert(test=UnaryOp(op=Not(), operand=Compare(left=Name(id='screen', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])))",
       "message": "Test for object identity should be `is not`",
-      "line": 425,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 426
     },
     {
       "rule": "E714",
@@ -1314,9 +1064,7 @@
       "scope": "test_menu_popup_renders_native_window_contents_with_effects_disabled",
       "context": "Assert(test=UnaryOp(op=Not(), operand=Compare(left=Call(func=Attribute(value=Name(id='window', ctx=Load()), attr='windowHandle', ctx=Load())), ops=[Is()], comparators=[Constant(value=None)])))",
       "message": "Test for object identity should be `is not`",
-      "line": 426,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 427
     },
     {
       "rule": "F401",
@@ -1324,9 +1072,7 @@
       "scope": "",
       "context": "ImportFrom(module='datetime', names=[alias(name='datetime'), alias(name='timezone')], level=0)",
       "message": "`datetime.datetime` imported but unused",
-      "line": 3,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 3
     },
     {
       "rule": "F401",
@@ -1334,9 +1080,7 @@
       "scope": "",
       "context": "ImportFrom(module='datetime', names=[alias(name='datetime'), alias(name='timezone')], level=0)",
       "message": "`datetime.timezone` imported but unused",
-      "line": 3,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 3
     },
     {
       "rule": "F401",
@@ -1344,9 +1088,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.build', names=[alias(name='engine', asname='build_engine_module')], level=0)",
       "message": "`componentpress.build.engine` imported but unused",
-      "line": 15,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 15
     },
     {
       "rule": "F841",
@@ -1354,9 +1096,7 @@
       "scope": "test_report_snapshots_rotating_log_while_writer_rolls_over",
       "context": "Assign(targets=[Name(id='directory', ctx=Store())], value=Call(func=Name(id='isolated_log_dir', ctx=Load()), args=[Name(id='monkeypatch', ctx=Load()), Name(id='tmp_path', ctx=Load())]))",
       "message": "Local variable `directory` is assigned to but never used",
-      "line": 68,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 68
     },
     {
       "rule": "F541",
@@ -1364,9 +1104,7 @@
       "scope": "test_report_includes_latest_crashed_session_and_preserves_it",
       "context": "Expr(value=Call(func=Attribute(value=Name(id='crashed', ctx=Load()), attr='write_text', ctx=Load()), args=[JoinedStr(values=[Constant(value='2026-10-20T12:00:00+0000 INFO {\"event\":\"application.start\",\"version\":\"0.20.0\"}\\n2026-10-20T12:00:01+0000 INFO {\"event\":\"project.open\",\"operation\":\"open\"}\\n')])], keywords=[keyword(arg='encoding', value=Constant(value='utf-8'))]))",
       "message": "f-string without any placeholders",
-      "line": 199,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 199
     },
     {
       "rule": "F401",
@@ -1374,9 +1112,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QSettings'), alias(name='QTimer')], level=0)",
       "message": "`PySide6.QtCore.QSettings` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 6
     },
     {
       "rule": "F401",
@@ -1384,9 +1120,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='ShapeNode'), alias(name='ImageNode')], level=0)",
       "message": "`componentpress.domain.nodes.GroupNode` imported but unused",
-      "line": 10,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 10
     },
     {
       "rule": "F401",
@@ -1394,9 +1128,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.editor.main_window', names=[alias(name='MainWindow')], level=0)",
       "message": "`componentpress.editor.main_window.MainWindow` imported but unused",
-      "line": 17,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 17
     },
     {
       "rule": "F821",
@@ -1404,9 +1136,7 @@
       "scope": "test_preview_rejects_result_that_becomes_stale_while_reader_is_running.SupersedingReader.__init__",
       "context": "AnnAssign(target=Attribute(value=Name(id='self', ctx=Load()), attr='service', ctx=Store()), annotation=BinOp(left=Name(id='PreviewService', ctx=Load()), op=BitOr(), right=Constant(value=None)), value=Constant(value=None), simple=0)",
       "message": "Undefined name `PreviewService`",
-      "line": 299,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 299
     },
     {
       "rule": "F841",
@@ -1414,9 +1144,7 @@
       "scope": "test_preview_cache_identity_changes_with_unsaved_binding_model",
       "context": "Assign(targets=[Name(id='forest', ctx=Store())], value=Attribute(value=Subscript(value=Attribute(value=Name(id='snapshot', ctx=Load()), attr='documents', ctx=Load()), slice=Constant(value='forest-card'), ctx=Load()), attr='model', ctx=Load()))",
       "message": "Local variable `forest` is assigned to but never used",
-      "line": 314,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 314
     },
     {
       "rule": "E731",
@@ -1424,9 +1152,7 @@
       "scope": "test_pdf_omits_cut_grid_when_setting_is_disabled",
       "context": "Assign(targets=[Name(id='blank', ctx=Store())], value=Lambda(args=arguments(args=[arg(arg='color')]), body=BoolOp(op=Or(), values=[Compare(left=Call(func=Attribute(value=Name(id='color', ctx=Load()), attr='alpha', ctx=Load())), ops=[Eq()], comparators=[Constant(value=0)]), Compare(left=Call(func=Attribute(value=Name(id='color', ctx=Load()), attr='lightness', ctx=Load())), ops=[Gt()], comparators=[Constant(value=240)])])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 91,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 93
     },
     {
       "rule": "F401",
@@ -1434,9 +1160,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QPoint'), alias(name='QRect'), alias(name='QSettings'), alias(name='QSize'), alias(name='Qt')], level=0)",
       "message": "`PySide6.QtCore.QRect` imported but unused",
-      "line": 9,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 9
     },
     {
       "rule": "F401",
@@ -1444,9 +1168,7 @@
       "scope": "",
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QColor'), alias(name='QCloseEvent'), alias(name='QFontDatabase'), alias(name='QIcon'), alias(name='QImage'), alias(name='QPixmap')], level=0)",
       "message": "`PySide6.QtGui.QPixmap` imported but unused",
-      "line": 10,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 10
     },
     {
       "rule": "F401",
@@ -1454,9 +1176,7 @@
       "scope": "",
       "context": "ImportFrom(module='io', names=[alias(name='BytesIO')], level=0)",
       "message": "`io.BytesIO` imported but unused",
-      "line": 6,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 6
     },
     {
       "rule": "F401",
@@ -1464,9 +1184,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 9,
-      "stage": "27",
-      "owner": "coder:tests"
+      "line": 9
     }
   ],
   "dirty_paths": [],

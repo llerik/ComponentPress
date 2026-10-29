@@ -10,14 +10,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 from typing import Callable, Iterable
+from pydantic import TypeAdapter
 
 from componentpress.domain.component import ComponentDefinition
-from componentpress.domain.nodes import GroupNode, HtmlNode, ImageNode, LineNode, Node, ShapeNode
+from componentpress.domain.nodes import GroupNode, HtmlNode, ImageNode, LineNode, Node, ShapeNode, Transform
 from componentpress.domain.geometry import Affine, group_frame, local_bounds
 
 
 class TreeOperationError(ValueError):
     """A user operation is not valid for the current tree."""
+
+
+_COMPONENT_ADAPTER = TypeAdapter[ComponentDefinition](ComponentDefinition)
+_NODE_ADAPTER = TypeAdapter[Node](Node)
 
 
 @dataclass(frozen=True)
@@ -46,7 +51,7 @@ def locations(component: ComponentDefinition) -> dict[str, NodeLocation]:
 
 def _refresh_frames(component: ComponentDefinition) -> ComponentDefinition:
     def visit(nodes: tuple[Node, ...]) -> tuple[Node, ...]:
-        refreshed = []
+        refreshed: list[Node] = []
         for node in nodes:
             if isinstance(node, GroupNode):
                 children = visit(node.children)
@@ -56,7 +61,8 @@ def _refresh_frames(component: ComponentDefinition) -> ComponentDefinition:
                 refreshed.append(node)
         return tuple(refreshed)
 
-    return ComponentDefinition.model_validate(component.model_copy(update={"elements": visit(component.elements)}).model_dump(mode="python"))
+    values = component.model_copy(update={"elements": visit(component.elements)}).model_dump(mode="python")
+    return _COMPONENT_ADAPTER.validate_python(values)
 
 
 def parent_nodes(component: ComponentDefinition, parent_id: str | None) -> tuple[Node, ...]:
@@ -95,7 +101,8 @@ def update_node(component: ComponentDefinition, node_id: str, **changes: object)
     if _is_effectively_locked(component, node_id) and not (set(changes) == {"locked"} and not _has_locked_ancestor(component, node_id)):
         raise TreeOperationError("заблокированный элемент нельзя изменять визуально")
     elements = _replace_nodes(component.elements, node_id, changes)
-    return _refresh_frames(component.model_copy(update={"elements": elements}))
+    updated = _COMPONENT_ADAPTER.validate_python(component.model_copy(update={"elements": elements}).model_dump(mode="python"))
+    return _refresh_frames(updated)
 
 
 def _replace_nodes(nodes: tuple[Node, ...], node_id: str, changes: dict[str, object]) -> tuple[Node, ...]:
@@ -113,7 +120,7 @@ def _replace_nodes(nodes: tuple[Node, ...], node_id: str, changes: dict[str, obj
 def _updated_node(node: Node, changes: dict[str, object]) -> Node:
     values = node.model_dump(mode="python")
     values.update(changes)
-    return type(node).model_validate(values)
+    return _NODE_ADAPTER.validate_python(values)
 
 
 def add_node(component: ComponentDefinition, node: Node, parent_id: str | None = None) -> ComponentDefinition:
@@ -178,26 +185,34 @@ def resize_node(
     return _resize_positioned(component, item.node, width_mm, height_mm, anchor)
 
 
-def _resize_group(component, item, width_mm, height_mm, anchor):
+def _resize_group(
+    component: ComponentDefinition, item: NodeLocation, width_mm: float, height_mm: float,
+    anchor: tuple[float, float],
+) -> ComponentDefinition:
     _ensure_unprotected_subtrees(component, (item.node.id,), "изменить размер")
     old = item.node
+    if not isinstance(old, GroupNode):
+        raise TreeOperationError("нужно выбрать одну группу")
     frame, transform = old.frame, old.transform
     scale_x = width_mm / (frame.width_mm * math.hypot(transform.m11, transform.m21))
     scale_y = height_mm / (frame.height_mm * math.hypot(transform.m12, transform.m22))
     ax, ay = frame.x_mm + frame.width_mm * anchor[0], frame.y_mm + frame.height_mm * anchor[1]
     shift_x = transform.m11 * ax + transform.m12 * ay - transform.m11 * scale_x * ax - transform.m12 * scale_y * ay
     shift_y = transform.m21 * ax + transform.m22 * ay - transform.m21 * scale_x * ax - transform.m22 * scale_y * ay
-    changes = {"x_mm": old.x_mm + shift_x, "y_mm": old.y_mm + shift_y}
+    changes: dict[str, object] = {"x_mm": old.x_mm + shift_x, "y_mm": old.y_mm + shift_y}
     changes["transform"] = _scaled_transform(transform, scale_x, scale_y)
     return update_node(component, old.id, **changes)
 
 
-def _scaled_transform(transform, scale_x, scale_y):
+def _scaled_transform(transform: Transform, scale_x: float, scale_y: float) -> dict[str, float]:
     return {"m11": transform.m11 * scale_x, "m12": transform.m12 * scale_y,
             "m21": transform.m21 * scale_x, "m22": transform.m22 * scale_y}
 
 
-def _resize_line(component, old, width_mm, height_mm, anchor):
+def _resize_line(
+    component: ComponentDefinition, old: LineNode, width_mm: float, height_mm: float,
+    anchor: tuple[float, float],
+) -> ComponentDefinition:
     left, top, old_width, old_height = local_bounds(old)
     scale_x, scale_y = _transform_scales(old)
     width, height = _line_resize_dimensions(width_mm / scale_x, height_mm / scale_y)
@@ -223,7 +238,10 @@ def _line_resize_origin(old, left, top, width, height, dx, dy):
     return Affine.node(old).point(x, y)
 
 
-def _resize_positioned(component, old, width_mm, height_mm, anchor):
+def _resize_positioned(
+    component: ComponentDefinition, old: ImageNode | HtmlNode | ShapeNode,
+    width_mm: float, height_mm: float, anchor: tuple[float, float],
+) -> ComponentDefinition:
     scale_x, scale_y = _transform_scales(old)
     width, height = width_mm / scale_x, height_mm / scale_y
     ax, ay = old.width_mm * anchor[0], old.height_mm * anchor[1]
@@ -295,19 +313,24 @@ def duplicate_nodes(
     return _insert_duplicates(component, selected, clones)
 
 
-def _clone_node(node, generated_ids, new_id, new_default_name):
+def _clone_node(
+    node: Node, generated_ids: set[str], new_id: Callable[[Node, str], str],
+    new_default_name: Callable[[Node], str | None],
+) -> Node:
     name = new_default_name(node) or node.name
     node_id = new_id(node, name)
     if not node_id or node_id in generated_ids:
         raise TreeOperationError("для копии нужен новый уникальный ID")
     generated_ids.add(node_id)
-    changes = {"id": node_id, "name": name}
+    changes: dict[str, object] = {"id": node_id, "name": name}
     if isinstance(node, GroupNode):
         changes["children"] = tuple(_clone_node(child, generated_ids, new_id, new_default_name) for child in node.children)
-    return type(node).model_validate(node.model_copy(update=changes).model_dump(mode="python"))
+    return _NODE_ADAPTER.validate_python(node.model_copy(update=changes).model_dump(mode="python"))
 
 
-def _insert_duplicates(component, selected, clones):
+def _insert_duplicates(
+    component: ComponentDefinition, selected: list[NodeLocation], clones: dict[str, Node],
+) -> ComponentDefinition:
     parents = dict.fromkeys(item.parent_id for item in selected)
     result = component
     for parent_id in parents:
@@ -377,7 +400,9 @@ def group_nodes(component: ComponentDefinition, node_ids: Iterable[str], group_i
     return _refresh_frames(_replace_children(component, parent_id, tuple(remaining)))
 
 
-def _group_selection(component: ComponentDefinition, node_ids: Iterable[str], group_id: str):
+def _group_selection(
+    component: ComponentDefinition, node_ids: Iterable[str], group_id: str,
+) -> tuple[list[NodeLocation], str | None, list[Node], set[str]]:
     if group_id in locations(component):
         raise TreeOperationError(f"ID {group_id!r} уже используется")
     selected, parent_id = _selection(component, node_ids)
@@ -435,12 +460,15 @@ def _validate_reparent_target(component, index, selected, new_parent_id):
             ancestor = index[ancestor].parent_id
 
 
-def _move_to_parent(component, selected, old_parent_id, new_parent_id):
+def _move_to_parent(
+    component: ComponentDefinition, selected: list[NodeLocation], old_parent_id: str | None,
+    new_parent_id: str | None,
+) -> ComponentDefinition:
     old_children = tuple(node for node in parent_nodes(component, old_parent_id) if node.id not in {item.node.id for item in selected})
     result = _replace_children(component, old_parent_id, old_children)
     refreshed = locations(result)
     parent_world = refreshed[new_parent_id].world if new_parent_id is not None else Affine()
-    moved = []
+    moved: list[Node] = []
     for item in sorted(selected, key=lambda candidate: candidate.index):
         local = parent_world.inverse().then(item.world)
         moved.append(item.node.model_copy(update={"x_mm": local.x, "y_mm": local.y, "transform": local.transform_model()}))

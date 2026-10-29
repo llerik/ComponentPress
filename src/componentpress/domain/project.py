@@ -1,10 +1,10 @@
 import math
 import re
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from .schema import SCHEMA_VERSION, require_current_schema
+from .schema import SchemaVersion, require_current_schema
 
 
 class StrictModel(BaseModel):
@@ -67,7 +67,7 @@ class PrintSettings(StrictModel):
 
 
 class ProjectDefinition(StrictModel):
-    schema_version: Literal[SCHEMA_VERSION]
+    schema_version: SchemaVersion
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
     version: str
@@ -134,7 +134,7 @@ class ProjectDefinition(StrictModel):
         return value
 
     @model_validator(mode="after")
-    def icon_paths_are_registered(self) -> "ProjectDefinition":
+    def icon_paths_are_registered(self) -> Self:
         registered = set(self.images)
         for name, icon in self.icons.items():
             _validate_image_filename(icon.path)
@@ -143,7 +143,7 @@ class ProjectDefinition(StrictModel):
         return self
 
     @model_validator(mode="after")
-    def unique_components(self) -> "ProjectDefinition":
+    def unique_components(self) -> Self:
         ids = [entry.id for entry in self.components]
         if len(ids) != len(set(ids)):
             raise ValueError("повторный ID компонента")

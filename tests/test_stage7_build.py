@@ -49,6 +49,7 @@ def _hash(path: Path) -> str:
 def test_imposition_places_ten_cards_as_nine_plus_one() -> None:
     snapshot = project_service().open(DEMO)
     component = snapshot.documents["forest-card"].model
+    assert component is not None
     instances = tuple(
         BuildInstance(index, "forest-card", component.name, str(index + 1), index + 2, 1, component, snapshot.documents["forest-card"].path, f"{index}.png")
         for index in range(10)
@@ -65,6 +66,7 @@ def test_imposition_places_ten_cards_as_nine_plus_one() -> None:
 def test_cut_grid_deduplicates_touching_cells_when_gap_is_zero() -> None:
     snapshot = project_service().open(DEMO)
     component = snapshot.documents["forest-card"].model
+    assert component is not None
     instance = BuildInstance(0, "forest-card", component.name, "1", None, 1, component,
                              snapshot.documents["forest-card"].path, "0.png")
     touching = calculate_imposition((instance,), PrintSettings(gap_mm=0)).pages[0]
@@ -347,7 +349,11 @@ def test_service_can_cancel_during_background_preparation(tmp_path: Path) -> Non
     builds = build_service(service)
     loop = QEventLoop()
     results = []
-    job_id = builds.start(session, BuildRequest(), on_finished=lambda result: (results.append(result), loop.quit()))
+    def finished(result):
+        results.append(result)
+        loop.quit()
+
+    job_id = builds.start(session, BuildRequest(), on_finished=finished)
     assert builds.cancel(job_id)
     loop.exec()
     assert results[0].status == "cancelled"

@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from componentpress.application.contracts import PngArchiveProgress, PngArchiveResult, ProjectSnapshot
 from componentpress.application.ports import Cancellation, PngArchiveRuntime
-from componentpress.domain.copy_mode import validate_copy_mode
+from componentpress.domain.copy_mode import CopyMode, validate_copy_mode
 from componentpress.domain.diagnostics import Diagnostic
 
 
@@ -32,7 +32,11 @@ def export_png_archive(
     return _with_cleanup_warnings(result, _finish(runtime, job_id, True, None))
 
 
-def _export(runtime, source, target, job_id, mode, component_ids, cancellation, progress):
+def _export(
+    runtime: PngArchiveRuntime, source: ProjectSnapshot, target: Path, job_id: str,
+    mode: CopyMode, component_ids: tuple[str, ...] | None, cancellation: Cancellation,
+    progress: Callable[[PngArchiveProgress], None] | None,
+) -> PngArchiveResult:
     directory = runtime.begin(job_id, source, target, mode)
     snapshot = runtime.prepare(source, directory, component_ids, mode, cancellation)
     runtime.render(snapshot, cancellation, progress)
@@ -40,14 +44,18 @@ def _export(runtime, source, target, job_id, mode, component_ids, cancellation, 
     return runtime.publish(snapshot, target, cancellation, progress)
 
 
-def _finish(runtime, job_id, published, error):
+def _finish(
+    runtime: PngArchiveRuntime, job_id: str, published: bool, error: Exception | None,
+) -> tuple[Diagnostic, ...]:
     try:
         return runtime.finish(job_id, published, error)
     except Exception:
         return () if error is not None else (Diagnostic("CLEANUP_PENDING", "PNG ZIP cleanup failed", severity="warning"),)
 
 
-def _with_cleanup_warnings(result, diagnostics):
+def _with_cleanup_warnings(
+    result: PngArchiveResult, diagnostics: tuple[Diagnostic, ...],
+) -> PngArchiveResult:
     if not diagnostics:
         return result
     return PngArchiveResult(result.path, result.mode, result.png_count, result.copies, diagnostics)

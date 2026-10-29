@@ -25,4 +25,13 @@ class Diagnostic:
 class ProjectError(Exception):
     def __init__(self, diagnostic: Diagnostic):
         self.diagnostic = diagnostic
+        self._diagnostics: tuple[Diagnostic, ...] = (diagnostic,)
         super().__init__(diagnostic.code)
+
+    @property
+    def diagnostics(self) -> tuple[Diagnostic, ...]:
+        return self._diagnostics
+
+    @diagnostics.setter
+    def diagnostics(self, values: tuple[Diagnostic, ...]) -> None:
+        self._diagnostics = values

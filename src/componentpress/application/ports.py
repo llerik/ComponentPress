@@ -1,5 +1,6 @@
 from pathlib import Path
-from typing import Callable, ContextManager, Protocol
+from collections.abc import Callable
+from typing import ContextManager, Protocol
 
 from componentpress.domain.component import ComponentDefinition
 from componentpress.domain.diagnostics import Diagnostic
@@ -7,6 +8,13 @@ from componentpress.domain.project import DataSource, ProjectDefinition
 from componentpress.domain.render_plan import ResolvedComponent
 from componentpress.domain.values import DataRow, DataSheetSnapshot
 from .contracts import ArchiveExportResult, BuildInputSnapshot, BuildProgress, BuildRequest, BuildResult, DocumentSnapshot, FileFingerprint, PngArchiveProgress, PngArchiveResult, ProjectSnapshot, RemovedComponent, RenderResult
+
+
+ImportProgress = Callable[[int, int], None]
+ArchiveProgress = Callable[[int, int, str], None]
+BuildProgressCallback = Callable[[BuildProgress], None]
+BuildFinishedCallback = Callable[[BuildResult], None]
+BuildPreparedCallback = Callable[[BuildInputSnapshot | None, Exception | None], None]
 
 
 class Cancellation(Protocol):
@@ -38,12 +46,25 @@ class ProjectRepository(Protocol):
 class ResourceRepository(Protocol):
     def import_image(self, root: Path, source: Path, folder: str = "") -> str: ...
     def import_data(self, root: Path, source: Path) -> str: ...
+    def import_image_folder(
+        self, root: Path, source: Path, folder: str = "", *,
+        cancellation: Cancellation | None = None, on_progress: ImportProgress | None = None,
+    ) -> tuple[str, ...]: ...
+    @staticmethod
+    def image_hash(path: Path) -> str: ...
+    def project_data_path(self, root: Path, source: Path) -> str | None: ...
 
 
 class ArchiveRepository(Protocol):
     """Project-version archive contract, separate from PNG build archives."""
-    def export(self, snapshot: ProjectSnapshot, target: Path, *, replace: bool = False, cancellation=None, on_progress=None) -> ArchiveExportResult: ...
-    def restore_path(self, archive_path: Path, destination: Path, *, cancellation=None, on_progress=None) -> Path: ...
+    def export(
+        self, snapshot: ProjectSnapshot, target: Path, *, replace: bool = False,
+        cancellation: Cancellation | None = None, on_progress: ArchiveProgress | None = None,
+    ) -> ArchiveExportResult: ...
+    def restore_path(
+        self, archive_path: Path, destination: Path, *, cancellation: Cancellation | None = None,
+        on_progress: ArchiveProgress | None = None,
+    ) -> Path: ...
 
 
 class DataSourceReader(Protocol):
@@ -108,9 +129,15 @@ WriteLockFactory = Callable[[Path], ContextManager[object]]
 class BuildRuntime(Protocol):
     def recover(self, root: Path) -> tuple[Diagnostic, ...]: ...
     def accept(self, job_id: str, project_id: str, mode: str) -> Path: ...
-    def prepare(self, source: ProjectSnapshot, request: BuildRequest, job_id: str, directory: Path, token: Cancellation, done: Callable) -> None: ...
+    def prepare(
+        self, source: ProjectSnapshot, request: BuildRequest, job_id: str, directory: Path,
+        token: Cancellation, done: BuildPreparedCallback,
+    ) -> None: ...
     def register_fonts(self, snapshot: BuildInputSnapshot) -> BuildInputSnapshot: ...
-    def start(self, snapshot: BuildInputSnapshot, token: Cancellation, progress: Callable, finished: Callable) -> None: ...
+    def start(
+        self, snapshot: BuildInputSnapshot, token: Cancellation,
+        progress: BuildProgressCallback, finished: BuildFinishedCallback,
+    ) -> None: ...
     def fail(self, job_id: str, snapshot: BuildInputSnapshot | None, error: Exception, mode: str) -> BuildResult: ...
     def cancel(self, job_id: str, token: Cancellation) -> bool: ...
     def is_active(self, job_id: str | None = None) -> bool: ...

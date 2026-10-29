@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 from uuid import uuid4
 
 from componentpress.application.contracts import BuildInputSnapshot, BuildProgress, BuildRequest, BuildResult
 from componentpress.application.ports import BuildRuntime, Cancellation
+from componentpress.domain.copy_mode import CopyMode, validate_copy_mode
 from componentpress.application.sessions import ProjectSession
-from componentpress.domain.copy_mode import validate_copy_mode
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 
 
@@ -19,14 +19,20 @@ class _Preparing:
     runtime: BuildRuntime
     token: Cancellation
     recovery: tuple[Diagnostic, ...]
-    finished: Callable | None
-    progress: Callable | None
-    mode: str
+    finished: Callable[[BuildResult], None] | None
+    progress: Callable[[BuildProgress], None] | None
+    mode: CopyMode
     snapshot_accepted: bool = False
 
 
 class BuildService:
-    def __init__(self, save_all: Callable[[ProjectSession], None], runtime_factory: Callable[[Path], BuildRuntime], cancellation_factory: Callable[[], Cancellation], prepare_message: Callable[[], str], save_selected=None):
+    def __init__(
+        self, save_all: Callable[[ProjectSession], None],
+        runtime_factory: Callable[[Path], BuildRuntime],
+        cancellation_factory: Callable[[], Cancellation],
+        prepare_message: Callable[[], str],
+        save_selected: Callable[[ProjectSession, tuple[str, ...]], None] | None = None,
+    ):
         self.save_all = save_all
         self.save_selected = save_selected
         self.runtime_factory = runtime_factory
@@ -44,7 +50,7 @@ class BuildService:
     def recover(self, root: Path) -> tuple[Diagnostic, ...]:
         return self._runtime(root).recover(root)
 
-    def start(self, session: ProjectSession, request: BuildRequest, *, on_progress=None, on_finished=None) -> str:
+    def start(self, session: ProjectSession, request: BuildRequest, *, on_progress: Callable[[BuildProgress], None] | None = None, on_finished: Callable[[BuildResult], None] | None = None) -> str:
         mode = validate_copy_mode(request.mode)
         root = session.snapshot.root.resolve()
         if self._preparing or any(runtime.is_active() for runtime in self._runtimes.values()):
@@ -77,9 +83,12 @@ class BuildService:
             return
         if error is None and pending.token.cancelled:
             error = ProjectError(Diagnostic("BUILD_CANCELLED", "сборка отменена пользователем"))
+        if error is None and snapshot is None:
+            error = RuntimeError("build preparation returned no input snapshot")
         if error is not None:
             self._finish(job_id, pending.runtime.fail(job_id, snapshot, error, pending.mode))
             return
+        assert snapshot is not None
         pending.snapshot_accepted = True
         try:
             snapshot = pending.runtime.register_fonts(snapshot)

@@ -1,4 +1,4 @@
-from typing import Annotated, Literal, Union
+from typing import Literal, Self, Union
 import re
 
 from pydantic import Field, field_validator, model_validator
@@ -18,7 +18,7 @@ class Transform(StrictModel):
         return _finite(value)
 
     @model_validator(mode="after")
-    def positive_determinant(self):
+    def positive_determinant(self) -> Self:
         if self.m11 * self.m22 - self.m12 * self.m21 <= 0:
             raise ValueError("преобразование должно иметь положительный ненулевой определитель")
         return self
@@ -73,7 +73,7 @@ class ImageNode(PositionedNode):
         return _finite(value)
 
     @model_validator(mode="after")
-    def valid_content_source(self):
+    def valid_content_source(self) -> Self:
         if self.source_mode == "column" and not self.source_column:
             raise ValueError("для режима column требуется source_column")
         if self.source_mode == "manual" and not self.source and not self.optional:
@@ -113,7 +113,7 @@ class HtmlNode(PositionedNode):
 
 
 class GroupNode(PositionedNode):
-    type: Literal["group"]
+    type: Literal["group", "conditional_group"]
     children: tuple["Node", ...] = ()
     frame: GroupFrame = Field(default_factory=GroupFrame)
 
@@ -123,7 +123,9 @@ class GroupNode(PositionedNode):
         return tuple(value) if isinstance(value, list) else value
 
     @model_validator(mode="after")
-    def initialize_frame(self):
+    def initialize_frame(self) -> Self:
+        if type(self) is GroupNode and self.type != "group":
+            raise ValueError("условная группа требует модель ConditionalGroupNode")
         if "frame" not in self.model_fields_set:
             from .geometry import group_frame
 
@@ -139,7 +141,7 @@ class ConditionalGroupNode(GroupNode):
     condition_matches: bool | None = Field(default=None, exclude=True)
 
     @model_validator(mode="after")
-    def valid_condition(self):
+    def valid_condition(self) -> Self:
         if self.condition_operator in {"equals", "not_equals"} and self.condition_value is None:
             raise ValueError("для equals/not_equals требуется condition_value")
         if self.condition_operator in {"is_empty", "is_not_empty"} and self.condition_value is not None:
@@ -191,15 +193,12 @@ class LineNode(PositionedNode):
         return value
 
     @model_validator(mode="after")
-    def nonzero_geometry(self):
+    def nonzero_geometry(self) -> Self:
         if self.dx_mm == 0 and self.dy_mm == 0:
             raise ValueError("у линии должен быть ненулевой размер")
         return self
 
 
-Node = Annotated[
-    Union[ImageNode, HtmlNode, ConditionalGroupNode, GroupNode, ShapeNode, LineNode],
-    Field(discriminator="type"),
-]
+Node = Union[ImageNode, HtmlNode, ConditionalGroupNode, GroupNode, ShapeNode, LineNode]
 GroupNode.model_rebuild()
 ConditionalGroupNode.model_rebuild()

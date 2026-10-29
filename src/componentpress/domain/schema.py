@@ -1,8 +1,9 @@
 """Current shared project and component document schema."""
 
-from typing import Any
+from typing import Any, Final, Literal, TypeAlias
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION: Final = 9
+SchemaVersion: TypeAlias = Literal[9]
 PROJECT_MANIFEST = "project.cpress"
 
 

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import shutil
+from typing import Any
 import pytest
 
 from PySide6.QtCore import QEvent, QPoint, QSettings, QSize, Qt, QTimer
@@ -507,7 +508,9 @@ def test_excel_picker_preserves_nested_project_path_and_reuses_workbook(tmp_path
 
 
 @pytest.mark.parametrize("locale", ("ru", "en"))
-def test_invalid_version_is_localized_and_rejected_before_excel_copy(tmp_path: Path, qtbot, locale: str) -> None:
+def test_invalid_version_is_localized_and_rejected_before_excel_copy(
+    tmp_path: Path, qtbot: Any, locale: str,
+) -> None:
     from componentpress.i18n import set_language, tr
 
     set_language(locale)
@@ -525,6 +528,7 @@ def test_invalid_version_is_localized_and_rejected_before_excel_copy(tmp_path: P
     qtbot.addWidget(window)
     events.clear()
     before = (root / "project.cpress").read_bytes()
+    assert window.session is not None
 
     from componentpress.domain.diagnostics import ProjectError
 

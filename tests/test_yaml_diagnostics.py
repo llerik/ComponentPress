@@ -5,10 +5,20 @@ from pathlib import Path
 
 import pytest
 
-from componentpress.domain.diagnostics import ProjectError
+from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.i18n import set_language
 from componentpress.i18n.diagnostics import format_project_error
 from componentpress.project_io.yaml_codec import parse_component
+
+
+def test_project_error_keeps_primary_diagnostic_when_warnings_are_absent() -> None:
+    primary = Diagnostic("PRIMARY", "primary failure")
+    warning = Diagnostic("WARNING", "recovery warning", severity="warning")
+    error = ProjectError(primary)
+
+    assert error.diagnostics == (primary,)
+    error.diagnostics = (*error.diagnostics, warning)
+    assert error.diagnostics == (primary, warning)
 
 
 def _conditional(operator: str, value: str | None) -> str:

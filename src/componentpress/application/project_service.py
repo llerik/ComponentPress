@@ -1,29 +1,41 @@
 """Project use cases, independent of file and Qt adapters."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from collections.abc import Callable
 from functools import wraps
+from typing import Concatenate, ParamSpec, TypeVar
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.application.edits import ensure_visual_edit_respects_locks
-from componentpress.domain.component import ComponentDefinition
+from componentpress.domain.component import ComponentDefinition, DataBinding
 from componentpress.domain.project import CopiesColumns, DataSource
 from componentpress.domain.schema import PROJECT_MANIFEST
 import re
 import unicodedata
 from uuid import uuid4
 from componentpress.domain.tree import locations
-from .contracts import ArchiveExportResult, ComponentHistoryEntry, ProjectSnapshot
+from .contracts import (
+    ArchiveExportResult, ComponentHistoryEntry, ComponentOperation, DocumentSnapshot,
+    ProjectSnapshot, RemovedComponent,
+)
 from .identifiers import IdentifierGenerator
-from .ports import ProjectRepository, ResourceRepository, WriteLockFactory
+from .ports import ArchiveProgress, Cancellation, ImportProgress, ProjectRepository, ResourceRepository, WriteLockFactory
 from .sessions import DocumentSession, ProjectSession
 from .version_service import VersionService
 
 
-def _logged(operation: str):
-    def decorate(function):
+P = ParamSpec("P")
+R = TypeVar("R")
+
+
+def _logged(operation: str) -> Callable[[Callable[Concatenate[ProjectService, P], R]], Callable[Concatenate[ProjectService, P], R]]:
+    def decorate(
+        function: Callable[Concatenate[ProjectService, P], R],
+    ) -> Callable[Concatenate[ProjectService, P], R]:
         @wraps(function)
-        def run(service, *args, **kwargs):
+        def run(service: ProjectService, *args: P.args, **kwargs: P.kwargs) -> R:
             service._log_event(operation, "started")
             try:
                 result = function(service, *args, **kwargs)
@@ -123,14 +135,19 @@ class ProjectService:
         return self.projects.add_component(snapshot, component_id, name)
 
     @_logged("add_component")
-    def add_to_session(self, session: ProjectSession, name: str, component_id: str | None = None, *, width_mm: float = 63, height_mm: float = 88, data=None) -> str:
+    def add_to_session(
+        self, session: ProjectSession, name: str, component_id: str | None = None,
+        *, width_mm: float = 63, height_mm: float = 88, data: DataBinding | None = None,
+    ) -> str:
         component_id = component_id or self.identifiers.create(name, session.documents, prefix="component")
         snapshot = self.projects.add_component(session.snapshot, component_id, name, width_mm=width_mm, height_mm=height_mm, data=data)
         session.replace_snapshot(snapshot)
         return component_id
 
     @_logged("remove_component")
-    def remove_component_for_history(self, session: ProjectSession, component_id: str, *, backup_path: str):
+    def remove_component_for_history(
+        self, session: ProjectSession, component_id: str, *, backup_path: str,
+    ) -> RemovedComponent:
         result = self.projects.remove_component(session.snapshot, component_id, backup_path=backup_path)
         session.snapshot = result.snapshot
         session.documents.pop(component_id)
@@ -148,7 +165,8 @@ class ProjectService:
         session.documents[entry.component_id] = document
 
     def component_history_entry(
-        self, session: ProjectSession, operation, component_id: str, document: DocumentSession,
+        self, session: ProjectSession, operation: ComponentOperation, component_id: str,
+        document: DocumentSession,
     ) -> ComponentHistoryEntry:
         references = session.snapshot.model.components
         position = next(index for index, ref in enumerate(references) if ref.id == component_id)
@@ -169,7 +187,9 @@ class ProjectService:
         existing = locations(session.documents[component_id].require_model())
         return self.identifiers.create(name, existing, prefix=prefix)
 
-    def prepare_model(self, session: ProjectSession, component_id: str, model: ComponentDefinition):
+    def prepare_model(
+        self, session: ProjectSession, component_id: str, model: ComponentDefinition,
+    ) -> DocumentSnapshot:
         document = session.documents[component_id]
         current = document.require_model()
         if document.has_invalid_draft:
@@ -179,7 +199,7 @@ class ProjectService:
             session.snapshot, component_id, model, document.committed
         )
 
-    def prepare_text(self, session: ProjectSession, component_id: str, text: str):
+    def prepare_text(self, session: ProjectSession, component_id: str, text: str) -> DocumentSnapshot:
         return self.projects.prepare_text(session.snapshot, component_id, text)
 
     def save_document(self, session: ProjectSession, component_id: str) -> None:
@@ -220,7 +240,10 @@ class ProjectService:
         return relative
 
     @_logged("import_image_folder")
-    def import_image_folder(self, root: Path, source: Path, folder: str = "", *, cancellation=None, on_progress=None) -> tuple[str, ...]:
+    def import_image_folder(
+        self, root: Path, source: Path, folder: str = "", *,
+        cancellation: Cancellation | None = None, on_progress: ImportProgress | None = None,
+    ) -> tuple[str, ...]:
         snapshot = getattr(self.projects, "open_for_editor", self.projects.open)(root)
         with self.write_lock(root.resolve()):
             paths = self.resources.import_image_folder(root.resolve(), source, folder, cancellation=cancellation, on_progress=on_progress)
@@ -379,7 +402,10 @@ class ProjectService:
         updated = self.projects.save_project(session.snapshot, name=name, version=version)
         session.replace_snapshot(updated)
 
-    def export_project_version(self, session: ProjectSession, target: Path, *, replace: bool = False, cancellation=None, on_progress=None) -> ArchiveExportResult:
+    def export_project_version(
+        self, session: ProjectSession, target: Path, *, replace: bool = False,
+        cancellation: Cancellation | None = None, on_progress: ArchiveProgress | None = None,
+    ) -> ArchiveExportResult:
         self.save_all(session)
         result = self.versions.export(session.snapshot, target, replace=replace, cancellation=cancellation, on_progress=on_progress)
         refreshed = self.projects.open(session.snapshot.root)

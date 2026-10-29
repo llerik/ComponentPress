@@ -9,6 +9,7 @@ from componentpress.domain.nodes import ConditionalGroupNode, GroupNode, HtmlNod
 from componentpress.domain.project import ProjectDefinition
 from componentpress.project_io.yaml_codec import dump_yaml, parse_component, parse_project, update_tree
 from ruamel.yaml.comments import CommentedMap
+from pydantic import ValidationError
 
 
 COMPONENT = """schema_version: 9
@@ -92,6 +93,28 @@ def test_component_round_trip_preserves_public_node_variants() -> None:
     parsed, _ = parse_component(text, Path("card.yaml"))
 
     assert parsed == component
+
+
+def test_conditional_group_type_remains_strict_and_a_group() -> None:
+    conditional = {
+        "id": "conditional", "name": "If", "type": "conditional_group",
+        "x_mm": 0, "y_mm": 0, "condition_column": "Kind", "condition_value": "yes",
+    }
+    component = ComponentDefinition.model_validate({
+        "schema_version": 9, "id": "card", "name": "Card",
+        "size_mm": {"width": 40, "height": 30}, "elements": [conditional],
+    })
+
+    assert isinstance(component.elements[0], ConditionalGroupNode)
+    assert isinstance(component.elements[0], GroupNode)
+    with pytest.raises(ValidationError):
+        GroupNode.model_validate(conditional)
+    with pytest.raises(ValidationError):
+        ComponentDefinition.model_validate({
+            "schema_version": 9, "id": "card", "name": "Card",
+            "size_mm": {"width": 40, "height": 30},
+            "elements": [{key: value for key, value in conditional.items() if not key.startswith("condition_")}],
+        })
 
 
 def _conditions() -> tuple[ConditionalGroupNode, ...]:

@@ -116,7 +116,7 @@ from .version_worker import (
 from .qt_models import ID_ROLE, LayerTreeView, component_model, element_model
 from .component_dialog import ComponentDialog
 from .ui_state import UiState
-from .project_settings_dialog import ProjectSettingsDialog
+from .project_settings_dialog import ProjectSettingsDialog, ProjectSettingsValues
 from .copy_mode_switch import CopyModeSwitch
 from .theme import apply_theme
 from .main_window_shell import MainWindowShell
@@ -901,7 +901,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
             if self._apply_project_settings(values):
                 return
 
-    def _apply_project_settings(self, values: dict) -> bool:
+    def _apply_project_settings(self, values: ProjectSettingsValues) -> bool:
         try:
             self.controller.update_project_settings(
                 name=values["name"], version=values["version"], prod=values["prod"], test=values["test"],

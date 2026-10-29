@@ -1,11 +1,10 @@
 import re
-from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
 
 from .nodes import GroupNode, HtmlNode, ImageNode, Node
 from .project import PositiveMM, StrictModel, _finite
-from .schema import SCHEMA_VERSION, require_current_schema
+from .schema import SchemaVersion, require_current_schema
 
 
 class SizeMM(StrictModel):
@@ -27,7 +26,7 @@ class DataBinding(StrictModel):
 
 
 class ComponentDefinition(StrictModel):
-    schema_version: Literal[SCHEMA_VERSION]
+    schema_version: SchemaVersion
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
     size_mm: SizeMM

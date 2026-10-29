@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from pathlib import PurePosixPath
+from typing import TypedDict
 
 from PySide6.QtWidgets import (
     QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
@@ -10,6 +11,15 @@ from PySide6.QtWidgets import (
 
 from componentpress.i18n import tr
 from componentpress.application.sessions import ProjectSession
+
+
+class ProjectSettingsValues(TypedDict):
+    name: str
+    version: str
+    prod: str
+    test: str
+    source: str
+    source_file: Path | None
 
 
 class ProjectSettingsDialog(QDialog):
@@ -65,7 +75,7 @@ class ProjectSettingsDialog(QDialog):
         self._picked_file = None
         self.source.clear()
 
-    def values(self) -> dict:
+    def values(self) -> ProjectSettingsValues:
         return {
             "name": self.name.text().strip(), "version": self.version.text(),
             "prod": self.prod.text().strip(), "test": self.test.text().strip(),

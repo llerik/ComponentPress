@@ -1,20 +1,20 @@
                                                 Name    Anys    Exprs   Coverage
 --------------------------------------------------------------------------------
-                                           benchmark     149     1124     86.74%
+                                           benchmark     141     1124     87.46%
                                        build_release      10      439     97.72%
                                               common      11       48     77.08%
                              componentpress.__main__       0       23    100.00%
                            componentpress.app_assets      31      179     82.68%
-            componentpress.application.build_service      12      453     97.35%
+            componentpress.application.build_service       0      467    100.00%
                 componentpress.application.contracts       0      488    100.00%
                     componentpress.application.edits       2       79     97.47%
               componentpress.application.identifiers       0      113    100.00%
-              componentpress.application.png_archive       6       41     85.37%
-                    componentpress.application.ports       4      227     98.24%
-          componentpress.application.preview_service      47     1815     97.41%
-          componentpress.application.project_service      64     1417     95.48%
+              componentpress.application.png_archive       0      116    100.00%
+                    componentpress.application.ports       0      240    100.00%
+          componentpress.application.preview_service      25     2302     98.91%
+          componentpress.application.project_service       0     1458    100.00%
                  componentpress.application.sessions       0      407    100.00%
-          componentpress.application.version_service      12       59     79.66%
+          componentpress.application.version_service       0       59    100.00%
                              componentpress.bindings       1       16     93.75%
                   componentpress.bindings.conditions       0       16    100.00%
                      componentpress.bindings.grammar       0      155    100.00%
@@ -33,16 +33,16 @@
                          componentpress.data_sources       0        1    100.00%
              componentpress.data_sources.xlsx_reader     146     1143     87.23%
                   componentpress.diagnostics.logging      70     1454     95.19%
-                     componentpress.domain.component       6      158     96.20%
-                     componentpress.domain.copy_mode       0       27    100.00%
-                   componentpress.domain.diagnostics       0       72    100.00%
-                      componentpress.domain.geometry       2      483     99.59%
+                     componentpress.domain.component       3      158     98.10%
+                     componentpress.domain.copy_mode       0       33    100.00%
+                   componentpress.domain.diagnostics       1       85     98.82%
+                      componentpress.domain.geometry       0      499    100.00%
                 componentpress.domain.html_resources       0       40    100.00%
-                         componentpress.domain.nodes       6      540     98.89%
-                       componentpress.domain.project       6      397     98.49%
+                         componentpress.domain.nodes       4      638     99.37%
+                       componentpress.domain.project       3      397     99.24%
                    componentpress.domain.render_plan       0       27    100.00%
-                        componentpress.domain.schema       3       21     85.71%
-                          componentpress.domain.tree      66     1871     96.47%
+                        componentpress.domain.schema       3       22     86.36%
+                          componentpress.domain.tree      66     2376     97.22%
                         componentpress.domain.values       2      240     99.17%
                                componentpress.editor       1       16     93.75%
                  componentpress.editor.action_policy       0      442    100.00%
@@ -54,19 +54,19 @@
                  componentpress.editor.canvas_rulers     137      393     65.14%
                       componentpress.editor.commands       0       43    100.00%
               componentpress.editor.component_dialog      62      436     85.78%
-                   componentpress.editor.controllers      33      454     92.73%
+                   componentpress.editor.controllers       5      461     98.92%
               componentpress.editor.copy_mode_switch       5      245     97.96%
                        componentpress.editor.dialogs     252     2203     88.56%
                   componentpress.editor.document_tab      57     1520     96.25%
                    componentpress.editor.help_dialog      30      351     91.45%
-                   componentpress.editor.main_window    1129    14363     92.14%
+                   componentpress.editor.main_window    1069    14365     92.56%
            componentpress.editor.main_window_dialogs      52      465     88.82%
              componentpress.editor.main_window_shell     285     2303     87.62%
                        componentpress.editor.numeric       4       35     88.57%
                 componentpress.editor.preview_worker      18      386     95.34%
        componentpress.editor.program_settings_dialog      20      218     90.83%
                componentpress.editor.project_history       0       90    100.00%
-       componentpress.editor.project_settings_dialog       3      265     98.87%
+       componentpress.editor.project_settings_dialog       3      271     98.89%
                     componentpress.editor.properties      63     2435     97.41%
                      componentpress.editor.qt_models      60      408     85.29%
                          componentpress.editor.theme      74      244     69.67%
@@ -139,7 +139,7 @@ componentpress.project_io.schema_migrations.v8_to_v9      51      464     89.01%
                               test_build_publication       0        6    100.00%
                        test_canvas_gesture_lifecycle       0       33    100.00%
                                        test_cli_i18n      12      511     97.65%
-                              test_component_history      44      597     92.63%
+                              test_component_history      34      597     94.30%
                         test_consistent_project_open     106      722     85.32%
                           test_diagnostic_formatting      13      196     93.37%
                                     test_help_dialog       0        3    100.00%
@@ -159,30 +159,30 @@ componentpress.project_io.schema_migrations.v8_to_v9      51      464     89.01%
                                      test_ruff_guard       0       25    100.00%
                              test_settings_isolation      14      118     88.14%
                                          test_stage1       0      838    100.00%
-                                test_stage10_editing     387     1677     76.92%
+                                test_stage10_editing     380     1677     77.34%
                                 test_stage11_quality      35      465     92.47%
-                      test_stage12_conditions_shapes      97      845     88.52%
+                      test_stage12_conditions_shapes      95      845     88.76%
                              test_stage13_versioning      68      859     92.08%
-                                     test_stage14_ui    1626     4157     60.89%
+                                     test_stage14_ui    1617     4160     61.13%
                             test_stage15_diagnostics      78      806     90.32%
                                    test_stage15_i18n     293      725     59.59%
                                    test_stage16_core       1       43     97.67%
-                             test_stage20_image_keys      55      565     90.27%
+                             test_stage20_image_keys       2      565     99.65%
                    test_stage21_file_and_preferences       0       10    100.00%
                                test_stage2_rendering       9      628     98.57%
-                                  test_stage3_editor      71      575     87.65%
+                                  test_stage3_editor      69      575     88.00%
                           test_stage4_visual_editing     101     1622     93.77%
                                test_stage5_text_sync      25      740     96.62%
                               test_stage6_acceptance      96     1613     94.05%
                            test_stage6_excel_preview     155     1429     89.15%
-                                   test_stage7_build     140     2484     94.36%
+                                   test_stage7_build      64     2486     97.43%
                               test_stage8_validation      67      575     88.35%
                                    test_stage9_modes     135      774     82.56%
                                  test_ui_regressions       0       39    100.00%
                                        test_ui_theme     217      684     68.27%
                                     test_xlsx_reader     116      579     79.97%
-                               test_yaml_diagnostics       0      158    100.00%
-                                 test_yaml_roundtrip       0      237    100.00%
+                               test_yaml_diagnostics       0      183    100.00%
+                                 test_yaml_roundtrip       0      280    100.00%
                                        windows_entry       0       32    100.00%
 --------------------------------------------------------------------------------
-                                               Total   11038   104953     89.48%
+                                               Total   10654   106310     89.98%

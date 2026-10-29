@@ -632,11 +632,11 @@ LOG:  Metadata not found for importlib.resources
 LOG:  Metadata not found for PySide6.QtWidgets
 LOG:  Metadata not found for weakref
 LOG:  Metadata not found for shiboken6
+LOG:  Metadata not found for collections.abc
 LOG:  Metadata not found for dataclasses
-LOG:  Metadata not found for typing
 LOG:  Metadata not found for uuid
 LOG:  Metadata not found for enum
-LOG:  Metadata not found for collections.abc
+LOG:  Metadata not found for typing
 LOG:  Metadata not found for unicodedata
 LOG:  Metadata not found for copy
 LOG:  Metadata not found for functools
@@ -717,11 +717,11 @@ LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\resources\_
 LOG:  Parsing .venv\Lib\site-packages\PySide6\QtWidgets.pyi (PySide6.QtWidgets)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\weakref.pyi (weakref)
 LOG:  Parsing .venv\Lib\site-packages\shiboken6\__init__.py (shiboken6)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi (collections.abc)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\dataclasses.pyi (dataclasses)
-LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi (typing)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\uuid.pyi (uuid)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\enum.pyi (enum)
-LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\collections\abc.pyi (collections.abc)
+LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\typing.pyi (typing)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\unicodedata.pyi (unicodedata)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\copy.pyi (copy)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\functools.pyi (functools)
@@ -1497,9 +1497,9 @@ LOG:  Metadata not found for concurrent.interpreters._crossinterp
 LOG:  Metadata not found for _interpqueues
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\interpreters\_crossinterp.pyi (concurrent.interpreters._crossinterp)
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\_interpqueues.pyi (_interpqueues)
-LOG:  Loaded graph with 647 nodes (3.066 sec)
+LOG:  Loaded graph with 647 nodes (5.006 sec)
 LOG:  Found 444 SCCs; largest has 54 nodes
-LOG:  Scheduling SCC of size 54 (_codecs codecs _typeshed collections subprocess _io genericpath collections.abc contextlib sys.__jit _frozen_importlib importlib.resources zipimport importlib.metadata._meta ast sys._monitoring io enum pathlib.types pathlib typing _warnings importlib.machinery importlib.resources._functional typing_extensions _collections_abc builtins _ast types importlib._bootstrap ntpath annotationlib importlib._abc sys warnings os.path _frozen_importlib_external importlib.metadata re importlib.resources._common zipfile posixpath zipfile._path importlib importlib._bootstrap_external _typeshed.importlib _winapi abc dataclasses importlib.resources.abc _sitebuiltins os importlib.readers importlib.abc) as inherently stale
+LOG:  Scheduling SCC of size 54 (_typeshed.importlib contextlib enum pathlib importlib os zipfile ntpath types _io ast pathlib.types typing zipfile._path importlib.readers sys.__jit warnings typing_extensions abc importlib._bootstrap_external importlib.resources._common _warnings collections.abc genericpath importlib.metadata dataclasses _frozen_importlib collections builtins io importlib.abc _frozen_importlib_external _typeshed subprocess _collections_abc os.path importlib.machinery importlib.resources.abc posixpath sys _winapi importlib.metadata._meta importlib.resources sys._monitoring importlib._bootstrap zipimport _ast codecs importlib._abc re annotationlib importlib.resources._functional _codecs _sitebuiltins) as inherently stale
 LOG:  Writing zipimport .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi zipimport.meta.ff zipimport.data.ff
 LOG:  Cached module zipimport has changed interface
 LOG:  Writing zipfile._path .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi zipfile\_path\__init__.meta.ff zipfile\_path\__init__.data.ff
@@ -1662,7 +1662,7 @@ LOG:  Scheduling SCC singleton (pydantic._internal._internal_dataclass) as inher
 LOG:  Scheduling SCC singleton (pydantic._internal) as inherently stale
 LOG:  Scheduling SCC singleton (pydantic.deprecated) as inherently stale
 LOG:  Scheduling SCC singleton (copyreg) as inherently stale
-LOG:  Scheduling SCC of size 2 (_pickle pickle) as inherently stale
+LOG:  Scheduling SCC of size 2 (pickle _pickle) as inherently stale
 LOG:  Scheduling SCC singleton (token) as inherently stale
 LOG:  Scheduling SCC singleton (signal) as inherently stale
 LOG:  Scheduling SCC singleton (urllib) as inherently stale
@@ -1710,7 +1710,7 @@ LOG:  Scheduling SCC singleton (PySide6) as inherently stale
 LOG:  Scheduling SCC of size 3 (_ctypes ctypes ctypes._endian) as inherently stale
 LOG:  Scheduling SCC singleton (time) as inherently stale
 LOG:  Scheduling SCC singleton (platform) as inherently stale
-LOG:  Scheduling SCC of size 2 (csv _csv) as inherently stale
+LOG:  Scheduling SCC of size 2 (_csv csv) as inherently stale
 LOG:  Scheduling SCC singleton (argparse) as inherently stale
 LOG:  Scheduling SCC singleton (__future__) as inherently stale
 LOG:  Scheduling SCC singleton (xml.etree) as inherently stale
@@ -1780,7 +1780,7 @@ LOG:  Writing binascii .venv\Lib\site-packages\mypy\typeshed\stdlib\binascii.pyi
 LOG:  Cached module binascii has changed interface
 LOG:  Writing email.errors .venv\Lib\site-packages\mypy\typeshed\stdlib\email\errors.pyi email\errors.meta.ff email\errors.data.ff
 LOG:  Cached module email.errors has changed interface
-LOG:  Scheduling SCC of size 7 (email.header email.charset email email._policybase email.message email.policy email.contentmanager) as inherently stale
+LOG:  Scheduling SCC of size 7 (email.header email.contentmanager email.message email email.policy email.charset email._policybase) as inherently stale
 LOG:  Writing asyncio.timeouts .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\timeouts.pyi asyncio\timeouts.meta.ff asyncio\timeouts.data.ff
 LOG:  Cached module asyncio.timeouts has changed interface
 LOG:  Writing asyncio.threads .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\threads.pyi asyncio\threads.meta.ff asyncio\threads.data.ff
@@ -1803,7 +1803,7 @@ LOG:  Writing compression._common._streams .venv\Lib\site-packages\mypy\typeshed
 LOG:  Cached module compression._common._streams has changed interface
 LOG:  Scheduling SCC singleton (gzip) as inherently stale
 LOG:  Scheduling SCC singleton (bz2) as inherently stale
-LOG:  Scheduling SCC of size 3 (_zstd compression.zstd._zstdfile compression.zstd) as inherently stale
+LOG:  Scheduling SCC of size 3 (compression.zstd._zstdfile compression.zstd _zstd) as inherently stale
 LOG:  Writing compression .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\__init__.pyi compression\__init__.meta.ff compression\__init__.data.ff
 LOG:  Cached module compression has changed interface
 LOG:  Writing pyexpat.model .venv\Lib\site-packages\mypy\typeshed\stdlib\pyexpat\model.pyi pyexpat\model.meta.ff pyexpat\model.data.ff
@@ -1868,7 +1868,7 @@ LOG:  Cached module _stat has changed interface
 LOG:  Scheduling SCC singleton (stat) as inherently stale
 LOG:  Writing numbers .venv\Lib\site-packages\mypy\typeshed\stdlib\numbers.pyi numbers.meta.ff numbers.data.ff
 LOG:  Cached module numbers has changed interface
-LOG:  Scheduling SCC of size 2 (_decimal decimal) as inherently stale
+LOG:  Scheduling SCC of size 2 (decimal _decimal) as inherently stale
 LOG:  Writing http .venv\Lib\site-packages\mypy\typeshed\stdlib\http\__init__.pyi http\__init__.meta.ff http\__init__.data.ff
 LOG:  Cached module http has changed interface
 LOG:  Writing _operator .venv\Lib\site-packages\mypy\typeshed\stdlib\_operator.pyi _operator.meta.ff _operator.data.ff
@@ -1886,7 +1886,7 @@ LOG:  Writing base64 .venv\Lib\site-packages\mypy\typeshed\stdlib\base64.pyi bas
 LOG:  Cached module base64 has changed interface
 LOG:  Writing _weakrefset .venv\Lib\site-packages\mypy\typeshed\stdlib\_weakrefset.pyi _weakrefset.meta.ff _weakrefset.data.ff
 LOG:  Cached module _weakrefset has changed interface
-LOG:  Scheduling SCC of size 2 (weakref _weakref) as inherently stale
+LOG:  Scheduling SCC of size 2 (_weakref weakref) as inherently stale
 LOG:  Writing multiprocessing.spawn .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\spawn.pyi multiprocessing\spawn.meta.ff multiprocessing\spawn.data.ff
 LOG:  Cached module multiprocessing.spawn has changed interface
 LOG:  Writing multiprocessing.queues .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\queues.pyi multiprocessing\queues.meta.ff multiprocessing\queues.data.ff
@@ -1934,7 +1934,7 @@ LOG:  Writing socket .venv\Lib\site-packages\mypy\typeshed\stdlib\socket.pyi soc
 LOG:  Cached module socket has changed interface
 LOG:  Scheduling SCC singleton (multiprocessing.resource_sharer) as inherently stale
 LOG:  Scheduling SCC singleton (multiprocessing.connection) as inherently stale
-LOG:  Scheduling SCC of size 2 (_ssl ssl) as inherently stale
+LOG:  Scheduling SCC of size 2 (ssl _ssl) as inherently stale
 LOG:  Writing traceback .venv\Lib\site-packages\mypy\typeshed\stdlib\traceback.pyi traceback.meta.ff traceback.data.ff
 LOG:  Cached module traceback has changed interface
 LOG:  Writing atexit .venv\Lib\site-packages\mypy\typeshed\stdlib\atexit.pyi atexit.meta.ff atexit.data.ff
@@ -2334,7 +2334,7 @@ LOG:  Cached module asyncio.mixins has changed interface
 LOG:  Scheduling SCC singleton (asyncio.queues) as inherently stale
 LOG:  Writing queue .venv\Lib\site-packages\mypy\typeshed\stdlib\queue.pyi queue.meta.ff queue.data.ff
 LOG:  Cached module queue has changed interface
-LOG:  Scheduling SCC of size 2 (concurrent.interpreters._queues concurrent.interpreters) as inherently stale
+LOG:  Scheduling SCC of size 2 (concurrent.interpreters concurrent.interpreters._queues) as inherently stale
 LOG:  Writing logging .venv\Lib\site-packages\mypy\typeshed\stdlib\logging\__init__.pyi logging\__init__.meta.ff logging\__init__.data.ff
 LOG:  Cached module logging has changed interface
 LOG:  Scheduling SCC singleton (concurrent.futures._base) as inherently stale
@@ -2396,7 +2396,7 @@ LOG:  Writing build_release packaging\build_release.py build_release.meta.ff bui
 LOG:  Cached module build_release has changed interface
 LOG:  Writing pluggy._callers .venv\Lib\site-packages\pluggy\_callers.py pluggy\_callers.meta.ff pluggy\_callers.data.ff
 LOG:  Cached module pluggy._callers has changed interface
-LOG:  Scheduling SCC of size 2 (pluggy._manager pluggy) as inherently stale
+LOG:  Scheduling SCC of size 2 (pluggy pluggy._manager) as inherently stale
 LOG:  Writing _pytest.assertion._compare_sequence .venv\Lib\site-packages\_pytest\assertion\_compare_sequence.py _pytest\assertion\_compare_sequence.meta.ff _pytest\assertion\_compare_sequence.data.ff
 LOG:  Cached module _pytest.assertion._compare_sequence has changed interface
 LOG:  Writing _pytest._io.terminalwriter .venv\Lib\site-packages\_pytest\_io\terminalwriter.py _pytest\_io\terminalwriter.meta.ff _pytest\_io\terminalwriter.data.ff
@@ -2488,7 +2488,7 @@ LOG:  Writing multiprocessing.popen_spawn_win32 .venv\Lib\site-packages\mypy\typ
 LOG:  Cached module multiprocessing.popen_spawn_win32 has changed interface
 LOG:  Writing multiprocessing.popen_fork .venv\Lib\site-packages\mypy\typeshed\stdlib\multiprocessing\popen_fork.pyi multiprocessing\popen_fork.meta.ff multiprocessing\popen_fork.data.ff
 LOG:  Cached module multiprocessing.popen_fork has changed interface
-LOG:  Scheduling SCC of size 9 (multiprocessing.reduction multiprocessing.managers multiprocessing.sharedctypes multiprocessing.context multiprocessing multiprocessing.popen_forkserver multiprocessing.synchronize multiprocessing.popen_spawn_posix multiprocessing.pool) as inherently stale
+LOG:  Scheduling SCC of size 9 (multiprocessing.managers multiprocessing.popen_forkserver multiprocessing.pool multiprocessing.synchronize multiprocessing.context multiprocessing.reduction multiprocessing.popen_spawn_posix multiprocessing.sharedctypes multiprocessing) as inherently stale
 LOG:  Writing componentpress.diagnostics.logging src\componentpress\diagnostics\logging.py componentpress\diagnostics\logging.meta.ff componentpress\diagnostics\logging.data.ff
 LOG:  Cached module componentpress.diagnostics.logging has changed interface
 LOG:  Scheduling SCC singleton (componentpress.project_io.transactions) as inherently stale
@@ -2526,7 +2526,7 @@ LOG:  Writing pydantic.deprecated.parse .venv\Lib\site-packages\pydantic\depreca
 LOG:  Cached module pydantic.deprecated.parse has changed interface
 LOG:  Writing pydantic._migration .venv\Lib\site-packages\pydantic\_migration.py pydantic\_migration.meta.ff pydantic\_migration.data.ff
 LOG:  Cached module pydantic._migration has changed interface
-LOG:  Scheduling SCC of size 41 (pydantic.errors pydantic._internal._model_construction pydantic.validate_call_decorator pydantic.plugin._schema_validator pydantic._internal._decorators_v1 pydantic.deprecated.class_validators pydantic._internal._fields pydantic._internal._dataclasses pydantic.root_model pydantic._internal._generics pydantic.type_adapter pydantic._internal._schema_generation_shared pydantic._internal._validate_call pydantic._internal._core_metadata pydantic._internal._generate_schema pydantic._internal._mock_val_ser pydantic._internal._validators pydantic.plugin pydantic.annotated_handlers pydantic.dataclasses pydantic._internal._discriminated_union pydantic._internal._decorators pydantic._internal._import_utils pydantic.config pydantic.deprecated.tools pydantic.networks pydantic.fields pydantic.main pydantic._internal._typing_extra pydantic._internal._repr pydantic.functional_serializers pydantic pydantic._internal._signature pydantic._internal._config pydantic._internal._utils pydantic._internal._known_annotated_metadata pydantic.functional_validators pydantic._internal._core_utils pydantic.deprecated.config pydantic.types pydantic.json_schema) as inherently stale
+LOG:  Scheduling SCC of size 41 (pydantic.root_model pydantic._internal._fields pydantic._internal._schema_generation_shared pydantic._internal._discriminated_union pydantic._internal._mock_val_ser pydantic.errors pydantic.validate_call_decorator pydantic.deprecated.tools pydantic._internal._decorators_v1 pydantic._internal._import_utils pydantic pydantic.json_schema pydantic.fields pydantic._internal._config pydantic._internal._dataclasses pydantic._internal._repr pydantic.functional_serializers pydantic._internal._typing_extra pydantic.dataclasses pydantic._internal._utils pydantic.deprecated.class_validators pydantic.plugin pydantic.functional_validators pydantic.type_adapter pydantic._internal._model_construction pydantic._internal._validate_call pydantic._internal._generate_schema pydantic._internal._generics pydantic._internal._signature pydantic._internal._core_utils pydantic.plugin._schema_validator pydantic.main pydantic.deprecated.config pydantic._internal._decorators pydantic._internal._validators pydantic.config pydantic._internal._known_annotated_metadata pydantic.networks pydantic.types pydantic.annotated_handlers pydantic._internal._core_metadata) as inherently stale
 LOG:  Writing ruamel.yaml.representer .venv\Lib\site-packages\ruamel\yaml\representer.py ruamel\yaml\representer.meta.ff ruamel\yaml\representer.data.ff
 LOG:  Cached module ruamel.yaml.representer has changed interface
 LOG:  Scheduling SCC singleton (ruamel.yaml.dumper) as inherently stale
@@ -2666,7 +2666,7 @@ LOG:  Writing ruamel.yaml.dumper .venv\Lib\site-packages\ruamel\yaml\dumper.py r
 LOG:  Cached module ruamel.yaml.dumper has changed interface
 LOG:  Writing ruamel.yaml.cyaml .venv\Lib\site-packages\ruamel\yaml\cyaml.py ruamel\yaml\cyaml.meta.ff ruamel\yaml\cyaml.data.ff
 LOG:  Cached module ruamel.yaml.cyaml has changed interface
-LOG:  Scheduling SCC of size 5 (ruamel.yaml.main ruamel.yaml ruamel.yaml.scanner ruamel.yaml.parser ruamel.yaml.loader) as inherently stale
+LOG:  Scheduling SCC of size 5 (ruamel.yaml.loader ruamel.yaml ruamel.yaml.scanner ruamel.yaml.parser ruamel.yaml.main) as inherently stale
 LOG:  Writing _pytest._code .venv\Lib\site-packages\_pytest\_code\__init__.py _pytest\_code\__init__.meta.ff _pytest\_code\__init__.data.ff
 LOG:  Cached module _pytest._code has changed interface
 LOG:  Writing concurrent.futures.process .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\process.pyi concurrent\futures\process.meta.ff concurrent\futures\process.data.ff
@@ -2676,7 +2676,7 @@ LOG:  Writing componentpress.domain.project src\componentpress\domain\project.py
 LOG:  Cached module componentpress.domain.project has changed interface
 LOG:  Scheduling SCC singleton (componentpress.user_preferences) as inherently stale
 LOG:  Scheduling SCC singleton (componentpress.editor.dialogs) as inherently stale
-LOG:  Scheduling SCC of size 2 (componentpress.domain.nodes componentpress.domain.geometry) as inherently stale
+LOG:  Scheduling SCC of size 2 (componentpress.domain.geometry componentpress.domain.nodes) as inherently stale
 LOG:  Scheduling SCC singleton (componentpress.bindings.icons) as inherently stale
 LOG:  Writing ruamel.yaml.scanner .venv\Lib\site-packages\ruamel\yaml\scanner.py ruamel\yaml\scanner.meta.ff ruamel\yaml\scanner.data.ff
 LOG:  Cached module ruamel.yaml.scanner has changed interface
@@ -2693,7 +2693,7 @@ LOG:  Writing concurrent.futures.interpreter .venv\Lib\site-packages\mypy\typesh
 LOG:  Cached module concurrent.futures.interpreter has changed interface
 LOG:  Writing concurrent.futures .venv\Lib\site-packages\mypy\typeshed\stdlib\concurrent\futures\__init__.pyi concurrent\futures\__init__.meta.ff concurrent\futures\__init__.data.ff
 LOG:  Cached module concurrent.futures has changed interface
-LOG:  Scheduling SCC of size 18 (asyncio.streams _asyncio asyncio.protocols asyncio.graph asyncio.base_futures asyncio.transports asyncio.runners asyncio.futures asyncio.base_events asyncio.locks asyncio.tasks asyncio.subprocess asyncio.taskgroups asyncio.windows_events asyncio.proactor_events asyncio.events asyncio asyncio.selector_events) as inherently stale
+LOG:  Scheduling SCC of size 18 (asyncio.futures asyncio asyncio.locks asyncio.graph asyncio.windows_events asyncio.tasks asyncio.events asyncio.transports asyncio.selector_events asyncio.taskgroups _asyncio asyncio.runners asyncio.proactor_events asyncio.protocols asyncio.subprocess asyncio.base_events asyncio.streams asyncio.base_futures) as inherently stale
 LOG:  Writing componentpress.user_preferences src\componentpress\user_preferences.py componentpress\user_preferences.meta.ff componentpress\user_preferences.data.ff
 LOG:  Cached module componentpress.user_preferences has changed interface
 LOG:  Scheduling SCC singleton (componentpress.editor.program_settings_dialog) as inherently stale
@@ -2745,8 +2745,8 @@ LOG:  Writing asyncio.events .venv\Lib\site-packages\mypy\typeshed\stdlib\asynci
 LOG:  Cached module asyncio.events has changed interface
 LOG:  Writing asyncio .venv\Lib\site-packages\mypy\typeshed\stdlib\asyncio\__init__.pyi asyncio\__init__.meta.ff asyncio\__init__.data.ff
 LOG:  Cached module asyncio has changed interface
-LOG:  Scheduling SCC of size 10 (unittest._log unittest.main unittest.async_case unittest.loader unittest.suite unittest.runner unittest.signals unittest unittest.case unittest.result) as inherently stale
-LOG:  Scheduling SCC of size 18 (jinja2.exceptions jinja2.ext jinja2.filters jinja2.defaults jinja2.idtracking jinja2.lexer jinja2.compiler jinja2.sandbox jinja2.bccache jinja2.tests jinja2.nodes jinja2.environment jinja2.loaders jinja2.visitor jinja2.optimizer jinja2.runtime jinja2.parser jinja2) as inherently stale
+LOG:  Scheduling SCC of size 10 (unittest unittest.main unittest.loader unittest.async_case unittest.suite unittest.runner unittest.signals unittest.case unittest.result unittest._log) as inherently stale
+LOG:  Scheduling SCC of size 18 (jinja2.loaders jinja2.visitor jinja2.tests jinja2 jinja2.idtracking jinja2.exceptions jinja2.optimizer jinja2.environment jinja2.compiler jinja2.defaults jinja2.parser jinja2.lexer jinja2.runtime jinja2.bccache jinja2.ext jinja2.sandbox jinja2.nodes jinja2.filters) as inherently stale
 LOG:  Writing componentpress.editor.program_settings_dialog src\componentpress\editor\program_settings_dialog.py componentpress\editor\program_settings_dialog.meta.ff componentpress\editor\program_settings_dialog.data.ff
 LOG:  Cached module componentpress.editor.program_settings_dialog has changed interface
 LOG:  Writing componentpress.rendering.html_document src\componentpress\rendering\html_document.py componentpress\rendering\html_document.meta.ff componentpress\rendering\html_document.data.ff
@@ -2856,7 +2856,7 @@ LOG:  Scheduling SCC singleton (componentpress.application.sessions) as inherent
 LOG:  Scheduling SCC singleton (componentpress.application.ports) as inherently stale
 LOG:  Writing doctest .venv\Lib\site-packages\mypy\typeshed\stdlib\doctest.pyi doctest.meta.ff doctest.data.ff
 LOG:  Cached module doctest has changed interface
-LOG:  Scheduling SCC of size 29 (_pytest.main _pytest.cacheprovider _pytest.subtests _pytest.terminal _pytest.monkeypatch _pytest.timing _pytest.debugging _pytest.python _pytest.logging _pytest.nodes _pytest.config pytest _pytest.mark.structures _pytest.runner _pytest.assertion.util _pytest.assertion.rewrite _pytest.capture _pytest.pytester _pytest.assertion _pytest.hookspec _pytest.doctest _pytest.tmpdir _pytest.reports _pytest.mark _pytest.recwarn _pytest.legacypath _pytest.raises _pytest.assertion.truncate _pytest.fixtures) as inherently stale
+LOG:  Scheduling SCC of size 29 (_pytest.fixtures _pytest.pytester _pytest.timing _pytest.logging _pytest.mark.structures _pytest.main _pytest.python _pytest.cacheprovider _pytest.subtests _pytest.reports _pytest.mark _pytest.debugging _pytest.hookspec _pytest.raises _pytest.tmpdir _pytest.recwarn _pytest.legacypath _pytest.config _pytest.assertion _pytest.runner _pytest.assertion.util _pytest.capture _pytest.nodes _pytest.monkeypatch _pytest.assertion.truncate pytest _pytest.terminal _pytest.assertion.rewrite _pytest.doctest) as inherently stale
 LOG:  Writing componentpress.project_io.yaml_parser src\componentpress\project_io\yaml_parser.py componentpress\project_io\yaml_parser.meta.ff componentpress\project_io\yaml_parser.data.ff
 LOG:  Cached module componentpress.project_io.yaml_parser has changed interface
 LOG:  Scheduling SCC singleton (componentpress.project_io.yaml_codec) as inherently stale
@@ -3237,4 +3237,4 @@ LOG:  Writing componentpress.__main__ src\componentpress\__main__.py componentpr
 LOG:  Cached module componentpress.__main__ has changed interface
 LOG:  Writing windows_entry packaging\windows_entry.py windows_entry.meta.ff windows_entry.data.ff
 LOG:  Cached module windows_entry has changed interface
-LOG:  Build finished in 21.194 seconds with 647 modules, and 2041 errors
+LOG:  Build finished in 28.142 seconds with 647 modules, and 1972 errors

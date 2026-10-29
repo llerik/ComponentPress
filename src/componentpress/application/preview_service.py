@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from collections.abc import Callable
 from copy import copy
+from typing import cast
 from uuid import uuid4
 
 from componentpress.application.contracts import (
@@ -13,12 +14,12 @@ from componentpress.application.contracts import (
 )
 from componentpress.application.identifiers import instance_id
 from componentpress.application.ports import (
-    BindingResolverFactory, ComponentRenderer, DataSourceReader, ValidationStateStore,
+    BindingResolverFactory, ComponentRenderer, ComponentResolver, DataSourceReader, ValidationStateStore,
 )
 from componentpress.domain.component import ComponentDefinition
 from componentpress.domain.copy_mode import copies_for_mode, validate_copy_mode
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
-from componentpress.domain.nodes import ConditionalGroupNode, GroupNode, HtmlNode, ImageNode
+from componentpress.domain.nodes import ConditionalGroupNode, GroupNode, HtmlNode, ImageNode, Node
 from componentpress.domain.project import DataSource, ProjectDefinition
 from componentpress.domain.render_plan import ResolvedComponent
 from componentpress.domain.values import DataRow, DataSheetSnapshot
@@ -82,11 +83,11 @@ class _PreparedValidation:
     diagnostics: tuple[Diagnostic, ...] = ()
 
 
-def _node_signature(nodes: tuple[object, ...]) -> tuple[object, ...]:
+def _node_signature(nodes: tuple[Node, ...]) -> tuple[object, ...]:
     return tuple(_single_node_signature(node) for node in nodes)
 
 
-def _single_node_signature(node: object) -> tuple[object, ...]:
+def _single_node_signature(node: Node) -> tuple[object, ...]:
     if isinstance(node, ImageNode):
         return "image", node.source_mode, node.source if node.source_mode == "manual" else node.source_column
     if isinstance(node, HtmlNode):
@@ -104,9 +105,9 @@ def _model_signature(snapshot: ProjectSnapshot, component: ComponentDefinition) 
             tuple(sorted(snapshot.model.variables.items())), snapshot.model.images, icons)
 
 
-def _drain_diagnostics(resolver) -> tuple[Diagnostic, ...]:
+def _drain_diagnostics(resolver: ComponentResolver) -> tuple[Diagnostic, ...]:
     drain = getattr(resolver, "drain_diagnostics", None)
-    return tuple(drain()) if drain is not None else ()
+    return cast(tuple[Diagnostic, ...], tuple(drain())) if callable(drain) else ()
 
 
 def _attach_warnings(error: ProjectError, warnings: tuple[Diagnostic, ...]) -> None:
@@ -174,7 +175,13 @@ class PreviewService:
         document = snapshot.documents.get(component_id)
         if document is None:
             raise ProjectError(Diagnostic("COMPONENT_UNKNOWN", "компонент не найден", snapshot.root))
-        return document, component or document.model
+        model = component or document.model
+        if model is None:
+            diagnostic = next(iter(document.diagnostics), Diagnostic(
+                "COMPONENT_INVALID", "модель компонента недоступна", document.path,
+            ))
+            raise ProjectError(diagnostic)
+        return document, model
 
     def _cache_key(self, snapshot: ProjectSnapshot, component_id: str, component: ComponentDefinition) -> CacheKey | None:
         binding = component.data
@@ -212,7 +219,10 @@ class PreviewService:
             return plan, self._stale_diagnostic(root)
         return self._prepare_validation_source(snapshot, plan, all_ids, component_overrides)
 
-    def _prepare_validation_source(self, snapshot, plan, all_ids, component_overrides):
+    def _prepare_validation_source(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, all_ids: tuple[str, ...],
+        component_overrides: dict[str, ComponentDefinition] | None,
+    ) -> tuple[_ValidationPlan | None, Diagnostic | None]:
         try:
             return self._plan_source(snapshot, plan, all_ids, component_overrides)
         except ProjectError as exc:
@@ -222,7 +232,10 @@ class PreviewService:
             self._log_validation(plan, "failed", "PREVIEW_ERROR")
             raise
 
-    def _plan_source(self, snapshot, plan, all_ids, component_overrides):
+    def _plan_source(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, all_ids: tuple[str, ...],
+        component_overrides: dict[str, ComponentDefinition] | None,
+    ) -> tuple[_ValidationPlan | None, Diagnostic | None]:
         static_only = self._static_only(snapshot, plan.component_ids, component_overrides)
         source_key = None if static_only else self._source_key(snapshot)
         self._log_validation(plan, "started", phase="preparation")
@@ -236,10 +249,13 @@ class PreviewService:
             return plan, self._stale_diagnostic(plan.root)
         return self._complete_plan(plan, source_key, source_path, fingerprint, all_ids)
 
-    def _source_error(self, plan, diagnostic):
+    def _source_error(self, plan: _ValidationPlan, diagnostic: Diagnostic) -> tuple[_ValidationPlan, Diagnostic]:
         return (plan, self._stale_diagnostic(plan.root) if self._stale_request(plan) else diagnostic)
 
-    def _complete_plan(self, plan, source_key, source_path, fingerprint, all_ids):
+    def _complete_plan(
+        self, plan: _ValidationPlan, source_key: SourceKey | None, source_path: Path | None,
+        fingerprint: FileFingerprint | None, all_ids: tuple[str, ...],
+    ) -> tuple[_ValidationPlan, None]:
         if source_key is not None and self._fingerprints.get(source_key) != fingerprint:
             requests = dict(plan.requests)
             for item in all_ids:
@@ -254,11 +270,12 @@ class PreviewService:
         snapshot: ProjectSnapshot, component_ids: tuple[str, ...],
         overrides: dict[str, ComponentDefinition] | None,
     ) -> bool:
-        return bool(component_ids) and all(
-            component_id in snapshot.documents
-            and (overrides or {}).get(component_id, snapshot.documents[component_id].model).data is None
-            for component_id in component_ids
-        )
+        def is_static(component_id: str) -> bool:
+            document = snapshot.documents.get(component_id)
+            model = (overrides or {}).get(component_id) or (document.model if document is not None else None)
+            return model is not None and model.data is None
+
+        return bool(component_ids) and all(is_static(component_id) for component_id in component_ids)
 
     def _source_state(self, snapshot: ProjectSnapshot, source: DataSource | None, static_only: bool) -> tuple[Path | None, FileFingerprint | None]:
         if source is None or static_only:
@@ -317,7 +334,10 @@ class PreviewService:
         return self.accept_validation(prepared, self.compute_validation(prepared))
 
     def prepare_validation(
-        self, snapshot, force_read=False, manual=True, component_ids=None, overrides=None, request_ids=None,
+        self, snapshot: ProjectSnapshot, force_read: bool = False, manual: bool = True,
+        component_ids: tuple[str, ...] | None = None,
+        overrides: dict[str, ComponentDefinition] | None = None,
+        request_ids: dict[str, int] | None = None,
     ) -> _PreparedValidation:
         invalid = self._document_diagnostics(snapshot, component_ids)
         if invalid:
@@ -330,51 +350,68 @@ class PreviewService:
             return self._failed_validation(snapshot, plan, force_read, manual, overrides, diagnostic)
         return self._ready_validation(snapshot, plan, force_read, manual, overrides)
 
-    def _failed_validation(self, snapshot, plan, force_read, manual, overrides, diagnostic):
+    def _failed_validation(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan | None, force_read: bool,
+        manual: bool, overrides: dict[str, ComponentDefinition] | None,
+        diagnostic: Diagnostic | None,
+    ) -> _PreparedValidation:
         assert diagnostic is not None
         if plan is not None:
             self._log_validation(plan, "cancelled" if diagnostic.code == "DATA_REFRESH_STALE" else "failed", diagnostic.code)
         return _PreparedValidation(snapshot, plan, force_read, manual, overrides, None, (diagnostic,))
 
-    def _ready_validation(self, snapshot, plan, force_read, manual, overrides):
+    def _ready_validation(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, force_read: bool,
+        manual: bool, overrides: dict[str, ComponentDefinition] | None,
+    ) -> _PreparedValidation:
         evaluator = copy(self)
         for key in ("_data", "_validated_models", "_failures", "_fingerprints", "_persisted_validation", "_requested"):
             setattr(evaluator, key, getattr(self, key).copy())
         return _PreparedValidation(snapshot, plan, force_read, manual, overrides, evaluator)
 
     @staticmethod
-    def compute_validation(prepared):
+    def compute_validation(prepared: _PreparedValidation) -> _ValidationBatch:
         assert prepared.evaluator is not None and prepared.plan is not None
         return prepared.evaluator._compute_validation(prepared)
 
-    def _compute_validation(self, prepared):
+    def _compute_validation(self, prepared: _PreparedValidation) -> _ValidationBatch:
+        evaluator, plan = prepared.evaluator, prepared.plan
+        assert evaluator is not None and plan is not None
         try:
-            return prepared.evaluator._stage_validation(
-                prepared.snapshot, prepared.plan, prepared.force_read, prepared.manual, prepared.overrides,
+            return evaluator._stage_validation(
+                prepared.snapshot, plan, prepared.force_read, prepared.manual, prepared.overrides,
             )
         except ProjectError as exc:
-            self._log_validation(prepared.plan, "failed", exc.diagnostic.code)
+            self._log_validation(plan, "failed", exc.diagnostic.code)
             raise
         except Exception:
-            self._log_validation(prepared.plan, "failed", "PREVIEW_ERROR")
+            self._log_validation(plan, "failed", "PREVIEW_ERROR")
             raise
 
-    def accept_validation(self, prepared, batch):
+    def accept_validation(
+        self, prepared: _PreparedValidation, batch: _ValidationBatch,
+    ) -> tuple[Diagnostic, ...]:
         if prepared.diagnostics:
             return prepared.diagnostics
-        if self._stale_request(prepared.plan):
-            self._log_validation(prepared.plan, "cancelled", "DATA_REFRESH_STALE")
-            return (self._stale_diagnostic(prepared.plan.root),)
-        return self._finish_validation(prepared.snapshot, prepared.plan, batch)
+        plan = prepared.plan
+        assert plan is not None
+        if self._stale_request(plan):
+            self._log_validation(plan, "cancelled", "DATA_REFRESH_STALE")
+            return (self._stale_diagnostic(plan.root),)
+        return self._finish_validation(prepared.snapshot, plan, batch)
 
     @staticmethod
-    def _document_diagnostics(snapshot, component_ids):
+    def _document_diagnostics(
+        snapshot: ProjectSnapshot, component_ids: tuple[str, ...] | None,
+    ) -> tuple[Diagnostic, ...]:
         requested = component_ids if component_ids is not None else tuple(snapshot.documents)
         return tuple(diagnostic for key in requested
                      if (document := snapshot.documents.get(key)) is not None
                      for diagnostic in document.diagnostics)
 
-    def _finish_validation(self, snapshot, plan, batch):
+    def _finish_validation(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, batch: _ValidationBatch,
+    ) -> tuple[Diagnostic, ...]:
         stale = self._checked_stale_source(plan)
         if stale is not None:
             self._log_validation(plan, "cancelled", stale.code)
@@ -498,11 +535,12 @@ class PreviewService:
         return True
 
     def _read_and_validate(
-        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, batch: _ValidationBatch,
-        component_id: str, document: DocumentSnapshot, model: ComponentDefinition,
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, batch: _ValidationBatch, component_id: str,
+        document: DocumentSnapshot, model: ComponentDefinition,
         signature: ModelSignature, cache_key: CacheKey, cached: _CachedData | None,
         reused: bool, force_read: bool,
     ) -> None:
+        assert plan.fingerprint is not None
         previous = cached.snapshot if cached is not None else None
         version = previous.version + 1 if previous is not None else 1
         try:
@@ -511,8 +549,7 @@ class PreviewService:
         except ValidationIssues as exc:
             self._record_failure(batch, cache_key, plan.fingerprint, signature, exc.diagnostics)
         except ProjectError as exc:
-            self._record_failure(batch, cache_key, plan.fingerprint, signature,
-                                 getattr(exc, "diagnostics", (exc.diagnostic,)))
+            self._record_failure(batch, cache_key, plan.fingerprint, signature, getattr(exc, "diagnostics", (exc.diagnostic,)))
         else:
             batch.cached[cache_key] = _CachedData(loaded, plan.fingerprint, signature)
             batch.checked_ids.append(component_id)
@@ -523,6 +560,7 @@ class PreviewService:
         model: ComponentDefinition, cached: DataSheetSnapshot | None,
         reused: bool, force_read: bool, version: int,
     ) -> DataSheetSnapshot:
+        assert plan.source_path is not None and model.data is not None
         if reused and not force_read:
             assert cached is not None
             return cached
@@ -552,7 +590,7 @@ class PreviewService:
 
     @staticmethod
     def _validate_sheet_rows(resolver, component, owner, data, previous):
-        warnings = []
+        warnings: list[Diagnostic] = []
         for row in data.rows:
             try:
                 resolved = resolver.resolve_component(component, data, row, owner=owner)
@@ -612,7 +650,11 @@ class PreviewService:
             return None
         return self._store_validation(snapshot, plan, key, fingerprint, ids)
 
-    def _store_validation(self, snapshot, plan, key, fingerprint, ids):
+    def _store_validation(
+        self, snapshot: ProjectSnapshot, plan: _ValidationPlan, key: SourceKey,
+        fingerprint: FileFingerprint, ids: frozenset[str],
+    ) -> Diagnostic | None:
+        assert plan.source is not None
         self._log_validation(plan, "started", phase="publishing")
         if self._stale_request(plan):
             return self._stale_diagnostic(plan.root)
@@ -633,7 +675,8 @@ class PreviewService:
         _document, model = self._model(snapshot, component_id, component)
         if model.data is None:
             return None
-        cached = self._data.get(self._cache_key(snapshot, component_id, model))
+        key = self._cache_key(snapshot, component_id, model)
+        cached = self._data.get(key) if key is not None else None
         return cached.snapshot if cached is not None else self.refresh(snapshot, component_id, component=model)
 
     def cached_data(

@@ -24,6 +24,7 @@ class FakeRuntime:
         self.callbacks = {}
         self.active: set[str] = set()
         self.start_error: Exception | None = None
+        self.return_empty_snapshot = False
 
     def recover(self, _root):
         return (Diagnostic("RECOVERY_WARNING", "warning"),)
@@ -33,7 +34,7 @@ class FakeRuntime:
 
     def prepare(self, _session, _request, job_id, _directory, _token, done):
         self.callbacks[job_id] = done
-        done(object(), None)
+        done(None if self.return_empty_snapshot else object(), None)
 
     def register_fonts(self, snapshot):
         return snapshot
@@ -124,6 +125,18 @@ def test_build_preparation_ends_when_snapshot_is_accepted(tmp_path):
 
     assert not service.is_preparing(job_id)
     assert not service.is_active(job_id)
+
+
+def test_build_without_prepared_snapshot_finishes_as_failed(tmp_path):
+    runtime = FakeRuntime()
+    runtime.return_empty_snapshot = True
+    results: list[BuildResult] = []
+
+    job_id = _service(runtime).start(_session(tmp_path), BuildRequest(), on_finished=results.append)
+
+    assert len(results) == 1
+    assert results[0].job_id == job_id
+    assert results[0].status == "failed"
 
 
 def test_application_build_service_imports_without_qt_or_adapters(tmp_path):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
-from .nodes import GroupFrame, GroupNode, LineNode, PositionedNode, ShapeNode, Transform
+from .nodes import GroupFrame, GroupNode, HtmlNode, ImageNode, LineNode, PositionedNode, ShapeNode, Transform
 
 
 @dataclass(frozen=True)
@@ -70,7 +70,9 @@ def local_bounds(node: PositionedNode) -> tuple[float, float, float, float]:
     if isinstance(node, GroupNode):
         frame = node.frame
         return frame.x_mm, frame.y_mm, frame.width_mm, frame.height_mm
-    return 0.0, 0.0, node.width_mm, node.height_mm
+    if isinstance(node, (ImageNode, HtmlNode, ShapeNode)):
+        return 0.0, 0.0, node.width_mm, node.height_mm
+    raise TypeError(f"unsupported positioned node: {type(node).__name__}")
 
 
 def group_frame(children: tuple[PositionedNode, ...]) -> GroupFrame:
