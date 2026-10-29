@@ -25,6 +25,7 @@ VERSION = "2.4.0"
 SOURCE_ROOTS = ("src/componentpress", "tests", "packaging", "examples")
 TOOL_FILES = ("tests/support/mypy_guard.py", "tests/support/ruff_guard.py", "tests/test_mypy_guard.py")
 BASELINE = ROOT / "tests/analyzers/mypy/extended-baseline.json"
+REPORT_PREFIX = "stage27"
 FOLLOW_UP = {"src/componentpress": "Аннотации приложения и адаптеров; отдельное решение для внешних stubs.",
              "tests": "Аннотации тестов и средств контроля.",
              "packaging": "Аннотации сценариев сборки.", "examples": "Аннотации вспомогательных сценариев."}
@@ -58,7 +59,7 @@ def mypy_executable() -> str:
 
 def command_for(executable: str, files: list[Path], group: str, root: Path = ROOT) -> list[str]:
     return [executable, "--config-file", "pyproject.toml", "--output=json", "--no-color-output",
-            "--no-incremental", "--verbose", "--any-exprs-report", f".mypy_cache/stage26-{group}-any",
+            "--no-incremental", "--verbose", "--any-exprs-report", f".mypy_cache/{REPORT_PREFIX}-{group}-any",
             *[str(path.relative_to(root)) for path in files]]
 
 
@@ -156,7 +157,7 @@ def config_hash(root: Path = ROOT) -> str:
 
 
 def checked_files(root: Path, groups: dict[str, list[Path]]) -> list[Path]:
-    logs = "\n".join(load_raw_stderr(root, key, "stage26") for key in groups)
+    logs = "\n".join(load_raw_stderr(root, key, REPORT_PREFIX) for key in groups)
     paths = re.findall(r"LOG:  Parsing (.+?) \([^)]*\)$", logs, re.M)
     allowed = tuple(root / path for path in SOURCE_ROOTS)
     return sorted({(root / path).resolve() for path in paths if (root / path).is_file()
@@ -186,7 +187,7 @@ def inventory(root: Path = ROOT) -> tuple[dict[str, list[dict[str, object]]], di
         validate_explicit_coverage(result.stderr, paths, root)
         outputs[name] = rows
         modules.extend(parsed_modules(result.stderr))
-        write_run(name, result, root, "stage26")
+        write_run(name, result, root, REPORT_PREFIX)
     all_files = checked_files(root, groups)
     suppressions = suppression_rows(all_files, root)
     metadata = {"modules_checked": sorted(set(modules)), "source_files_checked": [p.relative_to(root).as_posix()

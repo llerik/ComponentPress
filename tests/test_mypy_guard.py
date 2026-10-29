@@ -10,7 +10,9 @@ import sys
 import tomllib
 from typing import cast
 
-from mypy_guard import ROOT, TOOL_FILES, added_records, compare, diagnostic_rows, inventory, load_baseline, report, source_groups, suppression_rows, tool_diagnostics
+from mypy_guard import (ROOT, TOOL_FILES, added_records, checked_files, command_for, compare, diagnostic_rows,
+                        inventory, load_baseline, report, source_groups, suppression_rows, tool_diagnostics,
+                        write_run)
 
 
 def run_fixture(path: Path, source: str) -> tuple[int, list[dict[str, object]]]:
@@ -90,6 +92,30 @@ def test_missing_or_empty_root_blocks_the_inventory(tmp_path: Path) -> None:
         assert "invalid" in str(exc)
     else:
         raise AssertionError("missing source roots were accepted")
+
+
+def test_current_reports_do_not_replace_historical_stage26(tmp_path: Path) -> None:
+    reports = tmp_path / "tests/analyzers/mypy"
+    reports.mkdir(parents=True)
+    for suffix in ("output.json", "stderr.txt", "any-exprs.txt", "types-of-anys.txt"):
+        (reports / f"stage26-full-{suffix}").write_text("historical", encoding="utf-8")
+    cache = tmp_path / ".mypy_cache/stage27-full-any"
+    cache.mkdir(parents=True)
+    for name in ("any-exprs.txt", "types-of-anys.txt"):
+        (cache / name).write_text(name, encoding="utf-8")
+    result = subprocess.CompletedProcess([], 0, "{}\n", "LOG:  Parsing tests/sample.py (3.14)\n")
+
+    write_run("full", result, tmp_path, "stage27")
+
+    assert all((reports / f"stage26-full-{suffix}").read_text(encoding="utf-8") == "historical"
+               for suffix in ("output.json", "stderr.txt", "any-exprs.txt", "types-of-anys.txt"))
+    assert (reports / "stage27-full-output.json").read_text(encoding="utf-8") == "{}\n"
+    (tmp_path / "tests/sample.py").parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / "tests/sample.py").write_text("VALUE = 1\n", encoding="utf-8")
+    assert [path.relative_to(tmp_path).as_posix() for path in checked_files(tmp_path, {"full": []})] == [
+        "tests/sample.py"]
+    command = command_for("mypy", [], "full", tmp_path)
+    assert ".mypy_cache/stage27-full-any" in command
 
 
 def test_source_bodies_in_each_root_are_type_checked(tmp_path: Path) -> None:
