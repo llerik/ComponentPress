@@ -428,46 +428,6 @@
     },
     {
       "rule": "F401",
-      "path": "src/componentpress/editor/canvas/view.py",
-      "scope": "",
-      "context": "ImportFrom(module='PySide6.QtWidgets', names=[alias(name='QLabel'), alias(name='QFrame'), alias(name='QGraphicsPixmapItem'), alias(name='QGraphicsRectItem'), alias(name='QGraphicsScene'), alias(name='QGraphicsView'), alias(name='QGraphicsLineItem')], level=0)",
-      "message": "`PySide6.QtWidgets.QGraphicsLineItem` imported but unused",
-      "line": 10
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/editor/canvas/view.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='LineNode'), alias(name='Node')], level=0)",
-      "message": "`componentpress.domain.nodes.Node` imported but unused",
-      "line": 13
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/editor/canvas/view.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.geometry', names=[alias(name='Affine'), alias(name='local_bounds')], level=0)",
-      "message": "`componentpress.domain.geometry.Affine` imported but unused",
-      "line": 14
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/editor/canvas_rulers.py",
-      "scope": "",
-      "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QPoint'), alias(name='QPointF'), alias(name='Qt')], level=0)",
-      "message": "`PySide6.QtCore.Qt` imported but unused",
-      "line": 7
-    },
-    {
-      "rule": "F841",
-      "path": "src/componentpress/editor/canvas_rulers.py",
-      "scope": "CanvasRuler._draw_ticks",
-      "context": "Assign(targets=[Name(id='axis', ctx=Store())], value=IfExp(test=Name(id='horizontal', ctx=Load()), body=Constant(value=0), orelse=Constant(value=1)))",
-      "message": "Local variable `axis` is assigned to but never used",
-      "line": 41
-    },
-    {
-      "rule": "F401",
       "path": "src/componentpress/editor/document_tab.py",
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.diagnostics', names=[alias(name='ProjectError')], level=0)",
@@ -868,14 +828,6 @@
     },
     {
       "rule": "F401",
-      "path": "src/componentpress/project_io/schema_migrations/v8_to_v9.py",
-      "scope": "",
-      "context": "Import(names=[alias(name='json')])",
-      "message": "`json` imported but unused",
-      "line": 6
-    },
-    {
-      "rule": "F401",
       "path": "src/componentpress/project_io/yaml_codec.py",
       "scope": "",
       "context": "ImportFrom(module='yaml_read', names=[alias(name='_load')], level=1)",
@@ -985,14 +937,6 @@
       "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QColor'), alias(name='QFocusEvent'), alias(name='QImage'), alias(name='QKeyEvent'), alias(name='QPainter'), alias(name='QTextCursor')], level=0)",
       "message": "`PySide6.QtGui.QTextCursor` imported but unused",
       "line": 9
-    },
-    {
-      "rule": "F401",
-      "path": "tests/test_stage11_quality.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='HtmlNode'), alias(name='ImageNode')], level=0)",
-      "message": "`componentpress.domain.nodes.HtmlNode` imported but unused",
-      "line": 20
     },
     {
       "rule": "F401",
@@ -1123,14 +1067,6 @@
       "line": 10
     },
     {
-      "rule": "F401",
-      "path": "tests/test_stage21_file_and_preferences.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.editor.main_window', names=[alias(name='MainWindow')], level=0)",
-      "message": "`componentpress.editor.main_window.MainWindow` imported but unused",
-      "line": 17
-    },
-    {
       "rule": "F821",
       "path": "tests/test_stage6_acceptance.py",
       "scope": "test_preview_rejects_result_that_becomes_stale_while_reader_is_running.SupersedingReader.__init__",
@@ -1156,35 +1092,11 @@
     },
     {
       "rule": "F401",
-      "path": "tests/test_ui_regressions.py",
-      "scope": "",
-      "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QPoint'), alias(name='QRect'), alias(name='QSettings'), alias(name='QSize'), alias(name='Qt')], level=0)",
-      "message": "`PySide6.QtCore.QRect` imported but unused",
-      "line": 9
-    },
-    {
-      "rule": "F401",
-      "path": "tests/test_ui_regressions.py",
-      "scope": "",
-      "context": "ImportFrom(module='PySide6.QtGui', names=[alias(name='QColor'), alias(name='QCloseEvent'), alias(name='QFontDatabase'), alias(name='QIcon'), alias(name='QImage'), alias(name='QPixmap')], level=0)",
-      "message": "`PySide6.QtGui.QPixmap` imported but unused",
-      "line": 10
-    },
-    {
-      "rule": "F401",
       "path": "tests/test_xlsx_reader.py",
       "scope": "",
       "context": "ImportFrom(module='io', names=[alias(name='BytesIO')], level=0)",
       "message": "`io.BytesIO` imported but unused",
       "line": 6
-    },
-    {
-      "rule": "F401",
-      "path": "tests/test_yaml_roundtrip.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='ProjectDefinition')], level=0)",
-      "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 9
     }
   ],
   "dirty_paths": [],

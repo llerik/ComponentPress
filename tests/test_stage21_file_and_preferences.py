@@ -14,7 +14,6 @@ from PySide6.QtWidgets import QApplication
 
 from componentpress.domain.diagnostics import ProjectError
 from componentpress.domain.project import PrintSettings
-from componentpress.editor.main_window import MainWindow
 from componentpress.i18n import language, set_language
 from componentpress.platforms.windows_association import register_executable
 from componentpress.project_io.files import file_hash
@@ -26,30 +25,43 @@ from componentpress.versioning.repository import _manifest_for
 DEMO = Path(__file__).resolve().parents[1] / "examples" / "demo-game"
 
 
-def test_schema8_project_is_upgraded_to_9_on_open_without_retaining_old_files(tmp_path):
+def test_schema9_project_is_upgraded_to_10_on_open_without_retaining_old_files(tmp_path):
     root = tmp_path / "legacy-schema"
     shutil.copytree(DEMO, root)
     for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        text = path.read_text(encoding="utf-8").replace("schema_version: 9", "schema_version: 8", 1)
-        if path.name == "project.cpress":
-            text = text.replace("    path: assets/images/leaf.png", "    path: assets/images/leaf.png\n    width_px: 24\n    height_px: 24", 1)
+        text = path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 9", 1)
         path.write_text(text, encoding="utf-8")
 
     snapshot = FileProjectRepository().open(root)
 
-    assert snapshot.model.schema_version == 9
+    assert snapshot.model.schema_version == 10
     manifest = (root / "project.cpress").read_text(encoding="utf-8")
     component = (root / "components/forest-card.yaml").read_text(encoding="utf-8")
-    assert "width_px" not in manifest and "height_px" not in manifest
-    assert "schema_version: 9" in manifest and "schema_version: 9" in component
+    assert "schema_version: 10" in manifest and "schema_version: 10" in component
     assert not list((root / ".componentpress/migrations").glob("*/"))
+
+
+def test_schema9_to10_rejects_new_fields_without_writing(tmp_path):
+    root = tmp_path / "invalid-schema9"
+    shutil.copytree(DEMO, root)
+    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
+        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 9", 1), encoding="utf-8")
+    component = root / "components/forest-card.yaml"
+    component.write_text(component.read_text(encoding="utf-8").replace(
+        "        font_size_pt: 14", "        font_size_pt: 14\n        font_bold: true", 1,
+    ), encoding="utf-8")
+    originals = {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    with pytest.raises(ProjectError) as error:
+        FileProjectRepository().open(root)
+    assert error.value.diagnostic.code == "SCHEMA_MIGRATION_INVALID"
+    assert {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()} == originals
 
 
 def test_registered_schema_migration_resumes_after_partial_file_replacement(tmp_path, monkeypatch):
     root = tmp_path / "interrupted-schema"
     shutil.copytree(DEMO, root)
     for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 9", "schema_version: 8", 1), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 8", 1), encoding="utf-8")
     import componentpress.project_io.schema_migration_engine as engine
     write = engine.atomic_write
     calls = 0
@@ -66,7 +78,7 @@ def test_registered_schema_migration_resumes_after_partial_file_replacement(tmp_
         FileProjectRepository().open(root)
     monkeypatch.setattr(engine, "atomic_write", write)
     snapshot = FileProjectRepository().open(root)
-    assert snapshot.model.schema_version == 9
+    assert snapshot.model.schema_version == 10
     assert not (root / ".componentpress/migrations/active.json").exists()
 
 
@@ -74,10 +86,10 @@ def test_incomplete_registered_migration_path_is_rejected_before_any_write(tmp_p
     root = tmp_path / "unreachable-schema"
     shutil.copytree(DEMO, root)
     for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 9", "schema_version: 8", 1), encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 8", 1), encoding="utf-8")
     before = {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()}
     import componentpress.project_io.schema_migration_engine as engine
-    monkeypatch.setattr(engine, "SCHEMA_VERSION", 10)
+    monkeypatch.setattr(engine, "MIGRATIONS_BY_SOURCE", {8: engine.MIGRATIONS_BY_SOURCE[8]})
     with pytest.raises(ProjectError) as error:
         FileProjectRepository().open(root)
     assert error.value.diagnostic.code == "SCHEMA_UNSUPPORTED"
@@ -109,7 +121,7 @@ def test_manifest_symbolic_link_is_rejected_without_following_it(tmp_path):
     root = tmp_path / "linked"
     root.mkdir()
     target = tmp_path / "outside.cpress"
-    target.write_text("schema_version: 9\n", encoding="utf-8")
+    target.write_text("schema_version: 10\n", encoding="utf-8")
     try:
         (root / "project.cpress").symlink_to(target)
     except OSError:
@@ -117,14 +129,14 @@ def test_manifest_symbolic_link_is_rejected_without_following_it(tmp_path):
     with pytest.raises(ProjectError) as error:
         FileProjectRepository().open(root)
     assert error.value.diagnostic.code == "PROJECT_MANIFEST_LINK"
-    assert target.read_text(encoding="utf-8") == "schema_version: 9\n"
+    assert target.read_text(encoding="utf-8") == "schema_version: 10\n"
 
 
 def test_invalid_manifest_is_rejected_before_transaction_recovery(tmp_path):
     root = tmp_path / "damaged"
     shutil.copytree(DEMO, root)
     manifest = root / "project.cpress"
-    manifest.write_text("schema_version: 9\nid: [\n", encoding="utf-8")
+    manifest.write_text("schema_version: 10\nid: [\n", encoding="utf-8")
     manifest_bytes = manifest.read_bytes()
     orphan = root / "components/orphan.yaml"
     orphan_bytes = b"orphan\n"

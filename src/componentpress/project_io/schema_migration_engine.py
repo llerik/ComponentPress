@@ -14,7 +14,7 @@ from componentpress.platforms.services import ProjectWriteLock
 from .files import atomic_create, atomic_write
 from .paths import PROJECT_MANIFEST, project_manifest_path, resolve_project_path
 from .yaml_codec import _load
-from .schema_migrations import MIGRATIONS_BY_ID, MIGRATIONS_BY_SOURCE
+from .schema_migrations.registry import MIGRATIONS_BY_ID, MIGRATIONS_BY_SOURCE
 
 
 _ROOT = Path(".componentpress/migrations")

@@ -4,12 +4,14 @@ from pathlib import Path
 from dataclasses import replace
 import shutil
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
-from PySide6.QtCore import QPoint, QRect, QSettings, QSize, Qt
-from PySide6.QtGui import QColor, QCloseEvent, QFontDatabase, QIcon, QImage, QPixmap
+from PySide6.QtCore import QPoint, QSettings, QSize, Qt
+from PySide6.QtGui import QColor, QCloseEvent, QFontDatabase, QIcon, QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QColorDialog, QComboBox, QDialog, QMessageBox, QPushButton
+from pytestqt.qtbot import QtBot
 
 from componentpress.application.contracts import DocumentSnapshot, ProjectSnapshot
 from componentpress.application.contracts import PngArchiveResult
@@ -29,6 +31,8 @@ from componentpress.editor.version_worker import ExportArchiveRequest
 from componentpress.execution.cancellation import CancellationToken
 from componentpress.editor.canvas import ComponentCanvas
 from componentpress.editor.canvas import ComponentPreview
+from componentpress.editor.canvas.view import NodeOverlay
+from componentpress.editor.canvas_rulers import _has_label, _tick_step
 from componentpress.editor.properties import ElementProperties
 from componentpress.editor.theme import apply_theme
 from componentpress.editor.ui_state import UiState
@@ -50,8 +54,8 @@ def text_node(**changes):
 
 
 def snapshot(tmp_path, elements):
-    project = ProjectDefinition(schema_version=9, id="test", name="Test", version="0.1.0")
-    component = ComponentDefinition(schema_version=9, id="card", name="Card",
+    project = ProjectDefinition(schema_version=10, id="test", name="Test", version="0.1.0")
+    component = ComponentDefinition(schema_version=10, id="card", name="Card",
                                     size_mm=SizeMM(width=30, height=20), elements=tuple(elements))
     return ProjectSnapshot(tmp_path, "", "", project,
                            {"card": DocumentSnapshot(tmp_path / "card.yaml", "", "", component)})
@@ -132,6 +136,98 @@ def test_actual_size_uses_96_logical_dpi_and_preview_zoom_is_independent(tmp_pat
     preview.set_frame(replacement, component)
     assert canvas.transform().m11() == pytest.approx(2.0)
     assert preview.transform().m11() == pytest.approx(1.5)
+
+
+def test_canvas_opens_fitted_to_width_and_preserves_fit_after_resize(tmp_path: Path, qtbot: QtBot) -> None:
+    value = snapshot(tmp_path, [])
+    component = value.documents["card"].model.model_copy(update={
+        "size_mm": SizeMM(width=30, height=100),
+    })
+    canvas = ComponentCanvas()
+    qtbot.addWidget(canvas)
+    canvas.resize(720, 480)
+    canvas.show()
+    image = QImage(227, 756, QImage.Format.Format_ARGB32)
+    image.fill(QColor("white"))
+    canvas.set_document(image, component, fit=True)
+    item = canvas._pixmap_item
+    assert item is not None
+    qtbot.waitExposed(canvas)
+    qtbot.waitUntil(lambda: canvas.verticalScrollBar().isVisible() and abs(canvas.transform().m11() * item.sceneBoundingRect().width() - canvas.viewport().width()) < 3)
+    assert canvas.verticalScrollBar().isVisible()
+    canvas.resize(900, 500)
+    qtbot.waitUntil(lambda: abs(canvas.transform().m11() * item.sceneBoundingRect().width() - canvas.viewport().width()) < 3)
+    assert canvas.transform().m11() * item.sceneBoundingRect().width() == pytest.approx(canvas.viewport().width(), abs=3)
+    canvas.zoom_by(1.2)
+    manual_zoom = canvas.transform().m11()
+    canvas.resize(1000, 600)
+    assert canvas.transform().m11() == pytest.approx(manual_zoom)
+
+
+def test_canvas_ruler_labels_each_ten_mm_and_exposes_one_mm_ticks_on_zoom() -> None:
+    assert _tick_step(4.9) == 5
+    assert _tick_step(5) == 1
+    assert [value for value in range(-20, 31) if _has_label(value)] == [-20, -10, 0, 10, 20, 30]
+
+
+def test_all_canvas_overlays_use_dashed_frames() -> None:
+    from PySide6.QtCore import QRectF
+
+    for group in (False, True):
+        overlay = NodeOverlay("node", group, False, QRectF(0, 0, 10, 10), 1)
+        assert overlay.pen().style() == Qt.PenStyle.DashLine
+
+
+@pytest.mark.parametrize("format_field", [
+    "font_bold", "font_italic", "font_strikethrough", "font_underline",
+])
+def test_html_format_buttons_toggle_independently_and_track_node(make_editor: Any, format_field: str) -> None:
+    window, _root, errors = make_editor()
+    assert window.add_html("<p>Text</p>", 2, 2, node_id="text")
+    buttons = window.element_properties.format_buttons
+    assert set(buttons) == {"font_bold", "font_italic", "font_strikethrough", "font_underline"}
+    buttons[format_field].click()
+    assert getattr(selected_node(window), format_field)
+    assert buttons[format_field].isChecked()
+    buttons[format_field].click()
+    assert not getattr(selected_node(window), format_field)
+    assert not buttons[format_field].isChecked()
+    assert not errors
+
+
+def test_html_format_buttons_save_reopen_and_undo(make_editor: Any, qtbot: QtBot) -> None:
+    window, root, errors = make_editor()
+    assert window.add_html("<p>Text</p>", 2, 2, node_id="text")
+    properties = window.element_properties
+    for button in properties.format_buttons.values():
+        button.click()
+    assert all(getattr(selected_node(window), key) for key in properties.format_buttons)
+    window.active_tab.undo_stack.undo()
+    assert not selected_node(window).font_underline
+    window.active_tab.undo_stack.redo()
+    assert selected_node(window).font_underline
+    assert window.save_active()
+    reopened_model = FileProjectRepository().open(root).documents["regression"].model
+    assert reopened_model is not None
+    reopened = reopened_model.elements[0]
+    assert all(getattr(reopened, key) for key in properties.format_buttons)
+    assert not errors
+
+
+def test_preview_rerenders_at_width_fit_and_manual_zoom_dpi(make_editor: Any, qtbot: QtBot) -> None:
+    window, _root, errors = make_editor()
+    tab = window.active_tab
+    component = window.session.documents[tab.component_id].model
+    expected = window._preview_dpi_for_visible_views(tab, component)
+    qtbot.waitUntil(lambda: tab.preview_arguments.dpi == expected, timeout=15000)
+    tab.canvas.zoom_by(2)
+    expected = window._preview_dpi_for_visible_views(tab, component)
+    qtbot.waitUntil(
+        lambda: tab.preview_arguments.dpi == expected and tab.displayed_generation == tab.preview_generation,
+        timeout=15000,
+    )
+    assert tab.preview_arguments.dpi == expected
+    assert not errors
 
 
 def test_canvas_rulers_track_zoom_scroll_and_cursor(qtbot):
@@ -1207,8 +1303,10 @@ def test_html_color_and_alignment_update_plain_text_and_undo(make_editor, qtbot,
     assert selected_node(window).color == "#802468AC"
     assert selected_node(window).text_align == "right"
     assert properties.color_edit.text() == "#802468AC"
-    generation = window.active_tab.preview_generation
-    qtbot.waitUntil(lambda: window.active_tab.displayed_generation == generation, timeout=15000)
+    qtbot.waitUntil(
+        lambda: window.active_tab.displayed_generation == window.active_tab.preview_generation,
+        timeout=15000,
+    )
     rendered = render_component_image(
         window.session.snapshot, window.active_tab.component_id,
         component=window.session.documents[window.active_tab.component_id].model, dpi=96,

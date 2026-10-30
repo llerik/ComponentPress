@@ -6,7 +6,7 @@ from PySide6.QtGui import QColor, QImage
 
 from componentpress.bindings.icons import expand_html_icons
 from componentpress.bindings.resolver import BindingResolver
-from componentpress.domain.component import ComponentDefinition, SizeMM
+from componentpress.domain.component import ComponentDefinition, DataBinding, SizeMM
 from componentpress.domain.diagnostics import ProjectError
 from componentpress.domain.nodes import HtmlNode
 from componentpress.domain.project import IconDefinition, ProjectDefinition
@@ -15,7 +15,7 @@ from componentpress.domain.values import CellValue, DataRow, DataSheetSnapshot
 
 def _project(keys: dict[str, IconDefinition]) -> ProjectDefinition:
     return ProjectDefinition(
-        schema_version=9,
+        schema_version=10,
         id="game",
         name="Game",
         version="1.0",
@@ -26,8 +26,8 @@ def _project(keys: dict[str, IconDefinition]) -> ProjectDefinition:
 
 def _html_component(html: str, *, column: str | None = None, bound: bool = False) -> ComponentDefinition:
     return ComponentDefinition(
-        schema_version=9, id="card", name="Card", size_mm=SizeMM(width=40, height=30),
-        data={"sheet": "Cards"} if column or bound else None,
+        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=40, height=30),
+        data=DataBinding(sheet="Cards") if column or bound else None,
         elements=(HtmlNode(
             id="text", name="Text", type="html", x_mm=0, y_mm=0,
             width_mm=30, height_mm=20, font_family="Arial", font_size_pt=8,
@@ -62,13 +62,13 @@ def test_image_key_accepts_only_ascii_letters_digits_underscore_and_hyphen(inval
 ))
 def test_registered_images_must_be_flat_png_or_jpeg_paths(path: str) -> None:
     with pytest.raises(ValidationError):
-        ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=(path,))
+        ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=(path,))
 
 
 def test_key_must_reference_a_registered_image() -> None:
     with pytest.raises(ValidationError):
         ProjectDefinition(
-            schema_version=9, id="game", name="Game", version="1.0",
+            schema_version=10, id="game", name="Game", version="1.0",
             icons={"magic": IconDefinition(path="assets/images/magic.png")},
         )
 
@@ -150,7 +150,7 @@ def test_variable_value_is_not_reparsed_as_an_image_key() -> None:
     from componentpress.bindings.resolver import BindingLocation, BindingResolver
 
     project = ProjectDefinition(
-        schema_version=9, id="game", name="Game", version="1.0",
+        schema_version=10, id="game", name="Game", version="1.0",
         variables={"label": "{image_2}"}, images=("assets/images/magic.png",),
         icons={"image_2": IconDefinition(path="assets/images/magic.png")},
     )

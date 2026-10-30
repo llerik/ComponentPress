@@ -1,4 +1,4 @@
-schema_version: 9
+schema_version: 10
 id: lorem-ipsum-load-test
 name: "Lorem Ipsum load test"
 version: "0.1.0"

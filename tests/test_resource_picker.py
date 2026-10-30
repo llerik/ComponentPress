@@ -72,7 +72,7 @@ def test_picker_shows_only_flat_registered_image_files(tmp_path: Path, qtbot, mo
 
 def test_picker_import_error_keeps_dialog_open_and_manager_still_constructs(tmp_path: Path, qtbot, monkeypatch) -> None:
     picker = dialogs.ResourcePickerDialog(tmp_path / "project", lambda *_: (_ for _ in ()).throw(ValueError("import failed")))
-    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0")
+    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0")
     manager = dialogs.ImageManagerDialog(tmp_path / "project", project, lambda *_: "", lambda *_: None, lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(picker)
     qtbot.addWidget(manager)
@@ -94,7 +94,7 @@ def test_image_manager_reveals_properties_and_keys_for_selected_tile(tmp_path: P
     image.fill(0xFFFF00FF)
     assert image.save(str(image_path), "PNG")
     project = ProjectDefinition(
-        schema_version=9, id="game", name="Game", version="1.0",
+        schema_version=10, id="game", name="Game", version="1.0",
         images=("assets/images/magic.png",),
         icons={"image_2": IconDefinition(path="assets/images/magic.png")},
     )
@@ -132,7 +132,7 @@ def test_image_manager_searches_files_and_keys_without_reloading_tiles(tmp_path:
         image.fill(0xFF000000)
         assert image.save(str(image_dir / filename), "PNG")
     project = ProjectDefinition(
-        schema_version=9, id="game", name="Game", version="1.0",
+        schema_version=10, id="game", name="Game", version="1.0",
         images=("assets/images/card.png", "assets/images/marker.png"),
         icons={
             "card_face": IconDefinition(path="assets/images/card.png"),
@@ -187,7 +187,7 @@ def test_image_grid_wheel_moves_by_a_fraction_of_one_row(tmp_path: Path, qtbot) 
         image = QImage(4, 4, QImage.Format.Format_RGB32)
         image.fill(0xFF000000)
         assert image.save(str(tmp_path / relative), "PNG")
-    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -212,7 +212,7 @@ def test_key_filter_change_keeps_nearby_selection_and_visible_anchor(tmp_path: P
         image = QImage(4, 4, QImage.Format.Format_RGB32)
         image.fill(0xFF000000)
         assert image.save(str(tmp_path / relative), "PNG")
-    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -231,7 +231,7 @@ def test_key_filter_change_keeps_nearby_selection_and_visible_anchor(tmp_path: P
 
 def test_typing_search_keeps_scroll_anchor_and_matching_selection(tmp_path: Path, qtbot) -> None:
     paths = tuple(f"assets/images/image-{index:03}.png" for index in range(120))
-    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -267,7 +267,7 @@ def test_adding_image_key_prefills_file_stem(tmp_path: Path, qtbot, monkeypatch)
     image = QImage(8, 8, QImage.Format.Format_ARGB32)
     image.fill(0xFFFFFFFF)
     assert image.save(str(image_path), "PNG")
-    project = ProjectDefinition(schema_version=9, id="game", name="Game", version="1.0",
+    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0",
                                 images=("assets/images/card-face.png",))
     created = []
     manager = dialogs.ImageManagerDialog(root, project, lambda *_: "", lambda *_: None,
@@ -305,7 +305,7 @@ def test_image_key_double_click_opens_populated_editor(tmp_path: Path, qtbot, mo
     image.fill(0xFFFF00FF)
     assert image.save(str(image_path), "PNG")
     project = ProjectDefinition(
-        schema_version=9, id="game", name="Game", version="1.0",
+        schema_version=10, id="game", name="Game", version="1.0",
         images=("assets/images/magic.png",),
         icons={
             "image_1": IconDefinition(path="assets/images/magic.png"),

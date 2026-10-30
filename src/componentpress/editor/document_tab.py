@@ -102,7 +102,7 @@ class DocumentTab(QWidget):
         self.resolved_component: ComponentDefinition | None = None
         self.preview_deferred = False
         self.displayed_generation = -1
-        self.image_quality = ()
+        self.image_quality: tuple[ImageQuality, ...] = ()
         self.quality_warning_fingerprint = ()
         self._preview_arguments: PreviewArguments | None = None; self._deferred_preview: DeferredPreview | None = None
         self._applying_image = False
@@ -403,13 +403,15 @@ class DocumentTab(QWidget):
         self._present_preview(image, arguments.component, arguments.selected_ids, quality, generation, fit or arguments.fit)
         return True
 
-    def _present_preview(self, image, component, selected, quality, generation: int, fit: bool) -> None:
+    def _present_preview(self, image: QImage, component: ComponentDefinition, selected: tuple[str, ...],
+                         quality: tuple[ImageQuality, ...], generation: int, fit: bool) -> None:
         selected = tuple(node_id for node_id in self.canvas.selected_ids if node_id in self.canvas.available_node_ids) or selected
         self._applying_image = True
         try:
             self.canvas.set_document(image, component, fit=fit, selected=selected)
         finally:
             self._applying_image = False
+        self.previewResolutionRequested.emit()
         self.displayed_generation = generation
         self.image_quality = tuple(quality)
         self.set_preview_source(self._preview_arguments.source_label)

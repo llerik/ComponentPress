@@ -87,6 +87,10 @@ class HtmlNode(PositionedNode):
     height_mm: PositiveMM
     font_family: str = Field(min_length=1)
     font_size_pt: PositiveMM
+    font_bold: bool = False
+    font_italic: bool = False
+    font_strikethrough: bool = False
+    font_underline: bool = False
     color: str = "#111111"
     text_align: Literal["left", "center", "right"] = "left"
     html: str

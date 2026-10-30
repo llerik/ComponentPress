@@ -6,12 +6,12 @@ import math
 from uuid import uuid4
 
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QCursor, QImage, QKeyEvent, QMouseEvent, QPainter, QPen, QPixmap, QTransform, QWheelEvent
-from PySide6.QtWidgets import QLabel, QFrame, QGraphicsPixmapItem, QGraphicsRectItem, QGraphicsScene, QGraphicsView, QGraphicsLineItem
+from PySide6.QtGui import QColor, QCursor, QImage, QKeyEvent, QMouseEvent, QPainter, QPen, QPixmap, QResizeEvent, QTransform, QWheelEvent
+from PySide6.QtWidgets import QLabel, QFrame, QGraphicsPixmapItem, QGraphicsRectItem, QGraphicsScene, QGraphicsView
 
 from componentpress.domain.component import ComponentDefinition
-from componentpress.domain.nodes import GroupNode, LineNode, Node
-from componentpress.domain.geometry import Affine, local_bounds
+from componentpress.domain.nodes import GroupNode, LineNode
+from componentpress.domain.geometry import local_bounds
 from componentpress.domain.tree import effectively_locked_ids, locations
 from componentpress.editor.theme import is_dark_theme, theme_palette
 from componentpress.editor.canvas_rulers import CanvasRuler
@@ -160,8 +160,7 @@ class NodeOverlay(QGraphicsRectItem):
         dark = is_dark_theme()
         color = QColor("#F28B82" if dark else "#B3261E") if self.locked else palette.highlight().color() if self.isSelected() else palette.color(palette.ColorRole.Mid)
         pen = QPen(color, 0)
-        if self.is_group:
-            pen.setStyle(Qt.PenStyle.DashLine)
+        pen.setStyle(Qt.PenStyle.DashLine)
         self.setPen(pen)
 
     def itemChange(self, change, value):
@@ -339,7 +338,7 @@ class ComponentCanvas(QGraphicsView):
         if not self._has_image or self._pixmap_item is None:
             return
         if fit or self._fit_mode:
-            self.fit_page()
+            self.fit_width()
         else:
             self.zoomChanged.emit(self.zoom_percent)
 
@@ -994,11 +993,30 @@ class ComponentCanvas(QGraphicsView):
     def fit_page(self) -> None:
         if not self._has_image or self._pixmap_item is None:
             return
-        self._fit_mode = True
+        self._fit_mode = False
         _set_fit_scrollbars(self, True)
         self._fitting = True
         try:
             self.fitInView(self._pixmap_item.sceneBoundingRect(), Qt.AspectRatioMode.KeepAspectRatio)
+        finally:
+            self._fitting = False
+        self._update_rulers()
+        self.zoomChanged.emit(self.zoom_percent)
+
+    def fit_width(self) -> None:
+        if not self._has_image or self._pixmap_item is None:
+            return
+        self._fit_mode = True
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        rect = self._pixmap_item.sceneBoundingRect()
+        width = max(1, self.viewport().width())
+        scale = width / rect.width()
+        self._fitting = True
+        try:
+            self.resetTransform()
+            self.scale(scale, scale)
+            self.centerOn(rect.center())
         finally:
             self._fitting = False
         self._update_rulers()
@@ -1024,11 +1042,11 @@ class ComponentCanvas(QGraphicsView):
         self._update_rulers()
         self.zoomChanged.emit(self.zoom_percent)
 
-    def resizeEvent(self, event) -> None:
+    def resizeEvent(self, event: QResizeEvent) -> None:
         super().resizeEvent(event)
         self._update_rulers()
         if self._fit_mode and self._has_image and not self._fitting:
-            self.fit_page()
+            self.fit_width()
 
     def leaveEvent(self, event) -> None:
         self._cursor_view_pos = None

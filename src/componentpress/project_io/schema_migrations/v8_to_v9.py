@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
-import json
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.project_io.paths import PROJECT_MANIFEST, project_manifest_path, resolve_project_path
-from componentpress.project_io.yaml_codec import _load, dump_yaml, parse_component, parse_project
+from componentpress.project_io.yaml_codec import _load, dump_yaml
+from .schema9_compat import parse_project9
+from .validation import validate_converted
 
 
 ID = "schema-8-to-9"
@@ -28,8 +29,8 @@ def prepare(root: Path) -> tuple[list[tuple[str, bytes]], str]:
     if len(paths) != len(refs) or not all(isinstance(path, str) for path in paths) or len(set(paths)) != len(paths):
         raise _error("SCHEMA_MIGRATION_INVALID", "путь компонента повреждён", manifest)
     targets.extend(_convert_component(root, relative) for relative in paths)
-    project, _ = parse_project(targets[0][1].decode("utf-8"), manifest)
-    _validate_converted(root, project, targets[1:])
+    project, _ = parse_project9(targets[0][1].decode("utf-8"), manifest)
+    validate_converted(root, project, targets[1:], schema_version=9)
     return targets, project.id
 
 
@@ -63,47 +64,9 @@ def _convert_yaml(relative: str, path: Path, tree: dict) -> tuple[str, bytes]:
     return relative, data
 
 
-def _validate_converted(root: Path, project, components: list[tuple[str, bytes]]) -> None:
-    from componentpress.project_io.paths import check_exact_case
-
-    for relative in (*project.images, *(icon.path for icon in project.icons.values())):
-        check_exact_case(root, relative)
-        resolve_project_path(root, relative)
-    for relative, data in components:
-        model, _ = parse_component(data.decode("utf-8"), root / relative, project.variables)
-        reference = next(item for item in project.components if item.path == relative)
-        if model.id != reference.id:
-            raise _error("COMPONENT_ID_MISMATCH", "ID в реестре не совпадает с документом", root / relative)
-        _validate_node_paths(root, root / relative, model.elements)
-
-
-def _validate_node_paths(root: Path, owner: Path, nodes: tuple) -> None:
-    from componentpress.domain.nodes import GroupNode, HtmlNode, ImageNode
-    from componentpress.domain.html_resources import html_image_sources
-
-    for node in nodes:
-        if isinstance(node, ImageNode) and node.source_mode == "manual":
-            _check_resource(root, node.source)
-        elif isinstance(node, HtmlNode) and node.content_mode == "manual":
-            for path in html_image_sources(node.html):
-                _check_resource(root, path)
-        elif isinstance(node, GroupNode):
-            _validate_node_paths(root, owner, node.children)
-
-
-def _check_resource(root: Path, relative: str) -> None:
-    from componentpress.project_io.paths import check_exact_case
-    from componentpress.bindings.grammar import parse_references
-
-    if parse_references(relative):
-        return
-    check_exact_case(root, relative)
-    resolve_project_path(root, relative)
-
-
 def validate_staged(root: Path, files: list[dict], project_id: str | None) -> None:
     manifest = next(item for item in files if item["target"] == PROJECT_MANIFEST)
-    model, _ = parse_project((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST)
+    model, _ = parse_project9((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST)
     if model.id != project_id:
         raise _error("SCHEMA_MIGRATION_CONFLICT", "ID проекта изменился", root / PROJECT_MANIFEST)
     expected = {PROJECT_MANIFEST, *(item.path for item in model.components)}
@@ -111,7 +74,7 @@ def validate_staged(root: Path, files: list[dict], project_id: str | None) -> No
         raise _error("SCHEMA_MIGRATION_CONFLICT", "набор компонентов изменился", root / PROJECT_MANIFEST)
     components = [(item["target"], (root / item["staged"]).read_bytes())
                   for item in files if item["target"] != PROJECT_MANIFEST]
-    _validate_converted(root, model, components)
+    validate_converted(root, model, components, schema_version=9)
 
 
 def _read_tree(path: Path) -> dict:

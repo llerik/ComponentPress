@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import product
 import json
 from pathlib import Path
 import shutil
@@ -26,10 +27,23 @@ from componentpress.execution.qt_wait import run_build
 from componentpress.rendering.geometry import effective_image_dpi
 from componentpress.rendering.image_quality import measure_component_images
 from componentpress.rendering.resources import ProjectResourceLoader
+from componentpress.rendering.html_document import _metrics_device, _text_document
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples" / "demo-game"
+
+
+@pytest.mark.parametrize("bold,italic,strike,underline", list(product((False, True), repeat=4)))
+def test_text_style_flags_configure_the_shared_renderer_font(bold, italic, strike, underline):
+    ensure_gui_application()
+    node = HtmlNode(
+        id="text", name="Text", type="html", x_mm=0, y_mm=0, width_mm=40, height_mm=30,
+        font_family="Arial", font_size_pt=10, html="Plain text",
+        font_bold=bold, font_italic=italic, font_strikethrough=strike, font_underline=underline,
+    )
+    font = _text_document(node, _metrics_device()).defaultFont()
+    assert (font.bold(), font.italic(), font.strikeOut(), font.underline()) == (bold, italic, strike, underline)
 
 
 @pytest.mark.parametrize(
@@ -51,10 +65,10 @@ def test_quality_inspection_lists_each_inline_image_at_its_effective_size(tmp_pa
     folder.mkdir(parents=True)
     assert image.save(str(folder / "detail.png"), "PNG")
     project = ProjectDefinition.model_validate({
-        "schema_version": 9, "id": "test", "name": "Test", "version": "1.0.0",
+        "schema_version": 10, "id": "test", "name": "Test", "version": "1.0.0",
     })
     component = ComponentDefinition.model_validate({
-        "schema_version": 9, "id": "card", "name": "Card",
+        "schema_version": 10, "id": "card", "name": "Card",
         "size_mm": {"width": 50.8, "height": 50.8},
         "elements": [{
             "id": "text", "name": "Text", "type": "html", "x_mm": 0, "y_mm": 0,
@@ -89,11 +103,11 @@ def test_pdf_images_use_lossless_encoding_and_keep_page_geometry(tmp_path: Path)
         "width_mm": 50.8, "height_mm": 25.4, "source": "assets/images/tile.jpg", "fit": "stretch",
     })
     component = ComponentDefinition(
-        schema_version=9, id="card", name="Card",
+        schema_version=10, id="card", name="Card",
         size_mm=SizeMM(width=50.8, height=25.4), elements=(image_node,),
     )
     project = ProjectDefinition.model_validate({
-        "schema_version": 9, "id": "jpeg", "name": "JPEG", "version": "1.0.0",
+        "schema_version": 10, "id": "jpeg", "name": "JPEG", "version": "1.0.0",
     })
     document = DocumentSnapshot(root / "components" / "card.yaml", "", "", component)
     snapshot = ProjectSnapshot(root, "", "", project, {"card": document})

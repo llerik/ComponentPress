@@ -31,6 +31,37 @@ _POSITION_ROWS = (
     (("west", "left", "center"), ("center", "center", "center"), ("east", "right", "center")),
     (("south_west", "left", "bottom"), ("south", "center", "bottom"), ("south_east", "right", "bottom")),
 )
+_TEXT_FORMATS = (
+    ("font_bold", "ui.format_bold", "format_bold.png"),
+    ("font_italic", "ui.format_italic", "format_italic.png"),
+    ("font_strikethrough", "ui.format_strikethrough", "format_strikethrough.png"),
+    ("font_underline", "ui.format_underline", "format_underlined.png"),
+)
+
+
+def _create_format_controls(changed):
+    widget = QWidget()
+    layout = QHBoxLayout(widget)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.setSpacing(4)
+    buttons = {key: _format_button(key, label, icon, changed) for key, label, icon in _TEXT_FORMATS}
+    for button in buttons.values():
+        layout.addWidget(button)
+    return widget, buttons
+
+
+def _format_button(key, label, icon, changed):
+    button = QPushButton()
+    button.setObjectName(key)
+    button.setCheckable(True)
+    button.setFixedSize(32, 32)
+    button.setStyleSheet("QPushButton:checked { background-color: palette(highlight); }")
+    button.setToolTip(tr(label))
+    button.setAccessibleName(tr(label))
+    button.setIconSize(QSize(20, 20))
+    set_themed_icon(button, icon)
+    button.toggled.connect(lambda checked: changed.emit({key: checked}))
+    return button
 
 
 class ComponentProperties(QWidget):
@@ -181,9 +212,7 @@ class ElementProperties(QWidget):
         self.width_spin = self._number("elementWidth", 0.001, 10000.0)
         self.height_spin = self._number("elementHeight", 0.001, 10000.0)
         self.rotation_spin = self._number("elementRotation", -360000.0, 360000.0)
-        self.rotation_spin.setDecimals(1)
-        self.rotation_spin.setSingleStep(0.1)
-        self.rotation_spin.setSuffix("°")
+        self._configure_rotation()
         self._rotation_initial_value = 0.0
         self._rotation_text_edited = False
         self.optional_image = QCheckBox(tr("ui.image_optional"))
@@ -232,8 +261,8 @@ class ElementProperties(QWidget):
         self.font_combo = QComboBox()
         self.font_combo.setObjectName("htmlFont")
         self.font_spin = self._number("htmlFontSize", 0.1, 1000.0)
-        self.font_spin.setDecimals(1)
-        self.font_spin.setSingleStep(1.0)
+        self._configure_font_size()
+        self.format_widget, self.format_buttons = _create_format_controls(self.nodeChanged)
         self.color_edit = self._color_edit("htmlColor")
         self.color_swatch = self._color_swatch("htmlColorPicker", tr("ui.select_text_color"))
         self.color_widget = QWidget()
@@ -312,6 +341,7 @@ class ElementProperties(QWidget):
         form.addRow(tr("ui.mode"), self.fit_combo)
         form.addRow(tr("ui.font"), self.font_combo)
         form.addRow(tr("ui.size_pt"), self.font_spin)
+        form.addRow("", self.format_widget)
         form.addRow(tr("ui.color"), self.color_widget)
         self.alignment_widget = alignment_widget
         form.addRow(tr("ui.text_alignment"), self.alignment_widget)
@@ -369,6 +399,15 @@ class ElementProperties(QWidget):
         self._add_gravity_grid(layout)
         self._add_axis_centering(layout)
         form.addRow(tr("ui.element_position"), position)
+
+    def _configure_font_size(self) -> None:
+        self.font_spin.setDecimals(1)
+        self.font_spin.setSingleStep(1.0)
+
+    def _configure_rotation(self) -> None:
+        self.rotation_spin.setDecimals(1)
+        self.rotation_spin.setSingleStep(0.1)
+        self.rotation_spin.setSuffix("°")
 
     def _add_gravity_grid(self, layout):
         grid = QGridLayout()
@@ -524,6 +563,7 @@ class ElementProperties(QWidget):
         return (
             self.x_spin, self.y_spin, self.width_spin, self.height_spin, self.rotation_spin, self.name_edit,
             self.source_edit, self.fit_combo, self.font_combo, self.font_spin, self.color_edit, self.html_edit,
+            *self.format_buttons.values(),
             self.content_mode, self.content_column, self.lock_button, self.condition_column,
             self.condition_operator, self.condition_value, self.optional_image, self.stroke_color,
             self.fill_color, self.stroke_width, self.stroke_style, self.line_dx, self.line_dy,
@@ -678,7 +718,7 @@ class ElementProperties(QWidget):
             self.form.setRowVisible(self.group_bounds, False)
 
     def _show_html_visibility(self, html: bool, mode: str) -> None:
-        for widget in (self.font_combo, self.font_spin, self.color_widget):
+        for widget in (self.font_combo, self.font_spin, self.format_widget, self.color_widget):
             self.form.setRowVisible(widget, html)
         for button in self.alignment_buttons.values():
             button.setVisible(html)
@@ -697,6 +737,8 @@ class ElementProperties(QWidget):
         self.font_combo.setCurrentIndex(max(0, self.font_combo.findData(node.font_family)))
         self.font_combo.setToolTip(tr("ui.font_preserved") if node.font_family not in families else "")
         self.font_spin.setValue(node.font_size_pt)
+        for key, button in self.format_buttons.items():
+            button.setChecked(getattr(node, key))
         self._node_color = node.color.upper()
         self._html_color = self._node_color
         self.color_edit.setText(self._node_color)
@@ -712,6 +754,7 @@ class ElementProperties(QWidget):
             self.stroke_width, self.stroke_style, self.line_dx, self.line_dy,
             self.source_edit, self.source_button, self.fit_combo, self.content_mode, self.content_column,
             self.font_combo, self.font_spin, self.color_edit, self.color_swatch,
+            *self.format_buttons.values(),
             self.html_edit, self.insert_image, self.apply_html,
             *self.alignment_buttons.values(),
             *self.position_buttons.values(), self.center_horizontal_button, self.center_vertical_button,

@@ -6,13 +6,12 @@ from componentpress.domain.diagnostics import ProjectError
 from componentpress.domain.component import ComponentDefinition, DataBinding, SizeMM
 from componentpress.i18n.diagnostics import format_project_error
 from componentpress.domain.nodes import ConditionalGroupNode, GroupNode, HtmlNode, ImageNode, LineNode, ShapeNode
-from componentpress.domain.project import ProjectDefinition
 from componentpress.project_io.yaml_codec import dump_yaml, parse_component, parse_project, update_tree
 from ruamel.yaml.comments import CommentedMap
 from pydantic import ValidationError
 
 
-COMPONENT = """schema_version: 9
+COMPONENT = """schema_version: 10
 id: card
 name: Card
 size_mm: {width: 40, height: 30}
@@ -41,6 +40,20 @@ HTML = """  - id: html
 """
 
 
+def test_html_format_flags_round_trip_independently() -> None:
+    node = HTML.replace("__EXTRA__", "").replace(
+        "    font_size_pt: 10",
+        "    font_size_pt: 10\n    font_bold: true\n    font_strikethrough: true\n    font_underline: true",
+    )
+    model, tree = parse_component(COMPONENT.replace("__DATA__", "").replace("__NODE__", node), Path("card.yaml"))
+    html = model.elements[0]
+    assert isinstance(html, HtmlNode)
+    assert (html.font_bold, html.font_italic, html.font_strikethrough, html.font_underline) == (True, False, True, True)
+    update_tree(tree, model)
+    parsed, _ = parse_component(dump_yaml(tree), Path("card.yaml"))
+    assert parsed.elements[0] == html
+
+
 @pytest.mark.parametrize(
     ("node", "data", "field"),
     (
@@ -65,7 +78,7 @@ def test_public_yaml_rejects_unknown_and_internal_fields(node: str, data: str, f
 
 def test_component_round_trip_preserves_public_node_variants() -> None:
     component = ComponentDefinition(
-        schema_version=9,
+        schema_version=10,
         id="card",
         name="Card",
         size_mm=SizeMM(width=40, height=30),
@@ -101,7 +114,7 @@ def test_conditional_group_type_remains_strict_and_a_group() -> None:
         "x_mm": 0, "y_mm": 0, "condition_column": "Kind", "condition_value": "yes",
     }
     component = ComponentDefinition.model_validate({
-        "schema_version": 9, "id": "card", "name": "Card",
+        "schema_version": 10, "id": "card", "name": "Card",
         "size_mm": {"width": 40, "height": 30}, "elements": [conditional],
     })
 
@@ -111,7 +124,7 @@ def test_conditional_group_type_remains_strict_and_a_group() -> None:
         GroupNode.model_validate(conditional)
     with pytest.raises(ValidationError):
         ComponentDefinition.model_validate({
-            "schema_version": 9, "id": "card", "name": "Card",
+            "schema_version": 10, "id": "card", "name": "Card",
             "size_mm": {"width": 40, "height": 30},
             "elements": [{key: value for key, value in conditional.items() if not key.startswith("condition_")}],
         })
@@ -129,7 +142,7 @@ def _conditions() -> tuple[ConditionalGroupNode, ...]:
 
 
 def test_project_round_trip_preserves_comment_and_applies_model_edit() -> None:
-    original = """schema_version: 9
+    original = """schema_version: 10
 id: game
 name: Game # project note
 version: "1.0"
@@ -145,7 +158,7 @@ components: []
 
 
 def test_comments_follow_node_ids_and_round_trip_stabilizes() -> None:
-    original = """schema_version: 9
+    original = """schema_version: 10
 id: card
 name: Card
 size_mm: {width: 40, height: 30}
