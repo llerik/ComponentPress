@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any, cast
+from ruamel.yaml.comments import CommentedMap
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.project_io.paths import PROJECT_MANIFEST, project_manifest_path, resolve_project_path
@@ -25,7 +27,7 @@ def prepare(root: Path) -> tuple[list[tuple[str, bytes]], str]:
     if not isinstance(refs, list):
         raise _error("SCHEMA_MIGRATION_INVALID", "реестр компонентов повреждён", manifest)
     targets = [_convert_yaml(PROJECT_MANIFEST, manifest, tree)]
-    paths = [item.get("path") for item in refs if isinstance(item, dict)]
+    paths = [cast(str, item.get("path")) for item in refs if isinstance(item, dict)]
     if len(paths) != len(refs) or not all(isinstance(path, str) for path in paths) or len(set(paths)) != len(paths):
         raise _error("SCHEMA_MIGRATION_INVALID", "путь компонента повреждён", manifest)
     targets.extend(_convert_component(root, relative) for relative in paths)
@@ -51,20 +53,20 @@ def _convert_component(root: Path, relative: str) -> tuple[str, bytes]:
     return _convert_yaml(relative, path, tree)
 
 
-def _convert_yaml(relative: str, path: Path, tree: dict) -> tuple[str, bytes]:
+def _convert_yaml(relative: str, path: Path, tree: dict[str, Any]) -> tuple[str, bytes]:
     tree["schema_version"] = TARGET_VERSION
     for icon in (tree.get("icons") or {}).values():
         if isinstance(icon, dict):
             icon.pop("width_px", None)
             icon.pop("height_px", None)
     try:
-        data = dump_yaml(tree).encode("utf-8")
+        data = dump_yaml(cast(CommentedMap, tree)).encode("utf-8")
     except (TypeError, ValueError) as exc:
         raise _error("SCHEMA_MIGRATION_INVALID", "не удалось преобразовать YAML", path) from exc
     return relative, data
 
 
-def validate_staged(root: Path, files: list[dict], project_id: str | None) -> None:
+def validate_staged(root: Path, files: list[dict[str, Any]], project_id: str | None) -> None:
     manifest = next(item for item in files if item["target"] == PROJECT_MANIFEST)
     model, _ = parse_project9((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST)
     if model.id != project_id:
@@ -77,7 +79,7 @@ def validate_staged(root: Path, files: list[dict], project_id: str | None) -> No
     validate_converted(root, model, components, schema_version=9)
 
 
-def _read_tree(path: Path) -> dict:
+def _read_tree(path: Path) -> dict[str, Any]:
     try:
         tree = _load(path.read_text(encoding="utf-8"), path)
     except OSError as exc:
@@ -87,7 +89,7 @@ def _read_tree(path: Path) -> dict:
     return tree
 
 
-def _require_schema(tree: dict, version: int, path: Path) -> None:
+def _require_schema(tree: dict[str, Any], version: int, path: Path) -> None:
     if type(tree.get("schema_version")) is not int or tree["schema_version"] != version:
         raise _error("SCHEMA_UNSUPPORTED", f"ожидалась schema {version}", path)
 

@@ -29,6 +29,7 @@ def update_tree(
     if _id_pool is None:
         _id_pool, _leading_comments = {}, {}
         _collect_comments(tree, _id_pool, _leading_comments)
+    assert _leading_comments is not None
     _update_tree(tree, _schema_data(value) if isinstance(value, BaseModel) else value, _id_pool, _leading_comments)
 
 
@@ -207,9 +208,9 @@ def _sequence_item(item: Any, index: int, tree: CommentedSeq, ids: dict[str, Com
 
 
 def _match_sequence_item(raw: Any, raw_id: Any, index: int, tree: CommentedSeq, ids: dict[str, CommentedMap]) -> Any:
-    existing = ids.get(raw_id) if isinstance(raw_id, str) else None
+    existing: CommentedMap | CommentedSeq | None = ids.get(raw_id) if isinstance(raw_id, str) else None
     if existing is None and raw_id is None and index < len(tree):
-        candidate = tree[index]
+        candidate: Any = tree[index]
         if isinstance(candidate, (CommentedMap, CommentedSeq)) and isinstance(raw, (dict, list, tuple)):
             existing = candidate
     if isinstance(existing, (CommentedMap, CommentedSeq)) and isinstance(raw, (dict, list, tuple)):

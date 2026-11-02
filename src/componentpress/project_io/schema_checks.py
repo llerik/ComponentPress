@@ -2,8 +2,10 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
+from componentpress.domain.project import ProjectDefinition
 from componentpress.domain.schema import SCHEMA_VERSION
 
 from .files import file_hash
@@ -12,7 +14,7 @@ from .yaml_codec import _load, parse_project
 from .yaml_codec import parse_component
 
 
-def check_schema(path: Path) -> dict:
+def check_schema(path: Path) -> dict[str, Any]:
     try:
         tree = _load(path.read_text(encoding="utf-8"), path)
     except UnicodeDecodeError as exc:
@@ -23,7 +25,9 @@ def check_schema(path: Path) -> dict:
     return tree
 
 
-def _check_component(path: Path, variables, expected_id: str | None = None) -> None:
+def _check_component(
+    path: Path, variables: dict[str, str], expected_id: str | None = None,
+) -> None:
     try:
         check_schema(path)
         document, _ = parse_component(path.read_text(encoding="utf-8"), path, variables)
@@ -33,7 +37,9 @@ def _check_component(path: Path, variables, expected_id: str | None = None) -> N
         raise ProjectError(Diagnostic("COMPONENT_ID_MISMATCH", "ID в реестре не совпадает с документом", path, "id"))
 
 
-def _preflight_migration_backup(backup: Path, files: dict, current_model) -> None:
+def _preflight_migration_backup(
+    backup: Path, files: dict[str, object], current_model: ProjectDefinition,
+) -> None:
     project_file = backup / PROJECT_MANIFEST
     backup_model = current_model
     if project_file.is_file() and PROJECT_MANIFEST in files:
@@ -48,7 +54,7 @@ def _preflight_migration_backup(backup: Path, files: dict, current_model) -> Non
 
 
 def _membership_recovery_backup(root: Path, relative: str, manifest_hash: str,
-                                expected_id: str, variables) -> Path | None:
+                                expected_id: str, variables: dict[str, str]) -> Path | None:
     journal = root / ".componentpress" / "transactions" / "component-membership.json"
     try:
         record = json.loads(journal.read_text(encoding="utf-8"))
@@ -67,17 +73,23 @@ def _membership_recovery_backup(root: Path, relative: str, manifest_hash: str,
     return backup
 
 
-def _preflight_components(root: Path, model, manifest_hash: str) -> None:
+def _preflight_components(root: Path, model: ProjectDefinition, manifest_hash: str) -> None:
     for entry in model.components:
         candidate = resolve_project_path(root, entry.path)
         if not candidate.is_file():
-            candidate = _membership_recovery_backup(
+            backup = _membership_recovery_backup(
                 root, entry.path, manifest_hash, entry.id, model.variables,
             )
-        if candidate is None or not candidate.is_file():
+            if backup is None:
+                raise ProjectError(Diagnostic(
+                    "COMPONENT_FILE_MISSING", "файл зарегистрированного компонента не найден",
+                    candidate,
+                ))
+            candidate = backup
+        if not candidate.is_file():
             raise ProjectError(Diagnostic(
                 "COMPONENT_FILE_MISSING", "файл зарегистрированного компонента не найден",
-                resolve_project_path(root, entry.path),
+                candidate,
             ))
         _check_component(candidate, model.variables, entry.id)
 
@@ -106,7 +118,7 @@ def _preflight_unregistered_component(path: Path) -> None:
             raise
 
 
-def _preflight_membership_journal(root: Path, model) -> None:
+def _preflight_membership_journal(root: Path, model: ProjectDefinition) -> None:
     journal = root / ".componentpress" / "transactions" / "component-membership.json"
     if not journal.is_file():
         return
@@ -127,7 +139,9 @@ def _preflight_membership_journal(root: Path, model) -> None:
         _check_membership_backup_id(backup, model.variables, entry.id if entry else None)
 
 
-def _check_membership_backup_id(backup: Path, variables, expected_id: str | None) -> None:
+def _check_membership_backup_id(
+    backup: Path, variables: dict[str, str], expected_id: str | None,
+) -> None:
     document, _ = parse_component(backup.read_text(encoding="utf-8"), backup, variables)
     if expected_id is None or document.id != expected_id:
         raise ProjectError(Diagnostic(
@@ -136,7 +150,7 @@ def _check_membership_backup_id(backup: Path, variables, expected_id: str | None
         ))
 
 
-def _preflight_migration_journal(root: Path, model) -> None:
+def _preflight_migration_journal(root: Path, model: ProjectDefinition) -> None:
     journal = root / ".componentpress" / "migrations" / "v1-to-v2-active.json"
     if not journal.is_file():
         return

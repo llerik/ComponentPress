@@ -1,7 +1,8 @@
 """Registry of version-specific project data conversions."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
+from pathlib import Path
 
 from . import v8_to_v9, v9_to_v10
 
@@ -11,8 +12,8 @@ class SchemaMigration:
     id: str
     source_version: int
     target_version: int
-    prepare: Callable
-    validate_staged: Callable
+    prepare: Callable[[Path], tuple[list[tuple[str, bytes]], str]]
+    validate_staged: Callable[[Path, list[dict], str | None], None]
 
 
 MIGRATIONS = tuple(

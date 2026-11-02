@@ -5,7 +5,6 @@ from pathlib import Path
 from ruamel.yaml.comments import CommentedMap
 
 from componentpress.domain.component import ComponentDefinition
-from componentpress.domain.diagnostics import ProjectError
 from componentpress.domain.project import ProjectDefinition
 from .yaml_read import _load
 from .yaml_validation import (

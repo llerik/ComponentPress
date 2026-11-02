@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import uuid
 import zipfile
+from typing import Any
 
 from componentpress.diagnostics.logging import log_event
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
@@ -17,14 +18,14 @@ from componentpress.project_io.yaml_codec import parse_project
 from componentpress.versioning.repository import _verify_archive
 
 
-def _log(event: str, **context) -> None:
+def _log(event: str, **context: Any) -> None:
     try:
         log_event(event, **context)
     except Exception:
         pass
 
 
-def _log_phase(event: str, phase: str, status: str, operation_id: str, code=None) -> None:
+def _log_phase(event: str, phase: str, status: str, operation_id: str, code: str | None = None) -> None:
     context = {"operation": "archive", "phase": phase, "status": status, "operation_id": operation_id}
     if code is not None:
         context["code"] = code
@@ -108,10 +109,13 @@ def _recover_owned_operation(root: Path, project_id: str, operation: Path) -> Di
     return _recover_publication(root, project_id, operation, record)
 
 
-def _read_json(path: Path) -> dict:
+def _read_json(path: Path) -> dict[str, Any]:
     if path.is_symlink():
         raise ValueError("служебный маркер является символической ссылкой")
-    return json.loads(path.read_text(encoding="utf-8"))
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("служебный маркер должен быть объектом")
+    return value
 
 
 def _owner_matches(owner: dict, operation_id: str, project_id: str) -> bool:

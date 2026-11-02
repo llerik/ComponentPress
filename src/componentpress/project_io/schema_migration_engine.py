@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 from uuid import uuid4
+from typing import Any
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.domain.schema import SCHEMA_VERSION
@@ -42,7 +43,7 @@ def migrate_schema_on_open(root: Path) -> None:
             _start(root, migration)
 
 
-def _migration_path(version: int, root: Path):
+def _migration_path(version: int, root: Path) -> tuple:
     plan = []
     while version < SCHEMA_VERSION:
         migration = MIGRATIONS_BY_SOURCE.get(version)
@@ -65,7 +66,7 @@ def _project_version(root: Path) -> int:
     return value
 
 
-def _start(root: Path, migration) -> None:
+def _start(root: Path, migration: Any) -> None:
     targets, project_id = migration.prepare(root)
     operation = uuid4().hex
     entries = _stage_targets(root, operation, targets)
@@ -77,7 +78,7 @@ def _start(root: Path, migration) -> None:
     _resume(root)
 
 
-def _stage_targets(root: Path, operation: str, targets: list[tuple[str, bytes]]) -> list[dict]:
+def _stage_targets(root: Path, operation: str, targets: list[tuple[str, bytes]]) -> list[dict[str, Any]]:
     stage_root = root / _ROOT / operation
     stage_root.mkdir(parents=True, exist_ok=False)
     ordered = [item for item in targets if item[0] != PROJECT_MANIFEST]
@@ -95,7 +96,8 @@ def _stage_targets(root: Path, operation: str, targets: list[tuple[str, bytes]])
 def _resume(root: Path) -> None:
     journal = root / _JOURNAL
     record = _read_journal(journal)
-    migration = MIGRATIONS_BY_ID.get(record.get("migration"))
+    migration_id = record.get("migration")
+    migration = MIGRATIONS_BY_ID.get(migration_id) if isinstance(migration_id, str) else None
     if migration is None:
         raise _error("SCHEMA_MIGRATION_JOURNAL", "тип миграции не зарегистрирован", journal)
     _validate_record(root, record, migration)
@@ -103,7 +105,7 @@ def _resume(root: Path) -> None:
     _finish(root, journal, record["operation"])
 
 
-def _validate_record(root: Path, record: dict, migration) -> None:
+def _validate_record(root: Path, record: dict[str, Any], migration: Any) -> None:
     files = record.get("files")
     operation = record.get("operation")
     if (record.get("format") != 1 or not isinstance(operation, str) or not operation.isalnum()
@@ -115,7 +117,7 @@ def _validate_record(root: Path, record: dict, migration) -> None:
     migration.validate_staged(root, files, record.get("project_id"))
 
 
-def _validate_stage_files(root: Path, operation: str, files: list[dict]) -> None:
+def _validate_stage_files(root: Path, operation: str, files: list[dict[str, Any]]) -> None:
     stage_root = (root / _ROOT / operation).resolve()
     targets = set()
     for entry in files:
@@ -127,7 +129,7 @@ def _validate_stage_files(root: Path, operation: str, files: list[dict]) -> None
         _check_entry_hashes(target, staged, entry)
 
 
-def _check_entry_hashes(target: Path, staged: Path, entry: dict) -> None:
+def _check_entry_hashes(target: Path, staged: Path, entry: dict[str, Any]) -> None:
     try:
         staged_hash = _hash(staged.read_bytes())
         target_hash = _hash(target.read_bytes())
@@ -137,7 +139,7 @@ def _check_entry_hashes(target: Path, staged: Path, entry: dict) -> None:
         raise _error("SCHEMA_MIGRATION_CONFLICT", "файл изменён во время миграции", target)
 
 
-def _apply_entries(root: Path, files: list[dict]) -> None:
+def _apply_entries(root: Path, files: list[dict[str, Any]]) -> None:
     for entry in files:
         target = resolve_project_path(root, entry["target"])
         if _hash(target.read_bytes()) == entry["old"]:
@@ -150,7 +152,7 @@ def _finish(root: Path, journal: Path, operation: str) -> None:
     shutil.rmtree(resolve_project_path(root, (_ROOT / operation).as_posix()))
 
 
-def _read_journal(path: Path) -> dict:
+def _read_journal(path: Path) -> dict[str, Any]:
     try:
         record = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(record, dict):

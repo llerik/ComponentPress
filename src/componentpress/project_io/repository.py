@@ -1,19 +1,21 @@
 """Project creation, strict opening and comment-preserving saves."""
 
 from contextlib import contextmanager
+from collections.abc import Iterator
 from pathlib import Path
 import hashlib
 import json
 from types import MappingProxyType
 import re
 import unicodedata
+from typing import Any
 
 from componentpress.application.contracts import DocumentSnapshot, ProjectSnapshot, RemovedComponent
 from componentpress.domain.component import ComponentDefinition
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.domain.html_resources import html_image_sources
 from componentpress.domain.nodes import GroupNode, HtmlNode, ImageNode, Node
-from componentpress.domain.project import ProjectDefinition
+from componentpress.domain.project import ComponentRef, ProjectDefinition
 from componentpress.domain.schema import SCHEMA_VERSION
 from componentpress.bindings.grammar import parse_references
 from componentpress.platforms.services import ProjectWriteLock
@@ -23,7 +25,7 @@ from .transactions import change_component_membership, recover, recover_add_comp
 from .migrations import migrate_v1_to_v2, migration_required, recover_migration, recovery_required
 from .schema_checks import preflight_project_schemas
 from .schema_migration_engine import migrate_schema_on_open
-from .yaml_codec import _load, dump_yaml, parse_component, parse_project, update_tree
+from .yaml_codec import dump_yaml, parse_component, parse_project, update_tree
 
 
 def _read_text(path: Path) -> tuple[str, str]:
@@ -38,7 +40,10 @@ def _read_text(path: Path) -> tuple[str, str]:
 
 def _journal_uses_backup(journal: Path, backup_path: str) -> bool:
     try:
-        return json.loads(journal.read_text(encoding="utf-8")).get("backup") == backup_path
+        record = json.loads(journal.read_text(encoding="utf-8"))
+        if not isinstance(record, dict):
+            return True
+        return record.get("backup") == backup_path
     except (OSError, ValueError, AttributeError):
         return True
 
@@ -87,14 +92,14 @@ def _assert_file_hash(path: Path, expected: str, message: str) -> None:
         raise ProjectError(Diagnostic("FILE_CHANGED_EXTERNALLY", message, path))
 
 
-def _editor_project(root: Path):
+def _editor_project(root: Path) -> tuple[Path, str, str, ProjectDefinition]:
     check_case_collisions(root)
     path = project_manifest_path(root)
     text, digest = _read_text(path)
     model, _ = parse_project(text, path)
     if migration_required(root):
         raise ProjectError(Diagnostic("MIGRATION_REQUIRED", "проект формата 1; подтвердите миграцию в формат 2", path, "schema_version"))
-    paths = (model.data_source.path,) if model.data_source else ()
+    paths: tuple[str, ...] = (model.data_source.path,) if model.data_source else ()
     paths += (*model.images, *(icon.path for icon in model.icons.values()))
     for relative in paths:
         check_exact_case(root, relative)
@@ -102,7 +107,7 @@ def _editor_project(root: Path):
     return path, text, digest, model
 
 
-def _editor_component_path(root: Path, ref, project_path: Path, seen: set[str]) -> Path:
+def _editor_component_path(root: Path, ref: ComponentRef, project_path: Path, seen: set[str]) -> Path:
     if not ref.path.startswith("components/") or not ref.path.endswith(".yaml"):
         raise ProjectError(Diagnostic("COMPONENT_PATH", "документ должен находиться в components/ и иметь .yaml", project_path, f"components.{ref.id}.path"))
     if ref.path.casefold() in seen:
@@ -115,6 +120,7 @@ def _editor_component_path(root: Path, ref, project_path: Path, seen: set[str]) 
 def _editor_node_diagnostics(root: Path, path: Path, nodes: tuple[Node, ...]) -> list[Diagnostic]:
     diagnostics = []
     for node in nodes:
+        candidates: tuple[str, ...]
         candidates = (node.source,) if isinstance(node, ImageNode) and node.source_mode == "manual" else ()
         if isinstance(node, HtmlNode) and node.content_mode == "manual":
             candidates = html_image_sources(node.html)
@@ -132,7 +138,10 @@ def _editor_node_diagnostics(root: Path, path: Path, nodes: tuple[Node, ...]) ->
     return diagnostics
 
 
-def _editor_component(root: Path, project_path: Path, ref, project_model, seen: set[str]) -> DocumentSnapshot:
+def _editor_component(
+    root: Path, project_path: Path, ref: ComponentRef, project_model: ProjectDefinition,
+    seen: set[str],
+) -> DocumentSnapshot:
     path = _editor_component_path(root, ref, project_path, seen)
     text, digest = _read_text(path)
     try:
@@ -156,7 +165,7 @@ def _recover_registration_before_open(root: Path) -> None:
 
 
 @contextmanager
-def _registration_write_lock(root: Path):
+def _registration_write_lock(root: Path) -> Iterator[None]:
     with ProjectWriteLock(root):
         if _pending_recovery(root):
             if _other_recovery_pending(root):
@@ -166,11 +175,11 @@ def _registration_write_lock(root: Path):
         yield
 
 
-def _strict_project_model(root: Path, project_path: Path):
+def _strict_project_model(root: Path, project_path: Path) -> tuple[str, str, ProjectDefinition]:
     check_case_collisions(root)
     text, digest = _read_text(project_path)
     model, _ = parse_project(text, project_path)
-    paths = (model.data_source.path,) if model.data_source else ()
+    paths: tuple[str, ...] = (model.data_source.path,) if model.data_source else ()
     paths += (*model.images, *(icon.path for icon in model.icons.values()))
     for relative in paths:
         check_exact_case(root, relative)
@@ -180,6 +189,7 @@ def _strict_project_model(root: Path, project_path: Path):
 
 def _check_strict_node_paths(root: Path, path: Path, nodes: tuple[Node, ...]) -> None:
     for node in nodes:
+        candidates: tuple[str, ...]
         if isinstance(node, ImageNode) and node.source_mode == "manual":
             candidates = (node.source,)
         elif isinstance(node, HtmlNode) and node.content_mode == "manual":
@@ -197,7 +207,10 @@ def _check_strict_node_paths(root: Path, path: Path, nodes: tuple[Node, ...]) ->
             resolve_project_path(root, relative)
 
 
-def _strict_component(root: Path, project_path: Path, project_model, ref, seen: set[str]):
+def _strict_component(
+    root: Path, project_path: Path, project_model: ProjectDefinition,
+    ref: ComponentRef, seen: set[str],
+) -> tuple[str, DocumentSnapshot]:
     if not ref.path.startswith("components/") or not ref.path.endswith(".yaml"):
         raise ProjectError(Diagnostic("COMPONENT_PATH", "документ должен находиться в components/ и иметь .yaml", project_path, f"components.{ref.id}.path"))
     key = ref.path.casefold()
@@ -281,7 +294,7 @@ def _create_project_directories(root: Path, name: str) -> Path:
     return root
 
 
-def _new_component_text(component_id: str, name: str, values: dict) -> str:
+def _new_component_text(component_id: str, name: str, values: dict[str, Any]) -> str:
     from componentpress.domain.component import ComponentDefinition, DataBinding, SizeMM
     from io import StringIO
     from ruamel.yaml import YAML
@@ -296,7 +309,9 @@ def _new_component_text(component_id: str, name: str, values: dict) -> str:
     return stream.getvalue()
 
 
-def _prepare_removal(snapshot: ProjectSnapshot, component_id: str):
+def _prepare_removal(
+    snapshot: ProjectSnapshot, component_id: str,
+) -> tuple[ComponentRef, DocumentSnapshot, str, str, ProjectDefinition, int]:
     reference = next((item for item in snapshot.model.components if item.id == component_id), None)
     document = snapshot.documents.get(component_id)
     if reference is None or document is None:
@@ -313,7 +328,7 @@ def _prepare_removal(snapshot: ProjectSnapshot, component_id: str):
 
 
 def _prepare_restoration(snapshot: ProjectSnapshot, component_id: str, reference_path: str,
-                         backup_path: str, component_hash: str, position: int):
+                         backup_path: str, component_hash: str, position: int) -> tuple[str, ProjectDefinition, str, ComponentDefinition]:
     from ruamel.yaml.comments import CommentedMap
 
     backup = resolve_project_path(snapshot.root, backup_path)
@@ -345,7 +360,9 @@ def _publish_membership_change(snapshot: ProjectSnapshot, operation: str, refere
         )
 
 
-def _membership_snapshot(root: Path, text: str, model, documents) -> ProjectSnapshot:
+def _membership_snapshot(
+    root: Path, text: str, model: ProjectDefinition, documents: dict[str, DocumentSnapshot],
+) -> ProjectSnapshot:
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     return ProjectSnapshot(root, text, digest, model, MappingProxyType(documents))
 

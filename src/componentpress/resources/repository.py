@@ -1,11 +1,11 @@
-from dataclasses import dataclass
 import hashlib
 import os
 from pathlib import Path, PurePosixPath
-from uuid import uuid4
+from collections.abc import Callable
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
-from componentpress.project_io.files import atomic_create, atomic_write, file_hash
+from componentpress.application.ports import Cancellation
+from componentpress.project_io.files import atomic_create, file_hash
 from componentpress.project_io.paths import check_exact_case, resolve_project_path, validate_relative_path
 
 
@@ -93,7 +93,7 @@ class ResourceRepository:
             raise ProjectError(Diagnostic("RESOURCE_FOLDER_UNSUPPORTED", "изображения хранятся непосредственно в assets/images", source))
         return root, source, images_root
 
-    def _folder_entries(self, source: Path, target_root: Path, cancellation):
+    def _folder_entries(self, source: Path, target_root: Path, cancellation: Cancellation | None) -> tuple[list[tuple[Path, str, str, int]], list[str]]:
         existing = {path.name.casefold(): path for path in target_root.iterdir()} if target_root.is_dir() else {}
         entries, result_paths, collisions = [], [], set()
         for current_name, directories, files in os.walk(source, topdown=True, followlinks=False):
@@ -109,8 +109,8 @@ class ResourceRepository:
                 if folded in collisions:
                     raise ProjectError(Diagnostic("FILE_EXISTS", f"совпадающее имя ресурса: {entry[1].rsplit('/', 1)[-1]}", target_root / entry[1].rsplit('/', 1)[-1]))
                 collisions.add(folded)
-                if entry is not None:
-                    entries.append(entry)
+                if entry[0] is not None:
+                    entries.append((entry[0], *entry[1:]))
                 result_paths.append(entry[1])
         return entries, result_paths
 
@@ -118,7 +118,9 @@ class ResourceRepository:
     def _is_import_image(item: Path) -> bool:
         return not item.is_symlink() and not item.is_junction() and item.suffix.lower() in {".png", ".jpg", ".jpeg"}
 
-    def _folder_entry(self, source: Path, item: Path, existing: dict):
+    def _folder_entry(
+        self, source: Path, item: Path, existing: dict[str, Path],
+    ) -> tuple[tuple[Path | None, str, str, int], str]:
         relative = item.relative_to(source)
         flattened = "_".join((*relative.parts[:-1], relative.name))
         target = f"assets/images/{flattened}"
@@ -129,7 +131,9 @@ class ResourceRepository:
         self._check_folder_collision(flattened, item, existing, digest)
         return (item, target, digest, len(data)) if flattened.casefold() not in existing else (None, target, digest, len(data)), flattened.casefold()
 
-    def _check_folder_collision(self, flattened: str, item: Path, existing: dict, digest: str) -> None:
+    def _check_folder_collision(
+        self, flattened: str, item: Path, existing: dict[str, Path], digest: str,
+    ) -> None:
         prior = existing.get(flattened.casefold())
         if prior is None:
             return
@@ -137,7 +141,10 @@ class ResourceRepository:
         if not same or file_hash(prior) != digest:
             raise ProjectError(Diagnostic("FILE_EXISTS", f"изображение с таким именем уже существует: {flattened}", prior))
 
-    def _verify_folder_entries(self, root: Path, entries, cancellation) -> None:
+    def _verify_folder_entries(
+        self, root: Path, entries: list[tuple[Path, str, str, int]],
+        cancellation: Cancellation | None,
+    ) -> None:
         if cancellation is not None:
             cancellation.check()
         for item, target, digest, _size in entries:
@@ -152,13 +159,18 @@ class ResourceRepository:
         return target_path.exists() or (target_path.parent.exists() and any(
             sibling.name.casefold() == target_path.name.casefold() for sibling in target_path.parent.iterdir()))
 
-    def import_image_folder(self, root: Path, source: Path, folder: str = "", *, cancellation=None, on_progress=None) -> tuple[str, ...]:
+    def import_image_folder(
+        self, root: Path, source: Path, folder: str = "", *,
+        cancellation: Cancellation | None = None,
+        on_progress: Callable[[int, int], None] | None = None,
+    ) -> tuple[str, ...]:
         from componentpress.project_io.resource_transactions import publish_resources
         root, source, images_root = self._folder_source(root, source, folder)
         entries, result_paths = self._folder_entries(source, images_root, cancellation)
         if not result_paths:
             return ()
-        verify = lambda: self._verify_folder_entries(root, entries, cancellation)
+        def verify() -> None:
+            self._verify_folder_entries(root, entries, cancellation)
         if entries:
             publish_resources(root, entries, verify=verify, cancellation=cancellation, on_progress=on_progress)
         return tuple(result_paths)

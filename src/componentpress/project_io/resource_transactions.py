@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from collections.abc import Callable
+from typing import Any
+
+from componentpress.application.ports import Cancellation, ImportProgress
 from uuid import uuid4
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
@@ -15,7 +19,7 @@ def _journal_directory(root: Path) -> Path:
     return root / ".componentpress" / "transactions" / "resource-imports"
 
 
-def _rollback(root: Path, record: dict) -> None:
+def _rollback(root: Path, record: dict[str, Any]) -> None:
     staging = resolve_project_path(root, record["staging"])
     for index, item in enumerate(record["files"]):
         target = resolve_project_path(root, item["target"])
@@ -58,18 +62,18 @@ def recover_resource_imports(root: Path) -> None:
             raise ProjectError(Diagnostic("RESOURCE_TRANSACTION_CONFLICT", f"не удалось восстановить импорт изображений: {exc}", journal)) from exc
 
 
-def publish_resources(root: Path, entries, *, verify, cancellation=None, on_progress=None) -> None:
+def publish_resources(root: Path, entries: list[tuple[Path, str, str, int]], *, verify: Callable[[], None], cancellation: Cancellation | None = None, on_progress: ImportProgress | None = None) -> None:
     root = root.resolve()
     transaction_id = uuid4().hex
     staging_relative = f".componentpress/resource-imports/{transaction_id}"
     staging = resolve_project_path(root, staging_relative)
     journal_directory = _journal_directory(root)
     journal = journal_directory / f"{transaction_id}.json"
-    files = [
+    files: list[dict[str, Any]] = [
         {"target": target, "name": f"{index:08d}.image", "sha256": digest, "size": size}
         for index, (_source, target, digest, size) in enumerate(entries)
     ]
-    record = {"staging": staging_relative, "files": files, "published": [], "moving": None}
+    record: dict[str, Any] = {"staging": staging_relative, "files": files, "published": [], "moving": None}
     journal_directory.mkdir(parents=True, exist_ok=True)
     atomic_create(journal, (json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
     try:

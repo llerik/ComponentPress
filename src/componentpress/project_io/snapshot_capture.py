@@ -3,11 +3,22 @@
 from __future__ import annotations
 
 import hashlib
+from typing import BinaryIO, Protocol
 import os
 from pathlib import Path
 from uuid import uuid4
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
+
+
+class HashWriter(Protocol):
+    def update(self, data: bytes, /) -> None: ...
+
+
+class FlushableWriter(Protocol):
+    def write(self, data: bytes, /) -> int: ...
+    def flush(self) -> None: ...
+    def fileno(self) -> int: ...
 
 
 def read_stable(path: Path) -> tuple[bytes, str]:
@@ -24,7 +35,7 @@ def read_stable(path: Path) -> tuple[bytes, str]:
     return data, hashlib.sha256(data).hexdigest()
 
 
-def _copy_chunks(source, target, digest) -> int:
+def _copy_chunks(source: BinaryIO, target: FlushableWriter, digest: HashWriter) -> int:
     size = 0
     for block in iter(lambda: source.read(1024 * 1024), b""):
         target.write(block)

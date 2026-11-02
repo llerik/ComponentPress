@@ -241,6 +241,19 @@ def test_image_folder_import_flattens_names_and_rolls_back_on_collision(tmp_path
     assert not list((root / ".componentpress" / "resource-imports").glob("*/journal.json"))
 
 
+def test_importing_identical_image_folder_twice_is_idempotent(tmp_path):
+    root = tmp_path / "project"
+    (root / "assets" / "images").mkdir(parents=True)
+    source = tmp_path / "source"
+    _png(source / "card.png")
+    repository = ResourceRepository()
+
+    expected = ("assets/images/card.png",)
+    assert repository.import_image_folder(root, source) == expected
+    assert repository.import_image_folder(root, source) == expected
+    assert (root / expected[0]).read_bytes() == (source / "card.png").read_bytes()
+
+
 def test_image_folder_import_rolls_back_a_partial_publish(tmp_path, monkeypatch):
     from componentpress.project_io import files
 

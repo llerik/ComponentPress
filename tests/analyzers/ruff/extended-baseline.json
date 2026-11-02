@@ -202,12 +202,12 @@
     "tests/test_yaml_roundtrip.py"
   ],
   "counts_by_root": {
-    "src/componentpress": 77,
-    "tests": 32,
+    "src/componentpress": 58,
+    "tests": 27,
     "packaging": 0,
     "examples": 16
   },
-  "diagnostic_count": 125,
+  "diagnostic_count": 101,
   "command": "ruff check --isolated --target-version py314 --select E4,E7,E9,F --ignore-noqa --no-respect-gitignore --no-force-exclude --no-cache --output-format json <all source files>",
   "version": "0.16.8",
   "config_sha256": "077ca08f6adbaa07f158666a7a84ff97c0baf9176657e9f89a3ee422c77f28e6",
@@ -368,7 +368,7 @@
       "scope": "",
       "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='DataSource'), alias(name='ProjectDefinition')], level=0)",
       "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 22
+      "line": 23
     },
     {
       "rule": "F401",
@@ -392,7 +392,7 @@
       "scope": "ProjectService.update_project_settings",
       "context": "Import(names=[alias(name='hashlib')])",
       "message": "`hashlib` imported but unused",
-      "line": 341
+      "line": 339
     },
     {
       "rule": "F401",
@@ -801,78 +801,6 @@
       "context": "Assign(targets=[Name(id='translate', ctx=Store())], value=Lambda(args=arguments(args=[arg(arg='key')], kwarg=arg(arg='params')), body=Call(func=Name(id='tr', ctx=Load()), args=[Name(id='key', ctx=Load())], keywords=[keyword(arg='locale', value=Name(id='selected', ctx=Load())), keyword(value=Name(id='params', ctx=Load()))])))",
       "message": "Do not assign a `lambda` expression, use a `def`",
       "line": 58
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/project_io/archive_snapshots.py",
-      "scope": "",
-      "context": "ImportFrom(module='paths', names=[alias(name='PROJECT_MANIFEST'), alias(name='project_manifest_path')], level=1)",
-      "message": "`.paths.PROJECT_MANIFEST` imported but unused",
-      "line": 15
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/project_io/repository.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.project', names=[alias(name='ProjectDefinition')], level=0)",
-      "message": "`componentpress.domain.project.ProjectDefinition` imported but unused",
-      "line": 16
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/project_io/repository.py",
-      "scope": "",
-      "context": "ImportFrom(module='yaml_codec', names=[alias(name='_load'), alias(name='dump_yaml'), alias(name='parse_component'), alias(name='parse_project'), alias(name='update_tree')], level=1)",
-      "message": "`.yaml_codec._load` imported but unused",
-      "line": 26
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/project_io/yaml_codec.py",
-      "scope": "",
-      "context": "ImportFrom(module='yaml_read', names=[alias(name='_load')], level=1)",
-      "message": "`.yaml_read._load` imported but unused",
-      "line": 5
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/project_io/yaml_parser.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.diagnostics', names=[alias(name='ProjectError')], level=0)",
-      "message": "`componentpress.domain.diagnostics.ProjectError` imported but unused",
-      "line": 8
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/resources/repository.py",
-      "scope": "",
-      "context": "ImportFrom(module='dataclasses', names=[alias(name='dataclass')], level=0)",
-      "message": "`dataclasses.dataclass` imported but unused",
-      "line": 1
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/resources/repository.py",
-      "scope": "",
-      "context": "ImportFrom(module='uuid', names=[alias(name='uuid4')], level=0)",
-      "message": "`uuid.uuid4` imported but unused",
-      "line": 5
-    },
-    {
-      "rule": "F401",
-      "path": "src/componentpress/resources/repository.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.project_io.files', names=[alias(name='atomic_create'), alias(name='atomic_write'), alias(name='file_hash')], level=0)",
-      "message": "`componentpress.project_io.files.atomic_write` imported but unused",
-      "line": 8
-    },
-    {
-      "rule": "E731",
-      "path": "src/componentpress/resources/repository.py",
-      "scope": "ResourceRepository.import_image_folder",
-      "context": "Assign(targets=[Name(id='verify', ctx=Store())], value=Lambda(args=arguments(), body=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='_verify_folder_entries', ctx=Load()), args=[Name(id='root', ctx=Load()), Name(id='entries', ctx=Load()), Name(id='cancellation', ctx=Load())])))",
-      "message": "Do not assign a `lambda` expression, use a `def`",
-      "line": 161
     },
     {
       "rule": "F401",

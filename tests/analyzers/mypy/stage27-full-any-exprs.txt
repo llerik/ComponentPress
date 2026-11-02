@@ -88,26 +88,26 @@
                          componentpress.platforms.services       0       62    100.00%
               componentpress.platforms.windows_association      14       92     84.78%
                         componentpress.preview_coordinator       0      236    100.00%
-               componentpress.project_io.archive_snapshots      27      651     95.85%
+               componentpress.project_io.archive_snapshots       3      651     99.54%
                            componentpress.project_io.files       0      189    100.00%
                       componentpress.project_io.migrations       9      212     95.75%
                            componentpress.project_io.paths       0      306    100.00%
-                      componentpress.project_io.repository     155     2143     92.77%
-           componentpress.project_io.resource_transactions      85      377     77.45%
-                   componentpress.project_io.schema_checks     113      518     78.19%
-         componentpress.project_io.schema_migration_engine      53      592     91.05%
+                      componentpress.project_io.repository      18     2152     99.16%
+           componentpress.project_io.resource_transactions      35      377     90.72%
+                   componentpress.project_io.schema_checks      59      520     88.65%
+         componentpress.project_io.schema_migration_engine      42      598     92.98%
       componentpress.project_io.schema_migrations.registry       5       57     91.23%
 componentpress.project_io.schema_migrations.schema9_compat       5      109     95.41%
-      componentpress.project_io.schema_migrations.v8_to_v9      19      339     94.40%
+      componentpress.project_io.schema_migrations.v8_to_v9      19      341     94.43%
      componentpress.project_io.schema_migrations.v9_to_v10      21      273     92.31%
     componentpress.project_io.schema_migrations.validation       4      129     96.90%
-                componentpress.project_io.snapshot_capture      22      225     90.22%
+                componentpress.project_io.snapshot_capture       0      235    100.00%
                     componentpress.project_io.transactions      55      707     92.22%
                 componentpress.project_io.validation_state       0       96    100.00%
                       componentpress.project_io.yaml_codec       0        1    100.00%
                      componentpress.project_io.yaml_parser       4       82     95.12%
                        componentpress.project_io.yaml_read      39      193     79.79%
-                       componentpress.project_io.yaml_tree     200      954     79.04%
+                       componentpress.project_io.yaml_tree     200      956     79.08%
                  componentpress.project_io.yaml_validation      36     1005     96.42%
                                   componentpress.rendering       1       22     95.45%
                          componentpress.rendering.exporter       1      538     99.81%
@@ -119,11 +119,11 @@ componentpress.project_io.schema_migrations.schema9_compat       5      109     
                         componentpress.rendering.resources       0      278    100.00%
                    componentpress.rendering.snapshot_fonts       0      410    100.00%
                componentpress.rendering.snapshot_resources       0      170    100.00%
-                       componentpress.resources.repository      71      833     91.48%
+                       componentpress.resources.repository       0      837    100.00%
                            componentpress.user_preferences      16      167     90.42%
                                     componentpress.version       0        1    100.00%
-                        componentpress.versioning.recovery      14      423     96.69%
-                      componentpress.versioning.repository     172      883     80.52%
+                        componentpress.versioning.recovery      13      432     96.99%
+                      componentpress.versioning.repository      47      885     94.69%
                                                   conftest       0       48    100.00%
                                          core_import_probe      57      393     85.50%
                                             create_fixture       1      321     99.69%
@@ -188,4 +188,4 @@ componentpress.project_io.schema_migrations.schema9_compat       5      109     
                                        test_yaml_roundtrip       0      333    100.00%
                                              windows_entry       0       32    100.00%
 --------------------------------------------------------------------------------------
-                                                     Total   10742   107294     89.99%
+                                                     Total   10247   107340     90.45%

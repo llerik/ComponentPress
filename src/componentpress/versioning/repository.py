@@ -15,8 +15,10 @@ import uuid
 import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any, IO, cast
 
 from componentpress.application.contracts import ArchiveExportResult, ProjectSnapshot
+from componentpress.application.ports import ArchiveProgress, Cancellation
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.project_io.archive_snapshots import snapshot_sources, verify_source_inventory, _is_reparse
 from componentpress.project_io.archive_snapshots import EXCLUDED_ROOTS
@@ -37,21 +39,21 @@ FORMAT_VERSION = 1
 _HEX = re.compile(r"[0-9a-f]{64}")
 
 
-def _safe_log(event: str, **context) -> None:
+def _safe_log(event: str, **context: Any) -> None:
     try:
         log_event(event, **context)
     except Exception:
         pass
 
 
-def _safe_exception(event: str, error: BaseException, **context) -> None:
+def _safe_exception(event: str, error: BaseException, **context: Any) -> None:
     try:
         log_exception(event, error, **context)
     except Exception:
         pass
 
 
-def _log_phase(event: str, phase: str, status: str, operation_id: str, code=None) -> None:
+def _log_phase(event: str, phase: str, status: str, operation_id: str, code: str | None = None) -> None:
     context = {"operation": "archive", "phase": phase, "status": status, "operation_id": operation_id}
     if code is not None:
         context["code"] = code
@@ -64,7 +66,7 @@ def _recover_pending_registration(root: Path) -> None:
     recover_add_component(root)
 
 
-def _digest(stream, cancellation=None) -> tuple[str, int]:
+def _digest(stream: IO[bytes], cancellation: Cancellation | None = None) -> tuple[str, int]:
     hasher = hashlib.sha256()
     size = 0
     while block := stream.read(1024 * 1024):
@@ -82,8 +84,8 @@ class _Export:
     root: Path
     operation_id: str
     replace: bool
-    cancellation: object
-    on_progress: object
+    cancellation: Cancellation | None
+    on_progress: ArchiveProgress | None
     diagnostic_formatter: Callable[[Diagnostic], str]
     project_version: str
     operation_root: Path
@@ -91,8 +93,8 @@ class _Export:
     project_path: Path
     temporary: Path | None = None
     published: bool = False
-    files: dict | None = None
-    directories: list | None = None
+    files: dict[str, dict[str, Any]] | None = None
+    directories: list[str] | None = None
 
 
 def _read_manifest(archive: zipfile.ZipFile) -> tuple[dict, list[zipfile.ZipInfo]]:
@@ -129,7 +131,7 @@ def _register_spelling(relative: str, spellings: dict[str, str]) -> None:
         spellings[key] = spelling
 
 
-def _register_explicit(relative, is_file, entry, explicit) -> None:
+def _register_explicit(relative: str, is_file: bool, entry: Any, explicit: dict[str, bool]) -> None:
     if is_file and (
         not isinstance(entry, dict) or type(entry.get("size")) is not int or entry["size"] < 0
         or not isinstance(entry.get("sha256"), str) or not _HEX.fullmatch(entry["sha256"])
@@ -157,7 +159,7 @@ def _manifest_for(archive: zipfile.ZipFile) -> dict:
     files, directories = metadata.get("files"), metadata.get("directories")
     if not isinstance(files, dict) or not isinstance(directories, list):
         raise ProjectError(Diagnostic("ARCHIVE_MANIFEST", "манифест не содержит списка файлов и папок"))
-    expected, explicit, spellings = {MANIFEST}, {}, {}
+    expected, explicit, spellings = {MANIFEST}, cast(dict[str, bool], {}), cast(dict[str, str], {})
     for relative, entry in files.items():
         _register_manifest_path(relative, True, entry, explicit, spellings)
         expected.add(PREFIX + relative)
@@ -174,7 +176,7 @@ def _manifest_for(archive: zipfile.ZipFile) -> dict:
     return metadata
 
 
-def _validate_archive_member(info, relative: str, names: set[str]) -> None:
+def _validate_archive_member(info: zipfile.ZipInfo, relative: str, names: set[str]) -> None:
     try:
         validate_relative_path(relative)
     except ProjectError as exc:
@@ -235,7 +237,9 @@ def _verify_member(archive, info, metadata, names, extract_to, cancellation, pro
         progress(index, total, tr("ui.archive_progress_verify") if extract_to is None else tr("ui.archive_progress_restore"))
 
 
-def _verify_manifest_hashes(archive, metadata, cancellation) -> None:
+def _verify_manifest_hashes(
+    archive: zipfile.ZipFile, metadata: dict[str, Any], cancellation: Cancellation | None,
+) -> None:
     for relative, expected in metadata["files"].items():
         try:
             with archive.open(PREFIX + relative, "r") as stream:
@@ -246,11 +250,14 @@ def _verify_manifest_hashes(archive, metadata, cancellation) -> None:
             raise ProjectError(Diagnostic("ARCHIVE_HASH", f"контрольная сумма или размер не совпадают: {relative}"))
 
 
-def _verify_archive(archive: zipfile.ZipFile, *, extract_to: Path | None = None, cancellation=None, on_progress=None) -> dict:
+def _verify_archive(
+    archive: zipfile.ZipFile, *, extract_to: Path | None = None,
+    cancellation: Cancellation | None = None, on_progress: ArchiveProgress | None = None,
+) -> dict[str, Any]:
     metadata = _manifest_for(archive)
     infos = archive.infolist()
     files = [item for item in infos if item.filename != MANIFEST and not item.is_dir()]
-    names = set()
+    names: set[str] = set()
     for index, info in enumerate(infos, 1):
         if cancellation is not None:
             cancellation.check()
@@ -474,7 +481,7 @@ def _replace_archive(state):
     _log_phase("project.archive.publish", "publishing", "succeeded", state.operation_id)
 
 
-def _publish_archive(state) -> ArchiveExportResult:
+def _publish_archive(state: _Export) -> ArchiveExportResult:
     _validate_publication(state)
     journal = _write_publication_journal(state)
     _replace_archive(state)
@@ -501,14 +508,14 @@ def _cleanup_export(state):
     _log_phase("project.archive.cleanup", "cleanup", "succeeded", state.operation_id)
 
 
-def _handle_project_export_error(state, error: ProjectError) -> ArchiveExportResult:
+def _handle_project_export_error(state: _Export, error: ProjectError) -> ArchiveExportResult:
     if not state.published:
         _discard_export_journal(state)
         raise error
     return ArchiveExportResult(state.target, state.project_version, False, state.diagnostic_formatter(error.diagnostic))
 
 
-def _handle_io_export_error(state, error: OSError | zipfile.BadZipFile | ValueError) -> ArchiveExportResult:
+def _handle_io_export_error(state: _Export, error: OSError | zipfile.BadZipFile | ValueError) -> ArchiveExportResult:
     if not state.published:
         _discard_export_journal(state)
         raise ProjectError(Diagnostic("ARCHIVE_EXPORT", f"ошибка создания архива: {error}", state.target)) from error
@@ -523,7 +530,11 @@ def _discard_export_journal(state):
         pass
 
 
-def export_project_version(snapshot, target, *, replace=False, cancellation=None, on_progress=None, diagnostic_formatter, operation_id) -> ArchiveExportResult:
+def export_project_version(
+    snapshot: ProjectSnapshot, target: Path, *, replace: bool = False,
+    cancellation: Cancellation | None = None, on_progress: ArchiveProgress | None = None,
+    diagnostic_formatter: Callable[[Diagnostic], str], operation_id: str,
+) -> ArchiveExportResult:
     state = _new_export(snapshot, target, replace, cancellation, on_progress, diagnostic_formatter, operation_id)
     try:
         _check_cancel(cancellation)

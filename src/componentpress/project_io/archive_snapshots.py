@@ -7,12 +7,14 @@ import json
 import os
 from pathlib import Path
 import stat
-from typing import Callable
+from collections.abc import Callable
+from typing import BinaryIO
 import zipfile
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
+from componentpress.application.ports import Cancellation
 from componentpress.i18n import tr
-from .paths import PROJECT_MANIFEST, project_manifest_path
+from .paths import project_manifest_path
 
 
 EXCLUDED_ROOTS = {"archive", "output", ".componentpress", ".git"}
@@ -42,13 +44,12 @@ def _is_reparse(path: Path) -> bool:
     return stat.S_ISLNK(info.st_mode) or bool(attributes & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
 
 
-def snapshot_sources(root: Path, destination: Path, *, cancellation=None, on_progress: Callable | None = None) -> tuple[dict[str, dict[str, object]], list[str]]:
+def snapshot_sources(root: Path, destination: Path, *, cancellation: Cancellation | None = None, on_progress: Callable[[int, int, str], None] | None = None) -> tuple[dict[str, dict[str, object]], list[str]]:
     """Copy source bytes to a private snapshot and record a portable inventory."""
     root = root.resolve()
     files: dict[str, dict[str, object]] = {}
     directories: list[str] = []
     project_manifest_path(root)
-
     original_files: dict[str, tuple[str, int]] = {}
     original_directories: set[str] = set()
     source_count = sum(len(files) for _folder, _dirs, files in os.walk(root, followlinks=False))
@@ -138,7 +139,7 @@ def snapshot_sources(root: Path, destination: Path, *, cancellation=None, on_pro
     return files, sorted(set(directories))
 
 
-def _digest_stream(stream, cancellation=None) -> tuple[str, int]:
+def _digest_stream(stream: BinaryIO, cancellation: Cancellation | None = None) -> tuple[str, int]:
     digest = hashlib.sha256()
     size = 0
     while block := stream.read(1024 * 1024):
@@ -149,7 +150,7 @@ def _digest_stream(stream, cancellation=None) -> tuple[str, int]:
     return digest.hexdigest(), size
 
 
-def verify_source_inventory(root: Path, files: dict[str, dict[str, object]], directories: list[str], *, cancellation=None, on_progress: Callable | None = None) -> None:
+def verify_source_inventory(root: Path, files: dict[str, dict[str, object]], directories: list[str], *, cancellation: Cancellation | None = None, on_progress: Callable[[int, int, str], None] | None = None) -> None:
     """Detect file edits or additions made after a snapshot was prepared."""
     root = root.resolve()
     current_files: dict[str, dict[str, object]] = {}
