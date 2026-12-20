@@ -175,9 +175,9 @@ LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi (zipimp
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\importlib\metadata\_meta.pyi (importlib.metadata._meta)
 LOG:  Metadata not found for zipfile._path
 LOG:  Parsing .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi (zipfile._path)
-LOG:  Loaded graph with 83 nodes (0.169 sec)
+LOG:  Loaded graph with 83 nodes (0.151 sec)
 LOG:  Found 28 SCCs; largest has 54 nodes
-LOG:  Scheduling SCC of size 54 (zipfile subprocess typing _ast _collections_abc _typeshed.importlib importlib.readers annotationlib re abc _warnings importlib.metadata._meta importlib.abc pathlib dataclasses _winapi importlib importlib._bootstrap_external importlib._abc importlib._bootstrap importlib.metadata importlib.resources.abc os zipfile._path builtins enum _frozen_importlib_external typing_extensions os.path ntpath posixpath _codecs contextlib sys._monitoring _sitebuiltins io importlib.resources._functional sys.__jit importlib.resources._common pathlib.types importlib.resources _io collections importlib.machinery collections.abc _frozen_importlib warnings genericpath zipimport _typeshed codecs ast types sys) as inherently stale
+LOG:  Scheduling SCC of size 54 (pathlib.types typing abc _sitebuiltins _collections_abc types importlib._abc ast _typeshed.importlib importlib.readers subprocess importlib dataclasses _io os importlib.metadata importlib._bootstrap_external _frozen_importlib enum _codecs importlib.abc io _frozen_importlib_external re _ast annotationlib collections zipfile._path importlib.resources._functional _warnings sys.__jit importlib.resources._common typing_extensions _winapi importlib.resources sys._monitoring collections.abc os.path importlib.resources.abc contextlib _typeshed zipimport sys genericpath warnings importlib.metadata._meta zipfile pathlib importlib.machinery codecs posixpath ntpath builtins importlib._bootstrap) as inherently stale
 LOG:  Writing zipimport .venv\Lib\site-packages\mypy\typeshed\stdlib\zipimport.pyi zipimport.meta.ff zipimport.data.ff
 LOG:  Cached module zipimport has changed interface
 LOG:  Writing zipfile._path .venv\Lib\site-packages\mypy\typeshed\stdlib\zipfile\_path\__init__.pyi zipfile\_path\__init__.meta.ff zipfile\_path\__init__.data.ff
@@ -310,7 +310,7 @@ LOG:  Writing compression._common._streams .venv\Lib\site-packages\mypy\typeshed
 LOG:  Cached module compression._common._streams has changed interface
 LOG:  Scheduling SCC singleton (gzip) as inherently stale
 LOG:  Scheduling SCC singleton (bz2) as inherently stale
-LOG:  Scheduling SCC of size 3 (compression.zstd._zstdfile _zstd compression.zstd) as inherently stale
+LOG:  Scheduling SCC of size 3 (_zstd compression.zstd compression.zstd._zstdfile) as inherently stale
 LOG:  Writing compression .venv\Lib\site-packages\mypy\typeshed\stdlib\compression\__init__.pyi compression\__init__.meta.ff compression\__init__.data.ff
 LOG:  Cached module compression has changed interface
 LOG:  Writing componentpress.version src\componentpress\version.py componentpress\version.meta.ff componentpress\version.data.ff
@@ -371,4 +371,4 @@ LOG:  Cached module mypy_guard has changed interface
 LOG:  Scheduling SCC singleton (test_mypy_guard) as inherently stale
 LOG:  Writing test_mypy_guard tests\test_mypy_guard.py test_mypy_guard.meta.ff test_mypy_guard.data.ff
 LOG:  Cached module test_mypy_guard has changed interface
-LOG:  Build finished in 1.231 seconds with 83 modules, and 0 errors
+LOG:  Build finished in 1.386 seconds with 83 modules, and 0 errors

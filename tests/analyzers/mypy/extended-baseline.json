@@ -3586,15 +3586,6 @@
         "line": 21
       },
       {
-        "code": "no-untyped-def",
-        "path": "src/componentpress/editor/build_dialog.py",
-        "scope": "BuildDialog",
-        "context": "FunctionDef(name='closeEvent', args=arguments(args=[arg(arg='self'), arg(arg='event')]), body=[If(test=Attribute(value=Name(id='self', ctx=Load()), attr='_terminal', ctx=Load()), body=[Expr(value=Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='accept', ctx=Load())))], orelse=[If(test=UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='_running', ctx=Load())), body=[Expr(value=Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='accept', ctx=Load())))], orelse=[Expr(value=Call(func=Attribute(value=Name(id='event', ctx=Load()), attr='ignore', ctx=Load()))), If(test=UnaryOp(op=Not(), operand=Attribute(value=Name(id='self', ctx=Load()), attr='_closing', ctx=Load())), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='_closing', ctx=Store())], value=Constant(value=True)), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='cancelRequested', ctx=Load()), attr='emit', ctx=Load())))])])])], returns=Constant(value=None))",
-        "message": "Function is missing a type annotation for one or more parameters",
-        "severity": "error",
-        "line": 139
-      },
-      {
         "code": "arg-type",
         "path": "src/componentpress/editor/canvas/preview.py",
         "scope": "ComponentPreview.set_frame",

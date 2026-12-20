@@ -46,10 +46,10 @@
                              componentpress.domain.values       2      240     99.17%
                                     componentpress.editor       1       16     93.75%
                       componentpress.editor.action_policy       0      442    100.00%
-                       componentpress.editor.build_dialog      18      297     93.94%
+                       componentpress.editor.build_dialog       8      294     97.28%
                              componentpress.editor.canvas       0        1    100.00%
                      componentpress.editor.canvas.preview       0      265    100.00%
-                        componentpress.editor.canvas.view     181     2148     91.57%
+                        componentpress.editor.canvas.view     181     2156     91.60%
                     componentpress.editor.canvas_gestures       0      121    100.00%
                       componentpress.editor.canvas_rulers      61      375     83.73%
                            componentpress.editor.commands       0       43    100.00%
@@ -59,7 +59,7 @@
                             componentpress.editor.dialogs     253     2210     88.55%
                        componentpress.editor.document_tab      47     1523     96.91%
                         componentpress.editor.help_dialog      30      351     91.45%
-                        componentpress.editor.main_window    1080    14406     92.50%
+                        componentpress.editor.main_window    1080    14422     92.51%
                 componentpress.editor.main_window_dialogs      52      465     88.82%
                   componentpress.editor.main_window_shell     285     2303     87.62%
                             componentpress.editor.numeric       4       35     88.57%
@@ -147,7 +147,7 @@ componentpress.project_io.schema_migrations.legacy_schema       5      199     9
                                    test_component_history      34      597     94.30%
                              test_consistent_project_open     106      722     85.32%
                                test_diagnostic_formatting      13      196     93.37%
-                            test_editor_property_controls     296      407     27.27%
+                            test_editor_property_controls     373      521     28.41%
                                          test_help_dialog       0        3    100.00%
                                              test_imports       0       51    100.00%
                                   test_imposition_packing       0      309    100.00%
@@ -192,4 +192,4 @@ componentpress.project_io.schema_migrations.legacy_schema       5      199     9
                                       test_yaml_roundtrip       0      333    100.00%
                                             windows_entry       0       32    100.00%
 -------------------------------------------------------------------------------------
-                                                    Total   10608   110262     90.38%
+                                                    Total   10675   110397     90.33%

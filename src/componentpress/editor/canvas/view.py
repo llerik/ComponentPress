@@ -456,8 +456,10 @@ class ComponentCanvas(QGraphicsView):
         """Compatibility helper for image-only callers."""
         self.cancel_gesture()
         scene = self.scene()
+        self._syncing_selection = True
         scene.clear()
         self._overlays.clear()
+        self._syncing_selection = False
         self._component = None
         self._edit_context = None
         self._pixmap_item = scene.addPixmap(QPixmap.fromImage(image))
@@ -477,8 +479,11 @@ class ComponentCanvas(QGraphicsView):
 
     def clear_document(self) -> None:
         self.cancel_gesture()
+        # Scene teardown deletes selected overlays and emits selectionChanged while _overlays still holds them.
+        self._syncing_selection = True
         self.scene().clear()
         self._overlays.clear()
+        self._syncing_selection = False
         self._pixmap_item = None
         self._preview_pixels = None
         self._component = None

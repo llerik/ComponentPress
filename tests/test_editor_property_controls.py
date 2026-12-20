@@ -111,3 +111,30 @@ def test_leaving_field_for_panel_button_moves_focus_to_canvas(tmp_path: Path, qt
     qtbot.waitUntil(field.hasFocus)
     window.element_properties.lock_button.setFocus()
     qtbot.waitUntil(window.active_tab.canvas.hasFocus)
+
+
+@pytest.mark.parametrize("modifiers", [Qt.KeyboardModifier.NoModifier, Qt.KeyboardModifier.ControlModifier])
+def test_canvas_move_enables_undo_immediately(tmp_path: Path, qtbot: Any, modifiers: Qt.KeyboardModifier) -> None:
+    from PySide6.QtCore import QPoint
+
+    from test_canvas_gesture_lifecycle import _center, _drag
+
+    _root, window, _service = make_window(tmp_path, qtbot)
+    window.open_component("forest-card")
+    node_id = _rectangle(window)
+    tab = window.active_tab
+    tab.undo_stack.clear()
+    window._update_actions()
+    window.show()
+    qtbot.waitUntil(lambda: node_id in tab.canvas._overlays)
+    before = _node(window, node_id)
+    start = _center(tab.canvas, node_id)
+    _drag(tab.canvas, start, start + QPoint(30, 5), modifiers)
+    qtbot.waitUntil(window.undo_action.isEnabled)
+    moved = _node(window, node_id)
+    assert (moved.x_mm, moved.y_mm) != (before.x_mm, before.y_mm)
+    if modifiers == Qt.KeyboardModifier.ControlModifier:
+        assert moved.y_mm == before.y_mm
+    window.undo_action.trigger()
+    restored = _node(window, node_id)
+    assert (restored.x_mm, restored.y_mm) == (before.x_mm, before.y_mm)

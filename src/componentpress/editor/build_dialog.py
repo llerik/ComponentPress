@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QDialog, QFormLayout, QHBoxLayout, QLabel, QMenu, QProgressBar,
     QPushButton, QToolButton, QVBoxLayout,
@@ -136,11 +137,10 @@ class BuildDialog(QDialog):
         self.close()
         return action
 
-    def closeEvent(self, event) -> None:
-        if self._terminal:
-            event.accept()
-        elif not self._running:
-            event.accept()
+    def closeEvent(self, event: QCloseEvent) -> None:
+        if self._terminal or not self._running:
+            # QDialog.closeEvent routes through reject(), so finished is emitted and the window drops its reference.
+            super().closeEvent(event)
         else:
             event.ignore()
             if not self._closing:

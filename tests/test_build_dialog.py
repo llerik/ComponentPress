@@ -125,6 +125,10 @@ def test_success_closes_dialog_then_opens_selected_pdf_once(tmp_path, qtbot, mon
     assert not dialog.isVisible()
     qtbot.wait(10)
     assert opened == [pdf]
+    assert window._build_progress is None
+    window._start_build(False)
+    assert window._build_progress is not None and window._build_progress is not dialog
+    window._build_progress.close()
     window.close()
 
 
@@ -148,4 +152,23 @@ def test_user_close_cancels_and_suppresses_late_success_action(tmp_path, qtbot, 
     qtbot.wait(10)
     assert opened == []
     assert not dialog.isVisible()
+    window.close()
+
+
+def test_closing_idle_dialog_allows_opening_print_again(tmp_path, qtbot):
+    from test_stage14_ui import make_window
+
+    _root, window, _service = make_window(tmp_path, qtbot)
+    window.controller.build = SimpleNamespace(cancel=lambda _job: True)
+    window._start_build(False)
+    first = window._build_progress
+    qtbot.waitUntil(first.isVisible)
+    first.close()
+    assert not first.isVisible()
+    assert window._build_progress is None
+    window._start_build(False)
+    second = window._build_progress
+    assert second is not None and second is not first
+    qtbot.waitUntil(second.isVisible)
+    second.close()
     window.close()

@@ -50,7 +50,7 @@
                              componentpress.domain.values             0         27            0                106       0              0                         0
                                     componentpress.editor             2          0            0                  0       0              0                         0
                       componentpress.editor.action_policy             0          0            0                 36       0              0                         0
-                       componentpress.editor.build_dialog            26         15            0                 23       0              0                         0
+                       componentpress.editor.build_dialog            16         15            0                 23       0              0                         0
                              componentpress.editor.canvas             0          0            0                  0       0              0                         0
                      componentpress.editor.canvas.preview             0          3            0                 28       0              0                         0
                         componentpress.editor.canvas.view           222         40            0                348      55              0                         0
@@ -63,7 +63,7 @@
                             componentpress.editor.dialogs           288        200            0                250       3              0                         0
                        componentpress.editor.document_tab            36         77            0                147       1              0                         0
                         componentpress.editor.help_dialog            30         20            0                 80       0              0                         0
-                        componentpress.editor.main_window          1335        607            0                610     340              0                         0
+                        componentpress.editor.main_window          1335        613            0                610     340              0                         0
                 componentpress.editor.main_window_dialogs            39         82            0                 26      28              0                         0
                   componentpress.editor.main_window_shell            53        132            0                227     257              0                         0
                             componentpress.editor.numeric             4          0            0                  0       0              0                         0
@@ -158,7 +158,7 @@ componentpress.project_io.schema_migrations.legacy_schema             0         
                                    test_component_history            39         39            0                 56       4              0                         0
                              test_consistent_project_open            80        146            0                 25       0              0                         0
                                test_diagnostic_formatting            23          0            0                  0       0              0                         0
-                            test_editor_property_controls            11        342            0                  6       0              0                         0
+                            test_editor_property_controls            25        425            0                  6       0              0                         0
                                          test_help_dialog             0          0            0                  0       0              0                         0
                                              test_imports             0          7            0                  3       0              0                         0
                                   test_imposition_packing             0         31            0                  5       0              0                         0
@@ -206,4 +206,4 @@ componentpress.project_io.schema_migrations.legacy_schema             0         
                                       test_yaml_roundtrip             0         24            0                 17       0              0                         0
                                             windows_entry             0          0            0                  0       0              0                         0
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                                                    Total          8190       8606         1622              11129    1597              0                         0
+                                                    Total          8194       8695         1622              11129    1597              0                         0

@@ -1419,6 +1419,12 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
     def _connect_tab_signals(self, tab: DocumentTab) -> None:
         self._connect_tab_preview(tab)
         self._connect_canvas_signals(tab)
+        # Canvas gestures push commands without any other UI event, so Undo/Redo follow the stack directly.
+        # Deferred with the window as context: a stack cleared while the window is destroyed must not touch menus.
+        tab.undo_stack.indexChanged.connect(self._schedule_action_update)
+
+    def _schedule_action_update(self, _index: int = 0) -> None:
+        QTimer.singleShot(0, self, self._update_actions)
 
     def _connect_tab_preview(self, tab: DocumentTab) -> None:
         tab.zoomChanged.connect(self._zoom_changed)

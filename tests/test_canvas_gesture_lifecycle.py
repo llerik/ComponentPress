@@ -275,3 +275,13 @@ def test_ctrl_line_resize_keeps_direction_ratio():
     assert (width, height) == pytest.approx((30, 15))
     flat = LineNode(id="flat", name="Flat", type="line", x_mm=0, y_mm=0, dx_mm=10, dy_mm=0)
     assert _proportional_line(flat, 30, 0) == (30, 0)
+
+
+def test_clearing_document_with_selected_overlay_is_quiet(qtbot):
+    canvas, _component = _canvas(qtbot)
+    assert canvas.selected_ids == ("shape",)
+    emitted: list[tuple[str, ...]] = []
+    canvas.selectionChanged.connect(emitted.append)
+    canvas.clear_document()
+    assert emitted == [()]
+    assert canvas.selected_ids == ()
