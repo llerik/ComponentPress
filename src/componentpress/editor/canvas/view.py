@@ -100,6 +100,40 @@ def _placement_rect(x, y, width, height, scale_x, scale_y):
     return QRectF(x * scale_x, y * scale_y, width * scale_x, height * scale_y)
 
 
+def _constrain_modifier(modifiers: Qt.KeyboardModifier) -> bool:
+    """Ctrl, which Qt also reports for Cmd on macOS, constrains move and resize gestures."""
+    return bool(modifiers & Qt.KeyboardModifier.ControlModifier)
+
+
+def _axis_locked(delta: QPointF, modifiers: Qt.KeyboardModifier) -> QPointF:
+    if not _constrain_modifier(modifiers):
+        return delta
+    return QPointF(delta.x(), 0) if abs(delta.x()) >= abs(delta.y()) else QPointF(0, delta.y())
+
+
+def _proportional_rect(rect: QRectF, start: QRectF, handle: int) -> QRectF:
+    """Scale the start rectangle by one factor, keeping the opposite side or corner fixed."""
+    if handle in (3, 7):
+        factor = rect.width() / start.width()
+    elif handle in (1, 5):
+        factor = rect.height() / start.height()
+    else:
+        factor = max(rect.width() / start.width(), rect.height() / start.height())
+    width, height = start.width() * factor, start.height() * factor
+    left = rect.right() - width if handle in (0, 6, 7) else rect.left() if handle in (2, 3, 4) else start.center().x() - width / 2
+    top = rect.bottom() - height if handle in (0, 1, 2) else rect.top() if handle in (4, 5, 6) else start.center().y() - height / 2
+    return QRectF(left, top, width, height)
+
+
+def _proportional_line(node: LineNode, width: float, height: float) -> tuple[float, float]:
+    start_width = abs(node.dx_mm) * math.hypot(node.transform.m11, node.transform.m21)
+    start_height = abs(node.dy_mm) * math.hypot(node.transform.m12, node.transform.m22)
+    if start_width <= 0 or start_height <= 0:
+        return width, height
+    factor = max(width / start_width, height / start_height)
+    return start_width * factor, start_height * factor
+
+
 def _resized_overlay(gesture: ResizeGesture, overlay: NodeOverlay, point: QPointF) -> QRectF:
     rect = QRectF(gesture.rect)
     local = overlay.mapFromScene(point)
@@ -112,6 +146,8 @@ def _resized_overlay(gesture: ResizeGesture, overlay: NodeOverlay, point: QPoint
         rect.setTop(min(rect.bottom() - 1, rect.top() + dy))
     if gesture.handle in (4, 5, 6):
         rect.setBottom(max(rect.top() + 1, rect.bottom() + dy))
+    if gesture.keep_ratio and overlay.line_endpoint is None and isinstance(gesture.rect, QRectF):
+        return _proportional_rect(rect, gesture.rect, gesture.handle)
     return rect
 
 
@@ -338,7 +374,7 @@ class ComponentCanvas(QGraphicsView):
         if not self._has_image or self._pixmap_item is None:
             return
         if fit or self._fit_mode:
-            self.fit_width()
+            self.fit_page()
         else:
             self.zoomChanged.emit(self.zoom_percent)
 
@@ -742,7 +778,8 @@ class ComponentCanvas(QGraphicsView):
             self.clear_selection()
         else:
             self._select_pressed_item(item, overlay, event)
-            self._begin_node_drag(item, handle, event.position(), point)
+            if item.isSelected():
+                self._begin_node_drag(item, handle, event.position(), point)
         event.accept()
 
     def _hit_overlay(self, point):
@@ -767,7 +804,7 @@ class ComponentCanvas(QGraphicsView):
         self.viewport().update()
 
     def _select_by_modifiers(self, item, modifiers):
-        if modifiers & Qt.KeyboardModifier.ControlModifier:
+        if modifiers & Qt.KeyboardModifier.ShiftModifier:
             item.setSelected(not item.isSelected())
         elif not item.isSelected():
             self.scene().clearSelection()
@@ -809,16 +846,17 @@ class ComponentCanvas(QGraphicsView):
             self._update_hover_cursor(event.position())
             super().mouseMoveEvent(event)
         else:
-            self._update_gesture(gesture, self.mapToScene(event.position().toPoint()))
+            self._update_gesture(gesture, self.mapToScene(event.position().toPoint()), event.modifiers())
             event.accept()
 
-    def _update_gesture(self, gesture, point):
+    def _update_gesture(self, gesture, point, modifiers):
         if isinstance(gesture, DrawGesture):
             self._update_draw(gesture, point)
         elif isinstance(gesture, ResizeGesture):
+            gesture.keep_ratio = _constrain_modifier(modifiers)
             self._update_resize(gesture, point)
         elif isinstance(gesture, MoveGesture):
-            self._update_move(gesture, point)
+            self._update_move(gesture, point, modifiers)
 
     def _update_draw(self, gesture, point):
         if self._tool == "line":
@@ -826,8 +864,8 @@ class ComponentCanvas(QGraphicsView):
         else:
             gesture.preview.setRect(QRectF(gesture.start, point).normalized())
 
-    def _update_move(self, gesture, point):
-        delta = point - gesture.start
+    def _update_move(self, gesture, point, modifiers):
+        delta = _axis_locked(point - gesture.start, modifiers)
         for node_id, start in gesture.starts.items():
             overlay = self._overlays.get(node_id)
             if overlay is not None:
@@ -883,12 +921,14 @@ class ComponentCanvas(QGraphicsView):
         if overlay is None or node is None:
             return None
         width, height = _resize_dimensions(overlay.rect(), gesture.rect, node.node, self._world_per_mm_x, self._world_per_mm_y)
+        if gesture.keep_ratio and isinstance(node.node, LineNode):
+            width, height = _proportional_line(node.node, width, height)
         anchor_x, anchor_y = _resize_anchor(gesture.handle)
         return gesture.node_id, width, height, anchor_x, anchor_y
 
     def _finish_move(self, gesture, event):
-        point = self.mapToScene(event.position().toPoint())
-        dx, dy = point.x() - gesture.start.x(), point.y() - gesture.start.y()
+        delta = _axis_locked(self.mapToScene(event.position().toPoint()) - gesture.start, event.modifiers())
+        dx, dy = delta.x(), delta.y()
         if abs(dx) <= 0.01 and abs(dy) <= 0.01:
             self._gesture = None
             self._end_gesture(gesture, "succeeded")
@@ -993,30 +1033,11 @@ class ComponentCanvas(QGraphicsView):
     def fit_page(self) -> None:
         if not self._has_image or self._pixmap_item is None:
             return
-        self._fit_mode = False
+        self._fit_mode = True
         _set_fit_scrollbars(self, True)
         self._fitting = True
         try:
             self.fitInView(self._pixmap_item.sceneBoundingRect(), Qt.AspectRatioMode.KeepAspectRatio)
-        finally:
-            self._fitting = False
-        self._update_rulers()
-        self.zoomChanged.emit(self.zoom_percent)
-
-    def fit_width(self) -> None:
-        if not self._has_image or self._pixmap_item is None:
-            return
-        self._fit_mode = True
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        rect = self._pixmap_item.sceneBoundingRect()
-        width = max(1, self.viewport().width())
-        scale = width / rect.width()
-        self._fitting = True
-        try:
-            self.resetTransform()
-            self.scale(scale, scale)
-            self.centerOn(rect.center())
         finally:
             self._fitting = False
         self._update_rulers()
@@ -1046,7 +1067,7 @@ class ComponentCanvas(QGraphicsView):
         super().resizeEvent(event)
         self._update_rulers()
         if self._fit_mode and self._has_image and not self._fitting:
-            self.fit_width()
+            self.fit_page()
 
     def leaveEvent(self, event) -> None:
         self._cursor_view_pos = None

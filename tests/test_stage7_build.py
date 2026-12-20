@@ -57,7 +57,7 @@ def test_imposition_places_ten_cards_as_nine_plus_one() -> None:
     plan = calculate_imposition(instances, PrintSettings())
     assert (plan.paper_width_mm, plan.paper_height_mm) == (210.0, 297.0)
     assert [len(page.placements) for page in plan.pages] == [9, 1]
-    assert [(page.columns, page.rows) for page in plan.pages] == [(3, 3), (3, 3)]
+    assert [[(band.columns, band.rows) for band in page.bands] for page in plan.pages] == [[(3, 3)], [(3, 3)]]
     assert [(item.x_mm, item.y_mm) for item in plan.pages[0].placements[:4]] == [
         (5.0, 5.0), (71.0, 5.0), (137.0, 5.0), (5.0, 96.0)
     ]
@@ -72,8 +72,9 @@ def test_cut_grid_deduplicates_touching_cells_when_gap_is_zero() -> None:
     touching = calculate_imposition((instance,), PrintSettings(gap_mm=0)).pages[0]
     spaced = calculate_imposition((instance,), PrintSettings(gap_mm=3)).pages[0]
 
-    assert tuple(map(len, cut_grid_lines(touching, 0))) == (touching.columns + 1, touching.rows + 1)
-    assert tuple(map(len, cut_grid_lines(spaced, 3))) == (spaced.columns * 2, spaced.rows * 2)
+    grid, gapped = touching.bands[0], spaced.bands[0]
+    assert tuple(map(len, cut_grid_lines(touching, 0, 297))) == (grid.columns + 1, grid.rows + 1)
+    assert tuple(map(len, cut_grid_lines(spaced, 3, 297))) == (gapped.columns * 2, gapped.rows * 2)
 
 
 def test_pdf_omits_cut_grid_when_setting_is_disabled(tmp_path: Path) -> None:

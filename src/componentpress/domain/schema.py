@@ -2,8 +2,8 @@
 
 from typing import Any, Final, Literal, TypeAlias
 
-SCHEMA_VERSION: Final = 10
-SchemaVersion: TypeAlias = Literal[10]
+SCHEMA_VERSION: Final = 11
+SchemaVersion: TypeAlias = Literal[11]
 PROJECT_MANIFEST = "project.cpress"
 
 

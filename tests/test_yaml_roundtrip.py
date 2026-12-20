@@ -11,7 +11,7 @@ from ruamel.yaml.comments import CommentedMap
 from pydantic import ValidationError
 
 
-COMPONENT = """schema_version: 10
+COMPONENT = """schema_version: 11
 id: card
 name: Card
 size_mm: {width: 40, height: 30}
@@ -78,7 +78,7 @@ def test_public_yaml_rejects_unknown_and_internal_fields(node: str, data: str, f
 
 def test_component_round_trip_preserves_public_node_variants() -> None:
     component = ComponentDefinition(
-        schema_version=10,
+        schema_version=11,
         id="card",
         name="Card",
         size_mm=SizeMM(width=40, height=30),
@@ -114,7 +114,7 @@ def test_conditional_group_type_remains_strict_and_a_group() -> None:
         "x_mm": 0, "y_mm": 0, "condition_column": "Kind", "condition_value": "yes",
     }
     component = ComponentDefinition.model_validate({
-        "schema_version": 10, "id": "card", "name": "Card",
+        "schema_version": 11, "id": "card", "name": "Card",
         "size_mm": {"width": 40, "height": 30}, "elements": [conditional],
     })
 
@@ -124,7 +124,7 @@ def test_conditional_group_type_remains_strict_and_a_group() -> None:
         GroupNode.model_validate(conditional)
     with pytest.raises(ValidationError):
         ComponentDefinition.model_validate({
-            "schema_version": 10, "id": "card", "name": "Card",
+            "schema_version": 11, "id": "card", "name": "Card",
             "size_mm": {"width": 40, "height": 30},
             "elements": [{key: value for key, value in conditional.items() if not key.startswith("condition_")}],
         })
@@ -142,7 +142,7 @@ def _conditions() -> tuple[ConditionalGroupNode, ...]:
 
 
 def test_project_round_trip_preserves_comment_and_applies_model_edit() -> None:
-    original = """schema_version: 10
+    original = """schema_version: 11
 id: game
 name: Game # project note
 version: "1.0"
@@ -158,7 +158,7 @@ components: []
 
 
 def test_comments_follow_node_ids_and_round_trip_stabilizes() -> None:
-    original = """schema_version: 10
+    original = """schema_version: 11
 id: card
 name: Card
 size_mm: {width: 40, height: 30}

@@ -6,7 +6,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import QPoint, Qt
 
-from componentpress.domain.project import PrintSettings
+from componentpress.domain.project import MARGIN_FIELDS, PrintSettings
 from componentpress.i18n import tr
 from componentpress.user_preferences import ProgramPreferences
 
@@ -74,7 +74,7 @@ class ProgramSettingsDialog(QDialog):
         self.orientation.addItem(tr("ui.portrait"), "portrait")
         self.orientation.addItem(tr("ui.landscape"), "landscape")
         self.orientation.setCurrentIndex(0 if settings.orientation == "portrait" else 1)
-        self.margin = self._decimal(settings.margin_mm, 0, 1000)
+        self.margins = {key: self._decimal(getattr(settings, key), 0, 1000) for key in MARGIN_FIELDS}
         self.gap = self._decimal(settings.gap_mm, 0, 1000)
         self.dpi = QSpinBox()
         self.dpi.setRange(36, 2400)
@@ -90,7 +90,8 @@ class ProgramSettingsDialog(QDialog):
         group_form = QFormLayout(group)
         for key, widget in (
             ("ui.paper", self.paper), ("ui.orientation", self.orientation),
-            ("ui.margins", self.margin), ("ui.gap", self.gap), ("ui.dpi", self.dpi),
+            *((f"ui.{key.removesuffix('_mm')}", widget) for key, widget in self.margins.items()),
+            ("ui.gap", self.gap), ("ui.dpi", self.dpi),
             ("ui.cut_lines", self.cut_lines), ("ui.cut_line_width", self.cut_width),
         ):
             group_form.addRow(tr(key), widget)
@@ -125,7 +126,8 @@ class ProgramSettingsDialog(QDialog):
     def preferences(self) -> ProgramPreferences:
         settings = PrintSettings(
             paper=self.paper.currentText(), orientation=self.orientation.currentData(),
-            margin_mm=self.margin.value(), gap_mm=self.gap.value(), dpi=self.dpi.value(),
+            **{key: widget.value() for key, widget in self.margins.items()},
+            gap_mm=self.gap.value(), dpi=self.dpi.value(),
             cut_lines=self.cut_lines.currentData(), cut_line_width_mm=self.cut_width.value(),
         )
         return ProgramPreferences(

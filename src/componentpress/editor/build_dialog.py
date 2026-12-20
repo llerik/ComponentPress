@@ -96,7 +96,9 @@ class BuildDialog(QDialog):
         self.settings_label.setText(tr(
             "ui.build_print_summary", paper=settings.paper,
             orientation=tr("ui.portrait" if settings.orientation == "portrait" else "ui.landscape"),
-            dpi=settings.dpi, margin=settings.margin_mm, gap=settings.gap_mm,
+            dpi=settings.dpi, gap=settings.gap_mm,
+            top=settings.margin_top_mm, right=settings.margin_right_mm,
+            bottom=settings.margin_bottom_mm, left=settings.margin_left_mm,
             cut=tr("ui.enabled" if settings.cut_lines else "ui.disabled"),
             width=settings.cut_line_width_mm,
         ))

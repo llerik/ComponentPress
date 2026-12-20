@@ -7,7 +7,7 @@ from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
 
 from componentpress.data_sources.xlsx_reader import XlsxReader
 from componentpress.domain.component import ComponentDefinition, SizeMM
-from componentpress.domain.nodes import GroupNode, ShapeNode, ImageNode
+from componentpress.domain.nodes import GroupFrame, GroupNode, HtmlNode, ImageNode, LineNode, ShapeNode, Transform
 from componentpress.domain.project import PrintSettings
 from componentpress.domain.tree import group_nodes, locations, resize_node, rotate_node, ungroup_node
 from componentpress.build.imposition import calculate_imposition
@@ -20,8 +20,13 @@ from ruamel.yaml.comments import CommentedMap
 
 
 def _component(elements=(), *, component_id="card", width=63, height=88):
-    return ComponentDefinition(schema_version=10, id=component_id, name=component_id,
+    return ComponentDefinition(schema_version=11, id=component_id, name=component_id,
                                size_mm=SizeMM(width=width, height=height), elements=tuple(elements))
+
+
+def _typed[T](node: object, kind: type[T]) -> T:
+    assert isinstance(node, kind)
+    return node
 
 
 def _png(path: Path, color: str = "#FF0000") -> bytes:
@@ -43,12 +48,15 @@ def test_group_resize_rotate_ungroup_preserves_children_world_geometry():
     resized = resize_node(grouped, "group", 16, 12)
     resized_again = resize_node(resized, "group", 16, 12)
     assert locations(resized_again)["group"].world.a == pytest.approx(locations(resized)["group"].world.a)
-    assert resized.elements[0].transform.m11 == pytest.approx(2.0)
+    assert resized.elements[0].transform.m11 == pytest.approx(1.0)
+    shape = _typed(locations(resized)["shape"].node, ShapeNode)
+    assert (shape.width_mm, shape.height_mm) == pytest.approx((16, 12))
+    assert locations(resized)["shape"].world.point(0, 0) == pytest.approx(before.point(0, 0))
     rotated = rotate_node(resized, "group", 35)
     ungrouped = ungroup_node(rotated, "group")
     child = locations(ungrouped)["shape"].world
-    assert child.a == pytest.approx(2 * before.a * 0.819152, abs=0.02)
-    assert child.d == pytest.approx(2 * before.d * 0.819152, abs=0.02)
+    assert child.a == pytest.approx(before.a * 0.819152, abs=0.02)
+    assert child.d == pytest.approx(before.d * 0.819152, abs=0.02)
     assert ungrouped.elements[0].transform.m11 == pytest.approx(child.a)
 
 
@@ -303,7 +311,7 @@ def test_reimporting_an_identical_image_is_idempotent(tmp_path):
     assert target.read_bytes() == old
 
 
-def test_same_size_components_share_page_in_project_order():
+def test_same_size_components_share_a_grid_and_other_sizes_fill_the_page():
     components = [
         ("A", 60, 88), ("B", 38, 38), ("C", 60, 88),
     ]
@@ -311,7 +319,52 @@ def test_same_size_components_share_page_in_project_order():
                                     _component(component_id=name, width=w, height=h), Path(name), f"{name}.png")
                       for i, (name, w, h) in enumerate(components))
     plan = calculate_imposition(instances, PrintSettings())
-    assert [placement.component_id for page in plan.pages for placement in page.placements] == ["A", "C", "B"]
-    assert plan.pages[0].placements[0].width_mm == 60
-    assert plan.pages[-1].placements[0].width_mm == 38
+    assert [[placement.component_id for placement in page.placements] for page in plan.pages] == [["A", "C", "B"]]
+    first, filler = plan.pages[0].bands
+    assert (first.cell_width_mm, filler.cell_width_mm) == (60, 38)
+    assert plan.pages[0].placements[2].y_mm == pytest.approx(5 + 88 + 3)
 
+
+
+def test_group_resize_scales_child_geometry_without_stretching_text():
+    text = HtmlNode(id="text", name="Text", type="html", x_mm=0, y_mm=0, width_mm=20, height_mm=10,
+                    font_family="Arial", font_size_pt=12, html="Text")
+    line = LineNode(id="line", name="Line", type="line", x_mm=0, y_mm=12, dx_mm=20, dy_mm=0)
+    inner = GroupNode(id="inner", name="Inner", type="group", x_mm=0, y_mm=14,
+                      children=(ShapeNode(id="shape", name="Shape", type="rectangle", x_mm=0, y_mm=0,
+                                          width_mm=10, height_mm=6),))
+    grouped = group_nodes(_component((text, line, inner)), ["text", "line", "inner"], "group", "Group")
+    frame = _typed(grouped.elements[0], GroupNode).frame
+    resized = resize_node(grouped, "group", frame.width_mm * 2, frame.height_mm, (1.0, 1.0))
+    index = locations(resized)
+    resized_text = _typed(index["text"].node, HtmlNode)
+    assert resized.elements[0].transform.m11 == pytest.approx(1.0)
+    assert resized_text.width_mm == pytest.approx(40) and resized_text.height_mm == pytest.approx(10)
+    assert resized_text.font_size_pt == 12 and index["text"].world.a == pytest.approx(1.0)
+    assert _typed(index["line"].node, LineNode).dx_mm == pytest.approx(40)
+    assert _typed(index["shape"].node, ShapeNode).width_mm == pytest.approx(20)
+    assert index["inner"].node.transform.m11 == pytest.approx(1.0)
+    before = locations(grouped)["group"].world.point(frame.x_mm + frame.width_mm, frame.y_mm + frame.height_mm)
+    after_frame = _typed(resized.elements[0], GroupNode).frame
+    after = index["group"].world.point(after_frame.x_mm + after_frame.width_mm, after_frame.y_mm + after_frame.height_mm)
+    assert after == pytest.approx(before)
+
+
+def test_group_resize_normalizes_legacy_scaled_group():
+    text = HtmlNode(id="text", name="Text", type="html", x_mm=0, y_mm=0, width_mm=20, height_mm=10,
+                    font_family="Arial", font_size_pt=12, html="Text")
+    group = GroupNode(id="group", name="Group", type="group", x_mm=5, y_mm=5,
+                      transform=Transform(m11=2.0, m12=0.0, m21=0.0, m22=1.0),
+                      frame=GroupFrame(x_mm=0, y_mm=0, width_mm=20, height_mm=10), children=(text,))
+    resized = resize_node(_component((group,)), "group", 40, 10)
+    index = locations(resized)
+    assert index["group"].node.transform.m11 == pytest.approx(1.0)
+    assert _typed(index["text"].node, HtmlNode).width_mm == pytest.approx(40)
+    assert index["text"].world.point(0, 0) == pytest.approx((5, 5))
+
+
+def test_empty_group_resize_scales_its_frame():
+    group = GroupNode(id="group", name="Group", type="group", x_mm=5, y_mm=5)
+    resized = resize_node(_component((group,)), "group", 30, 20)
+    frame = _typed(resized.elements[0], GroupNode).frame
+    assert (frame.width_mm, frame.height_mm) == pytest.approx((30, 20))

@@ -18,18 +18,34 @@ from .geometry import HTML_DPI, mm_to_html_pixels
 from .resources import ProjectResourceLoader
 
 
+_VERTICAL_FACTORS = {"top": 0.0, "center": 0.5, "bottom": 1.0}
+
+
 class PreparedHtml:
-    def __init__(self, document: QTextDocument, metrics_device: QImage, width_px: float, height_px: float):
+    def __init__(self, document: QTextDocument, metrics_device: QImage, width_px: float, height_px: float,
+                 valign: str = "top"):
         self.document = document
         # QAbstractTextDocumentLayout stores a pointer to this device.
         self.metrics_device = metrics_device
         self.width_px = width_px
         self.height_px = height_px
+        self.valign = valign
+
+    def vertical_offset(self) -> float:
+        """Free height above the text; overflowing text stays top-aligned."""
+        free = self.height_px - self.document.size().height()
+        return max(0.0, free) * _VERTICAL_FACTORS[self.valign]
 
     def draw(self, painter: QPainter) -> None:
+        offset = self.vertical_offset()
         context = QAbstractTextDocumentLayout.PaintContext()
-        context.clip = QRectF(0, 0, self.width_px, self.height_px)
-        self.document.documentLayout().draw(painter, context)
+        context.clip = QRectF(0, -offset, self.width_px, self.height_px)
+        painter.save()
+        try:
+            painter.translate(0, offset)
+            self.document.documentLayout().draw(painter, context)
+        finally:
+            painter.restore()
 
 
 def _resource_path(source: str, owner: Path, field: str) -> str:
@@ -137,4 +153,4 @@ def prepare_html(node: HtmlNode, html: str, loader: ProjectResourceLoader, owner
     _validate_default_color(node, owner)
     _finish_document(document, node, html, loader, owner)
     document.setPageSize(QSizeF(width_px, -1))
-    return PreparedHtml(document, metrics, width_px, height_px)
+    return PreparedHtml(document, metrics, width_px, height_px, node.text_valign)

@@ -127,7 +127,7 @@ def test_empty_source_root_blocks_the_inventory(empty_root, tmp_path):
 def test_full_file_discovery_matches_ruff():
     files = source_files()
     executable = str(ruff_executable())
-    assert len(files) == 201
+    assert len(files) == 205
     validate_coverage(executable, files)
 
 

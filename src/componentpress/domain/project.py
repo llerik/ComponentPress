@@ -1,6 +1,8 @@
 import math
 import re
-from typing import Annotated, Literal, Self
+from collections.abc import Iterable, MutableMapping
+from pathlib import PurePosixPath
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -51,19 +53,49 @@ class CopiesColumns(StrictModel):
     test: str = "Debug"
 
 
+MARGIN_FIELDS = ("margin_top_mm", "margin_right_mm", "margin_bottom_mm", "margin_left_mm")
+
+
+def split_legacy_margin(settings: MutableMapping[str, Any]) -> None:
+    """Replace the schema 10 shared ``margin_mm`` with equal per-edge margins in place."""
+    if "margin_mm" not in settings:
+        return
+    index = list(settings).index("margin_mm")
+    value = settings.pop("margin_mm")
+    insert = getattr(settings, "insert", None)
+    for offset, key in enumerate(MARGIN_FIELDS):
+        if insert is not None:
+            insert(index + offset, key, value)
+        else:
+            settings[key] = value
+
+
 class PrintSettings(StrictModel):
     paper: Literal["A4", "Letter"] = "A4"
     orientation: Literal["portrait", "landscape"] = "portrait"
-    margin_mm: NonnegativeMM = 5
+    margin_top_mm: NonnegativeMM = 5
+    margin_right_mm: NonnegativeMM = 5
+    margin_bottom_mm: NonnegativeMM = 5
+    margin_left_mm: NonnegativeMM = 5
     gap_mm: NonnegativeMM = 3
     dpi: int = Field(default=300, gt=0)
     cut_lines: bool = True
     cut_line_width_mm: PositiveMM = 0.2
 
-    @field_validator("margin_mm", "gap_mm", "cut_line_width_mm", mode="before")
+    @field_validator(*MARGIN_FIELDS, "gap_mm", "cut_line_width_mm", mode="before")
     @classmethod
     def finite_size(cls, value: object) -> float:
         return _finite(value)
+
+
+def default_image_key(relative: str, existing: Iterable[str]) -> str:
+    """Key from the file stem: lowercase [a-z0-9_-], other characters as one "_", unique without case."""
+    taken = {name.casefold() for name in existing}
+    base = re.sub(r"[^a-z0-9_-]+", "_", PurePosixPath(relative).stem.lower()).strip("_") or "image"
+    key, number = base, 2
+    while key in taken:
+        key, number = f"{base}_{number}", number + 1
+    return key
 
 
 class ProjectDefinition(StrictModel):

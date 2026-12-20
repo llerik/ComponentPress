@@ -50,12 +50,12 @@ def text_node(**changes):
     values = dict(id="text", name="Text", type="html", x_mm=4, y_mm=4,
                   width_mm=20, height_mm=10, font_family="Arial", font_size_pt=10,
                   color="#000000", html="<p>MMMM</p>")
-    return HtmlNode(**(values | changes))
+    return HtmlNode.model_validate(values | changes)
 
 
 def snapshot(tmp_path, elements):
-    project = ProjectDefinition(schema_version=10, id="test", name="Test", version="0.1.0")
-    component = ComponentDefinition(schema_version=10, id="card", name="Card",
+    project = ProjectDefinition(schema_version=11, id="test", name="Test", version="0.1.0")
+    component = ComponentDefinition(schema_version=11, id="card", name="Card",
                                     size_mm=SizeMM(width=30, height=20), elements=tuple(elements))
     return ProjectSnapshot(tmp_path, "", "", project,
                            {"card": DocumentSnapshot(tmp_path / "card.yaml", "", "", component)})
@@ -138,7 +138,7 @@ def test_actual_size_uses_96_logical_dpi_and_preview_zoom_is_independent(tmp_pat
     assert preview.transform().m11() == pytest.approx(1.5)
 
 
-def test_canvas_opens_fitted_to_width_and_preserves_fit_after_resize(tmp_path: Path, qtbot: QtBot) -> None:
+def test_canvas_opens_fitted_to_screen_and_preserves_fit_after_resize(tmp_path: Path, qtbot: QtBot) -> None:
     value = snapshot(tmp_path, [])
     component = value.documents["card"].model.model_copy(update={
         "size_mm": SizeMM(width=30, height=100),
@@ -153,15 +153,24 @@ def test_canvas_opens_fitted_to_width_and_preserves_fit_after_resize(tmp_path: P
     item = canvas._pixmap_item
     assert item is not None
     qtbot.waitExposed(canvas)
-    qtbot.waitUntil(lambda: canvas.verticalScrollBar().isVisible() and abs(canvas.transform().m11() * item.sceneBoundingRect().width() - canvas.viewport().width()) < 3)
-    assert canvas.verticalScrollBar().isVisible()
-    canvas.resize(900, 500)
-    qtbot.waitUntil(lambda: abs(canvas.transform().m11() * item.sceneBoundingRect().width() - canvas.viewport().width()) < 3)
-    assert canvas.transform().m11() * item.sceneBoundingRect().width() == pytest.approx(canvas.viewport().width(), abs=3)
+
+    def fits_whole() -> bool:
+        scale = canvas.transform().m11()
+        rect, viewport = item.sceneBoundingRect(), canvas.viewport()
+        return (rect.height() * scale <= viewport.height() + 1 and rect.width() * scale <= viewport.width() + 1
+                and abs(rect.height() * scale - viewport.height()) < 6)
+
+    qtbot.waitUntil(fits_whole)
+    assert not canvas.verticalScrollBar().isVisible()
+    canvas.resize(900, 600)
+    qtbot.waitUntil(fits_whole)
     canvas.zoom_by(1.2)
     manual_zoom = canvas.transform().m11()
-    canvas.resize(1000, 600)
+    canvas.resize(1000, 700)
     assert canvas.transform().m11() == pytest.approx(manual_zoom)
+    canvas.fit_page()
+    canvas.resize(800, 500)
+    qtbot.waitUntil(fits_whole)
 
 
 def test_canvas_ruler_labels_each_ten_mm_and_exposes_one_mm_ticks_on_zoom() -> None:
@@ -457,7 +466,7 @@ def test_component_creation_validates_excel_and_enables_image_column(make_editor
     columns = window._cached_columns()
     assert "Изображение" in columns
 
-    dialog = ImageAddDialog(root, window._import_image, window, columns=columns)
+    dialog = ImageAddDialog(root, window._import_images, window, columns=columns)
     qtbot.addWidget(dialog)
     dialog.show()
     assert dialog.content_mode.isEnabled()
@@ -700,7 +709,7 @@ def test_png_progress_reentry_cannot_start_conflicting_operations(make_editor, m
         assert not window.close_tab(window.tabs.indexOf(tab))
         assert not window.open_path(tmp_path)
         with pytest.raises(ProjectError) as error:
-            window._import_single_image(root, tmp_path / "unused.png", "")
+            window._import_images((tmp_path / "unused.png",))
         assert error.value.diagnostic.code == "OPERATION_BUSY"
         return PngArchiveResult(operation.target, "prod", 1, 1)
 
@@ -983,7 +992,7 @@ def test_html_creation_uses_font_list_and_palette_and_whole_point_step(make_edit
 
 
 def test_cancelled_html_palette_does_not_replace_existing_color(tmp_path, qtbot, monkeypatch):
-    dialog = HtmlAddDialog(tmp_path, lambda *_: "")
+    dialog = HtmlAddDialog(tmp_path, lambda *_: ())
     qtbot.addWidget(dialog)
     before = dialog.color.text()
     monkeypatch.setattr(QColorDialog, "getColor", staticmethod(lambda *a, **kw: QColor()))
@@ -1015,7 +1024,7 @@ def test_font_picker_registers_unused_project_font_and_releases_registration(tmp
     monkeypatch.setattr(QFontDatabase, "removeApplicationFont", staticmethod(remove))
     assert "Arial" in available_font_families(tmp_path)
     assert len(added) == 1 and added[0] >= 0 and removed == added
-    dialog = HtmlAddDialog(tmp_path, lambda *_: "")
+    dialog = HtmlAddDialog(tmp_path, lambda *_: ())
     qtbot.addWidget(dialog)
     assert dialog.findChild(QComboBox, "newHtmlFont").findText("Arial") >= 0
     assert len(added) == 2 and removed == added

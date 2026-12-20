@@ -24,6 +24,7 @@ class ResizeGesture:
     local_start: QPointF
     component: ComponentDefinition
     context: object
+    keep_ratio: bool = False
 
 
 @dataclass

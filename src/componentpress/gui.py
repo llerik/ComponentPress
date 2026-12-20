@@ -56,12 +56,12 @@ def _smoke_image_columns(window: MainWindow) -> bool:
 
     document = next((item for item in window.session.documents.values() if item.model.data is not None), None)
     if document is None:
-        image = ImageAddDialog(window.session.snapshot.root, window._import_image, window)
+        image = ImageAddDialog(window.session.snapshot.root, window._import_images, window)
         return not image.content_mode.isEnabled() and image.content_column.count() == 0
     if window.controller.preview is None:
         return False
     data = window.controller.preview.cached_data(window.session.snapshot, document.model.id)
-    image = ImageAddDialog(window.session.snapshot.root, window._import_image, window,
+    image = ImageAddDialog(window.session.snapshot.root, window._import_images, window,
                            columns=data.headers if data is not None else ())
     image.content_mode.setCurrentIndex(image.content_mode.findData("column"))
     return image.content_mode.isEnabled() and image.content_column.isEnabled() and image.content_column.count() > 0

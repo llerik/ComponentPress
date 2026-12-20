@@ -194,19 +194,67 @@ def _resize_group(
     if not isinstance(old, GroupNode):
         raise TreeOperationError("нужно выбрать одну группу")
     frame, transform = old.frame, old.transform
-    scale_x = width_mm / (frame.width_mm * math.hypot(transform.m11, transform.m21))
-    scale_y = height_mm / (frame.height_mm * math.hypot(transform.m12, transform.m22))
+    scale_x, scale_y = width_mm / frame.width_mm, height_mm / frame.height_mm
     ax, ay = frame.x_mm + frame.width_mm * anchor[0], frame.y_mm + frame.height_mm * anchor[1]
-    shift_x = transform.m11 * ax + transform.m12 * ay - transform.m11 * scale_x * ax - transform.m12 * scale_y * ay
-    shift_y = transform.m21 * ax + transform.m22 * ay - transform.m21 * scale_x * ax - transform.m22 * scale_y * ay
-    changes: dict[str, object] = {"x_mm": old.x_mm + shift_x, "y_mm": old.y_mm + shift_y}
-    changes["transform"] = _scaled_transform(transform, scale_x, scale_y)
-    return update_node(component, old.id, **changes)
+    unit = _unit_transform(old)
+    shift_x = (transform.m11 - unit["m11"]) * ax + (transform.m12 - unit["m12"]) * ay
+    shift_y = (transform.m21 - unit["m21"]) * ax + (transform.m22 - unit["m22"]) * ay
+    # Scale lives in child geometry, so text re-wraps instead of being stretched by the group transform.
+    scaled = _scaled_group_content(old, scale_x, scale_y, ax, ay)
+    return update_node(
+        component, old.id, x_mm=old.x_mm + shift_x, y_mm=old.y_mm + shift_y, transform=unit,
+        frame=scaled.frame.model_dump(), children=tuple(child.model_dump(mode="python") for child in scaled.children),
+    )
 
 
-def _scaled_transform(transform: Transform, scale_x: float, scale_y: float) -> dict[str, float]:
-    return {"m11": transform.m11 * scale_x, "m12": transform.m12 * scale_y,
-            "m21": transform.m21 * scale_x, "m22": transform.m22 * scale_y}
+def _unit_transform(node: GroupNode) -> dict[str, float]:
+    """Keep rotation and shear direction while dropping a legacy group scale."""
+    transform = node.transform
+    scale_x, scale_y = _transform_scales(node)
+    return {"m11": transform.m11 / scale_x, "m12": transform.m12 / scale_y,
+            "m21": transform.m21 / scale_x, "m22": transform.m22 / scale_y}
+
+
+def _scaled_group_content(group: GroupNode, scale_x: float, scale_y: float, ax: float, ay: float) -> GroupNode:
+    frame = group.frame
+    scaled_frame = frame.model_copy(update={
+        "x_mm": ax + (frame.x_mm - ax) * scale_x, "y_mm": ay + (frame.y_mm - ay) * scale_y,
+        "width_mm": frame.width_mm * scale_x, "height_mm": frame.height_mm * scale_y,
+    })
+    children = tuple(_scaled_child(child, scale_x, scale_y, ax, ay) for child in group.children)
+    return group.model_copy(update={"children": children, "frame": scaled_frame})
+
+
+def _scaled_child(node: Node, scale_x: float, scale_y: float, ax: float, ay: float) -> Node:
+    """Scale a child about a parent-local anchor; rotated children are scaled along their own axes."""
+    factor_x, factor_y = _axis_factors(node.transform, scale_x, scale_y)
+    center_x, center_y = _bounds_center(node)
+    resized = _scaled_content(node, factor_x, factor_y)
+    new_x, new_y = _bounds_center(resized)
+    target_x, target_y = ax + (center_x - ax) * scale_x, ay + (center_y - ay) * scale_y
+    return resized.model_copy(update={"x_mm": resized.x_mm + target_x - new_x, "y_mm": resized.y_mm + target_y - new_y})
+
+
+def _axis_factors(transform: Transform, scale_x: float, scale_y: float) -> tuple[float, float]:
+    first = math.hypot(transform.m11 * scale_x, transform.m21 * scale_y) / math.hypot(transform.m11, transform.m21)
+    second = math.hypot(transform.m12 * scale_x, transform.m22 * scale_y) / math.hypot(transform.m12, transform.m22)
+    return first, second
+
+
+def _bounds_center(node: Node) -> tuple[float, float]:
+    left, top, width, height = local_bounds(node)
+    return Affine.node(node).point(left + width / 2, top + height / 2)
+
+
+def _scaled_content(node: Node, factor_x: float, factor_y: float) -> Node:
+    if isinstance(node, GroupNode):
+        left, top, width, height = local_bounds(node)
+        return _scaled_group_content(node, factor_x, factor_y, left + width / 2, top + height / 2)
+    if isinstance(node, LineNode):
+        return node.model_copy(update={"dx_mm": node.dx_mm * factor_x, "dy_mm": node.dy_mm * factor_y})
+    if isinstance(node, (HtmlNode, ImageNode, ShapeNode)):
+        return node.model_copy(update={"width_mm": node.width_mm * factor_x, "height_mm": node.height_mm * factor_y})
+    raise TypeError(f"unsupported node: {type(node).__name__}")
 
 
 def _resize_line(

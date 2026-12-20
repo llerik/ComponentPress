@@ -93,6 +93,7 @@ class HtmlNode(PositionedNode):
     font_underline: bool = False
     color: str = "#111111"
     text_align: Literal["left", "center", "right"] = "left"
+    text_valign: Literal["top", "center", "bottom"] = "top"
     html: str
     content_mode: Literal["manual", "column"] = "manual"
     content_column: str | None = None

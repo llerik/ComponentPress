@@ -803,14 +803,6 @@
       "line": 58
     },
     {
-      "rule": "F401",
-      "path": "src/componentpress/user_preferences.py",
-      "scope": "",
-      "context": "Import(names=[alias(name='json')])",
-      "message": "`json` imported but unused",
-      "line": 5
-    },
-    {
       "rule": "E402",
       "path": "tests/conftest.py",
       "scope": "",
@@ -985,14 +977,6 @@
       "context": "ImportFrom(module='PySide6.QtCore', names=[alias(name='QSettings'), alias(name='QTimer')], level=0)",
       "message": "`PySide6.QtCore.QSettings` imported but unused",
       "line": 6
-    },
-    {
-      "rule": "F401",
-      "path": "tests/test_stage16_core.py",
-      "scope": "",
-      "context": "ImportFrom(module='componentpress.domain.nodes', names=[alias(name='GroupNode'), alias(name='ShapeNode'), alias(name='ImageNode')], level=0)",
-      "message": "`componentpress.domain.nodes.GroupNode` imported but unused",
-      "line": 10
     },
     {
       "rule": "F821",

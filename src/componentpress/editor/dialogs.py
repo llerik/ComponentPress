@@ -93,11 +93,11 @@ class ResourcePickerDialog(QDialog):
         self.accept()
 
     def _import(self) -> None:
-        source, _ = QFileDialog.getOpenFileName(self, tr("ui.image_import_one"), "", tr("ui.image_filter"))
-        if not source:
+        sources, _ = QFileDialog.getOpenFileNames(self, tr("ui.image_import_one"), "", tr("ui.image_filter"))
+        if not sources:
             return
         try:
-            self.selected_path = self.importer(Path(source), "")
+            self.selected_path = self.importer(tuple(map(Path, sources)))[0]
         except Exception as exc:
             QMessageBox.critical(self, tr("ui.image_import_error"), format_error(exc))
             return
@@ -808,11 +808,11 @@ class ImageManagerDialog(QDialog):
             QMessageBox.warning(self, tr("ui.image_manager_remove_title"), format_error(exc))
 
     def _add_image(self) -> None:
-        source, _ = QFileDialog.getOpenFileName(self, tr("ui.image_manager_add_title"), "", tr("ui.image_filter"))
-        if not source:
+        sources, _ = QFileDialog.getOpenFileNames(self, tr("ui.image_manager_add_title"), "", tr("ui.image_filter"))
+        if not sources:
             return
         try:
-            self.importer(Path(source), "")
+            self.importer(tuple(map(Path, sources)))
             self.refresh()
         except Exception as exc:
             QMessageBox.warning(self, tr("ui.image_manager_add_title"), format_error(exc))
@@ -838,7 +838,7 @@ class ImageManagerDialog(QDialog):
         self.set_import_progress(len(paths or ()), len(paths or ()), tr("ui.image_import_complete", count=len(paths or ())))
 
 class ImageAddDialog(QDialog):
-    def __init__(self, root: Path, importer: Callable[[Path, str], str], parent=None, *, columns: tuple[str, ...] = (), images: tuple[str, ...] | None = None):
+    def __init__(self, root: Path, importer: Callable[[tuple[Path, ...]], tuple[str, ...]], parent=None, *, columns: tuple[str, ...] = (), images: tuple[str, ...] | None = None):
         super().__init__(parent)
         self.root = root
         self.importer = importer
@@ -912,7 +912,7 @@ class ImageAddDialog(QDialog):
 
 
 class HtmlAddDialog(QDialog):
-    def __init__(self, root: Path, importer: Callable[[Path, str], str], parent=None, *, columns: tuple[str, ...] = (), images: tuple[str, ...] | None = None):
+    def __init__(self, root: Path, importer: Callable[[tuple[Path, ...]], tuple[str, ...]], parent=None, *, columns: tuple[str, ...] = (), images: tuple[str, ...] | None = None):
         super().__init__(parent)
         self.root = root
         self.importer = importer

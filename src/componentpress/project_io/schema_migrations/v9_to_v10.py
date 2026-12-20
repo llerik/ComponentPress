@@ -5,9 +5,9 @@ from ruamel.yaml.comments import CommentedMap
 
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.project_io.paths import PROJECT_MANIFEST, project_manifest_path, resolve_project_path
-from componentpress.project_io.yaml_codec import _load, dump_yaml, parse_project
+from componentpress.project_io.yaml_codec import _load, dump_yaml
 
-from .schema9_compat import reject_schema10_component_fields
+from .legacy_schema import SCHEMA10_HTML_FIELDS, parse_legacy_project, reject_html_fields
 from .validation import validate_converted
 
 
@@ -33,8 +33,8 @@ def prepare(root: Path) -> tuple[list[tuple[str, bytes]], str]:
         raise _error("SCHEMA_MIGRATION_INVALID", "путь компонента повреждён", manifest)
     targets = [_convert(PROJECT_MANIFEST, manifest, tree)]
     targets.extend(_convert_component(root, relative) for relative in paths)
-    project, _ = parse_project(targets[0][1].decode("utf-8"), manifest)
-    validate_converted(root, project, targets[1:], schema_version=10)
+    project, _ = parse_legacy_project(targets[0][1].decode("utf-8"), manifest, TARGET_VERSION)
+    validate_converted(root, project, targets[1:], schema_version=TARGET_VERSION)
     return targets, project.id
 
 
@@ -42,7 +42,7 @@ def _convert_component(root: Path, relative: str) -> tuple[str, bytes]:
     path = resolve_project_path(root, relative)
     tree = _read_tree(path)
     _require_schema(tree, path)
-    reject_schema10_component_fields(tree, path)
+    reject_html_fields(tree, path, SCHEMA10_HTML_FIELDS, SOURCE_VERSION)
     return _convert(relative, path, tree)
 
 
@@ -57,7 +57,8 @@ def _convert(relative: str, path: Path, tree: CommentedMap) -> tuple[str, bytes]
 
 def validate_staged(root: Path, files: list[dict], project_id: str | None) -> None:
     manifest = next(item for item in files if item["target"] == PROJECT_MANIFEST)
-    model, _ = parse_project((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST)
+    model, _ = parse_legacy_project((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST,
+                                    TARGET_VERSION)
     if model.id != project_id:
         raise _error("SCHEMA_MIGRATION_CONFLICT", "ID проекта изменился", root / PROJECT_MANIFEST)
     components = [(item["target"], (root / item["staged"]).read_bytes())
@@ -65,7 +66,7 @@ def validate_staged(root: Path, files: list[dict], project_id: str | None) -> No
     expected = {PROJECT_MANIFEST, *(item.path for item in model.components)}
     if expected != {item["target"] for item in files}:
         raise _error("SCHEMA_MIGRATION_CONFLICT", "набор компонентов изменился", root / PROJECT_MANIFEST)
-    validate_converted(root, model, components, schema_version=10)
+    validate_converted(root, model, components, schema_version=TARGET_VERSION)
 
 
 def _read_tree(path: Path) -> CommentedMap:

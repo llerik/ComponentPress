@@ -233,11 +233,32 @@ class ProjectService:
         snapshot = getattr(self.projects, "open_for_editor", self.projects.open)(root)
         with self.write_lock(snapshot.root):
             relative = self.resources.import_image(snapshot.root, source, folder)
-        if relative not in snapshot.model.images:
-            # A completed file copy can be registered later; don't risk deleting a
-            # file another open instance may have started using.
-            self.projects.save_project(snapshot, images=(*snapshot.model.images, relative))
+        # A completed file copy can be registered later; don't risk deleting a
+        # file another open instance may have started using.
+        self._register_images(snapshot, (relative,))
         return relative
+
+    @_logged("import_images")
+    def import_images(self, root: Path, sources: tuple[Path, ...]) -> tuple[str, ...]:
+        snapshot = getattr(self.projects, "open_for_editor", self.projects.open)(root)
+        with self.write_lock(snapshot.root):
+            paths = self.resources.import_images(snapshot.root, sources)
+        self._register_images(snapshot, paths)
+        return paths
+
+    def _register_images(self, snapshot: ProjectSnapshot, paths: tuple[str, ...]) -> None:
+        """Register newly imported images with one manifest write, giving each a default key."""
+        from componentpress.domain.project import IconDefinition, default_image_key
+
+        new_paths = tuple(dict.fromkeys(path for path in paths if path not in snapshot.model.images))
+        if not new_paths:
+            return
+        icons = dict(snapshot.model.icons)
+        keyed = {icon.path for icon in icons.values()}
+        for path in new_paths:
+            if path not in keyed:
+                icons[default_image_key(path, icons)] = IconDefinition(path=path)
+        self.projects.save_project(snapshot, images=(*snapshot.model.images, *new_paths), icons=icons)
 
     @_logged("import_image_folder")
     def import_image_folder(
@@ -247,9 +268,7 @@ class ProjectService:
         snapshot = getattr(self.projects, "open_for_editor", self.projects.open)(root)
         with self.write_lock(root.resolve()):
             paths = self.resources.import_image_folder(root.resolve(), source, folder, cancellation=cancellation, on_progress=on_progress)
-        new_paths = tuple(path for path in paths if path not in snapshot.model.images)
-        if new_paths:
-            self.projects.save_project(snapshot, images=(*snapshot.model.images, *new_paths))
+        self._register_images(snapshot, paths)
         return paths
 
     @_logged("remove")

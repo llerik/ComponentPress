@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import zipfile
 
@@ -25,27 +26,67 @@ from componentpress.versioning.repository import _manifest_for
 DEMO = Path(__file__).resolve().parents[1] / "examples" / "demo-game"
 
 
-def test_schema9_project_is_upgraded_to_10_on_open_without_retaining_old_files(tmp_path):
+def _downgrade(root: Path, version: int, margin: str = "5") -> None:
+    """Write the demo project as an older schema with the shared schema 10 print margin."""
+    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
+        text = path.read_text(encoding="utf-8").replace("schema_version: 11", f"schema_version: {version}", 1)
+        text = re.sub(r"  margin_top_mm: 5\n(  margin_\w+_mm: 5\n){3}", f"  margin_mm: {margin}\n", text)
+        path.write_text(text, encoding="utf-8")
+
+
+def test_schema10_project_splits_print_margin_into_each_edge(tmp_path):
+    root = tmp_path / "schema10"
+    shutil.copytree(DEMO, root)
+    _downgrade(root, 10, "7.5")
+    snapshot = FileProjectRepository().open(root)
+    settings = snapshot.model.print
+    assert (settings.margin_top_mm, settings.margin_right_mm, settings.margin_bottom_mm, settings.margin_left_mm) == (7.5,) * 4
+    manifest = (root / "project.cpress").read_text(encoding="utf-8")
+    assert "margin_mm" not in manifest and "schema_version: 11" in manifest
+
+
+def test_schema8_project_reaches_current_schema_with_custom_margin(tmp_path):
+    root = tmp_path / "schema8"
+    shutil.copytree(DEMO, root)
+    _downgrade(root, 8, "4")
+    snapshot = FileProjectRepository().open(root)
+    assert snapshot.model.schema_version == 11
+    assert snapshot.model.print.margin_left_mm == 4 and snapshot.model.print.margin_bottom_mm == 4
+
+
+def test_schema10_to11_rejects_new_fields_without_writing(tmp_path):
+    root = tmp_path / "invalid-schema10"
+    shutil.copytree(DEMO, root)
+    _downgrade(root, 10)
+    component = root / "components/forest-card.yaml"
+    component.write_text(component.read_text(encoding="utf-8").replace(
+        "        font_size_pt: 14", "        font_size_pt: 14\n        text_valign: center", 1,
+    ), encoding="utf-8")
+    originals = {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    with pytest.raises(ProjectError) as error:
+        FileProjectRepository().open(root)
+    assert error.value.diagnostic.code == "SCHEMA_MIGRATION_INVALID"
+    assert {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()} == originals
+
+
+def test_schema9_project_is_upgraded_to_current_on_open_without_retaining_old_files(tmp_path):
     root = tmp_path / "legacy-schema"
     shutil.copytree(DEMO, root)
-    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        text = path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 9", 1)
-        path.write_text(text, encoding="utf-8")
+    _downgrade(root, 9)
 
     snapshot = FileProjectRepository().open(root)
 
-    assert snapshot.model.schema_version == 10
+    assert snapshot.model.schema_version == 11
     manifest = (root / "project.cpress").read_text(encoding="utf-8")
     component = (root / "components/forest-card.yaml").read_text(encoding="utf-8")
-    assert "schema_version: 10" in manifest and "schema_version: 10" in component
+    assert "schema_version: 11" in manifest and "schema_version: 11" in component
     assert not list((root / ".componentpress/migrations").glob("*/"))
 
 
 def test_schema9_to10_rejects_new_fields_without_writing(tmp_path):
     root = tmp_path / "invalid-schema9"
     shutil.copytree(DEMO, root)
-    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 9", 1), encoding="utf-8")
+    _downgrade(root, 9)
     component = root / "components/forest-card.yaml"
     component.write_text(component.read_text(encoding="utf-8").replace(
         "        font_size_pt: 14", "        font_size_pt: 14\n        font_bold: true", 1,
@@ -60,8 +101,7 @@ def test_schema9_to10_rejects_new_fields_without_writing(tmp_path):
 def test_registered_schema_migration_resumes_after_partial_file_replacement(tmp_path, monkeypatch):
     root = tmp_path / "interrupted-schema"
     shutil.copytree(DEMO, root)
-    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 8", 1), encoding="utf-8")
+    _downgrade(root, 8)
     import componentpress.project_io.schema_migration_engine as engine
     write = engine.atomic_write
     calls = 0
@@ -78,15 +118,14 @@ def test_registered_schema_migration_resumes_after_partial_file_replacement(tmp_
         FileProjectRepository().open(root)
     monkeypatch.setattr(engine, "atomic_write", write)
     snapshot = FileProjectRepository().open(root)
-    assert snapshot.model.schema_version == 10
+    assert snapshot.model.schema_version == 11
     assert not (root / ".componentpress/migrations/active.json").exists()
 
 
 def test_incomplete_registered_migration_path_is_rejected_before_any_write(tmp_path, monkeypatch):
     root = tmp_path / "unreachable-schema"
     shutil.copytree(DEMO, root)
-    for path in (root / "project.cpress", *sorted((root / "components").glob("*.yaml"))):
-        path.write_text(path.read_text(encoding="utf-8").replace("schema_version: 10", "schema_version: 8", 1), encoding="utf-8")
+    _downgrade(root, 8)
     before = {path.relative_to(root): path.read_bytes() for path in root.rglob("*") if path.is_file()}
     import componentpress.project_io.schema_migration_engine as engine
     monkeypatch.setattr(engine, "MIGRATIONS_BY_SOURCE", {8: engine.MIGRATIONS_BY_SOURCE[8]})
@@ -121,7 +160,7 @@ def test_manifest_symbolic_link_is_rejected_without_following_it(tmp_path):
     root = tmp_path / "linked"
     root.mkdir()
     target = tmp_path / "outside.cpress"
-    target.write_text("schema_version: 10\n", encoding="utf-8")
+    target.write_text("schema_version: 11\n", encoding="utf-8")
     try:
         (root / "project.cpress").symlink_to(target)
     except OSError:
@@ -129,14 +168,14 @@ def test_manifest_symbolic_link_is_rejected_without_following_it(tmp_path):
     with pytest.raises(ProjectError) as error:
         FileProjectRepository().open(root)
     assert error.value.diagnostic.code == "PROJECT_MANIFEST_LINK"
-    assert target.read_text(encoding="utf-8") == "schema_version: 10\n"
+    assert target.read_text(encoding="utf-8") == "schema_version: 11\n"
 
 
 def test_invalid_manifest_is_rejected_before_transaction_recovery(tmp_path):
     root = tmp_path / "damaged"
     shutil.copytree(DEMO, root)
     manifest = root / "project.cpress"
-    manifest.write_text("schema_version: 10\nid: [\n", encoding="utf-8")
+    manifest.write_text("schema_version: 11\nid: [\n", encoding="utf-8")
     manifest_bytes = manifest.read_bytes()
     orphan = root / "components/orphan.yaml"
     orphan_bytes = b"orphan\n"
@@ -187,7 +226,7 @@ def test_program_preferences_round_trip_and_recover_corrupt_values(tmp_path, mon
     assert defaults == ProgramPreferences()
     saved = ProgramPreferences(
         language="en", theme="dark",
-        print_settings=PrintSettings(cut_lines=False, dpi=450, margin_mm=7),
+        print_settings=PrintSettings(cut_lines=False, dpi=450, margin_top_mm=7),
         png_workers=5,
     )
     assert save_preferences(saved, settings)
@@ -202,6 +241,16 @@ def test_program_preferences_round_trip_and_recover_corrupt_values(tmp_path, mon
     assert events and events[-1]["code"] == "PROGRAM_SETTINGS_INVALID"
 
 
+def test_preferences_with_shared_margin_keep_other_values(tmp_path):
+    settings = QSettings(str(tmp_path / "legacy.ini"), QSettings.Format.IniFormat)
+    legacy = ProgramPreferences(language="en", theme="dark", png_workers=6).model_dump(mode="json")
+    legacy["print_settings"] = {key: value for key, value in legacy["print_settings"].items() if not key.startswith("margin_")}
+    legacy["print_settings"]["margin_mm"] = 8
+    settings.setValue("program/preferences", json.dumps(legacy))
+    loaded = load_preferences(settings)
+    assert (loaded.language, loaded.theme, loaded.png_workers) == ("en", "dark", 6)
+    margins = loaded.print_settings
+    assert (margins.margin_top_mm, margins.margin_right_mm, margins.margin_bottom_mm, margins.margin_left_mm) == (8, 8, 8, 8)
 def test_settings_dialog_applies_theme_on_ok_and_leaves_cancel_untouched(tmp_path, qtbot):
     from test_stage14_ui import make_window
 

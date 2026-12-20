@@ -15,7 +15,7 @@ from componentpress.domain.values import CellValue, DataRow, DataSheetSnapshot
 
 def _project(keys: dict[str, IconDefinition]) -> ProjectDefinition:
     return ProjectDefinition(
-        schema_version=10,
+        schema_version=11,
         id="game",
         name="Game",
         version="1.0",
@@ -26,7 +26,7 @@ def _project(keys: dict[str, IconDefinition]) -> ProjectDefinition:
 
 def _html_component(html: str, *, column: str | None = None, bound: bool = False) -> ComponentDefinition:
     return ComponentDefinition(
-        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=40, height=30),
+        schema_version=11, id="card", name="Card", size_mm=SizeMM(width=40, height=30),
         data=DataBinding(sheet="Cards") if column or bound else None,
         elements=(HtmlNode(
             id="text", name="Text", type="html", x_mm=0, y_mm=0,
@@ -62,13 +62,13 @@ def test_image_key_accepts_only_ascii_letters_digits_underscore_and_hyphen(inval
 ))
 def test_registered_images_must_be_flat_png_or_jpeg_paths(path: str) -> None:
     with pytest.raises(ValidationError):
-        ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=(path,))
+        ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0", images=(path,))
 
 
 def test_key_must_reference_a_registered_image() -> None:
     with pytest.raises(ValidationError):
         ProjectDefinition(
-            schema_version=10, id="game", name="Game", version="1.0",
+            schema_version=11, id="game", name="Game", version="1.0",
             icons={"magic": IconDefinition(path="assets/images/magic.png")},
         )
 
@@ -150,7 +150,7 @@ def test_variable_value_is_not_reparsed_as_an_image_key() -> None:
     from componentpress.bindings.resolver import BindingLocation, BindingResolver
 
     project = ProjectDefinition(
-        schema_version=10, id="game", name="Game", version="1.0",
+        schema_version=11, id="game", name="Game", version="1.0",
         variables={"label": "{image_2}"}, images=("assets/images/magic.png",),
         icons={"image_2": IconDefinition(path="assets/images/magic.png")},
     )
@@ -221,7 +221,8 @@ def test_unregistered_file_can_be_registered_again_and_keys_follow_registration(
 
     assert service.import_image(root, source) == relative
     session = service.open_session(root)
-    service.add_image_key(session, "IMAGE_2", relative)
+    assert tuple(session.snapshot.model.icons) == ("magic",)
+    service.update_image_key(session, "magic", "IMAGE_2")
     assert tuple(session.snapshot.model.icons) == ("image_2",)
     from componentpress.domain.nodes import HtmlNode
 
@@ -256,7 +257,7 @@ def test_image_key_edit_renames_atomically_and_rejects_collisions(tmp_path: Path
     assert image.save(str(source), "PNG")
     relative = service.import_image(root, source)
     session = service.open_session(root)
-    service.add_image_key(session, "magic", relative)
+    assert session.snapshot.model.icons["magic"].path == relative
 
     service.update_image_key(session, "magic", "MAGIC")
     edited = session.snapshot.model.icons["magic"]
@@ -273,3 +274,58 @@ def test_image_key_edit_renames_atomically_and_rejects_collisions(tmp_path: Path
         service.add_image_key(session, "other", relative)
     assert session.snapshot is original_snapshot
     assert (root / "project.cpress").read_bytes() == original_file
+
+
+def _save_png(path: Path, color: str) -> None:
+    image = QImage(4, 4, QImage.Format.Format_ARGB32)
+    image.fill(QColor(color))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    assert image.save(str(path))
+
+
+@pytest.mark.parametrize(("relative", "existing", "expected"), [
+    ("assets/images/Dark  Forest!!.PNG", (), "dark_forest"),
+    ("assets/images/Лес 01.png", (), "01"),
+    ("assets/images/Лес.png", ("IMAGE",), "image_2"),
+    ("assets/images/hero.png", ("Hero", "hero_2"), "hero_3"),
+    ("assets/images/a-b_c.jpg", (), "a-b_c"),
+])
+def test_default_image_key_is_normalized_and_unique(relative: str, existing: tuple[str, ...], expected: str) -> None:
+    from componentpress.domain.project import default_image_key
+
+    assert default_image_key(relative, existing) == expected
+
+
+def test_import_several_images_registers_them_once_with_default_keys(tmp_path: Path) -> None:
+    from componentpress.bootstrap import project_service
+
+    service = project_service()
+    root = tmp_path / "project"
+    service.create(root, "Game")
+    first, second = tmp_path / "a" / "Sun.png", tmp_path / "b" / "moon.png"
+    _save_png(first, "#FFFF00")
+    _save_png(second, "#0000FF")
+    paths = service.import_images(root, (first, second))
+    model = service.open(root).model
+    assert paths == ("assets/images/Sun.png", "assets/images/moon.png")
+    assert model.images[-2:] == paths
+    assert {name: icon.path for name, icon in model.icons.items()} == {"sun": paths[0], "moon": paths[1]}
+    assert service.import_images(root, (first,)) == paths[:1]
+    assert service.open(root).model.icons == model.icons
+
+
+def test_import_several_images_publishes_nothing_when_one_conflicts(tmp_path: Path) -> None:
+    from componentpress.bootstrap import project_service
+    from componentpress.domain.diagnostics import ProjectError
+
+    service = project_service()
+    root = tmp_path / "project"
+    service.create(root, "Game")
+    good, clash = tmp_path / "good.png", tmp_path / "clash.png"
+    _save_png(good, "#00FF00")
+    _save_png(clash, "#FF0000")
+    _save_png(root / "assets" / "images" / "clash.png", "#000000")
+    with pytest.raises(ProjectError):
+        service.import_images(root, (good, clash))
+    assert not (root / "assets" / "images" / "good.png").exists()
+    assert service.open(root).model.images == ()

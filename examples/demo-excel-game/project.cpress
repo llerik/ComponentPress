@@ -1,7 +1,7 @@
 %YAML 1.2
 ---
 # Пример проекта второго этапа; расширен для демонстрации этапа 6
-schema_version: 10
+schema_version: 11
 id: demo-game
 name: "Лесная игра"
 version: "0.1.0"
@@ -175,7 +175,10 @@ components:
 print:
   paper: A4
   orientation: portrait
-  margin_mm: 5.0
+  margin_top_mm: 5.0
+  margin_right_mm: 5.0
+  margin_bottom_mm: 5.0
+  margin_left_mm: 5.0
   gap_mm: 3.0
   dpi: 300
   cut_lines: true

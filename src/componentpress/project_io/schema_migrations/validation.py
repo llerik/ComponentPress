@@ -9,9 +9,10 @@ from componentpress.domain.html_resources import html_image_sources
 from componentpress.domain.nodes import GroupNode, HtmlNode, ImageNode
 from componentpress.domain.project import ProjectDefinition
 from componentpress.project_io.paths import check_exact_case, resolve_project_path
+from componentpress.domain.schema import SCHEMA_VERSION
 from componentpress.project_io.yaml_codec import parse_component
 
-from .schema9_compat import parse_component9
+from .legacy_schema import parse_legacy_component
 
 
 def validate_converted(root: Path, project: ProjectDefinition, components: list[tuple[str, bytes]], *,
@@ -19,9 +20,12 @@ def validate_converted(root: Path, project: ProjectDefinition, components: list[
     for relative in (*project.images, *(icon.path for icon in project.icons.values())):
         check_exact_case(root, relative)
         resolve_project_path(root, relative)
-    parse = parse_component9 if schema_version == 9 else parse_component
     for relative, data in components:
-        model, _ = parse(data.decode("utf-8"), root / relative, project.variables)
+        text = data.decode("utf-8")
+        if schema_version == SCHEMA_VERSION:
+            model, _ = parse_component(text, root / relative, project.variables)
+        else:
+            model, _ = parse_legacy_component(text, root / relative, project.variables, schema_version)
         reference = next(item for item in project.components if item.path == relative)
         if model.id != reference.id:
             raise ProjectError(Diagnostic("COMPONENT_ID_MISMATCH", "ID в реестре не совпадает с документом", root / relative))

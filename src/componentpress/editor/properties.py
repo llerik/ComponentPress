@@ -64,6 +64,26 @@ def _format_button(key, label, icon, changed):
     return button
 
 
+def _alignment_buttons(owner: QWidget, row: QHBoxLayout, name: str,
+                       options: tuple[tuple[str, str, str], ...]) -> tuple[QButtonGroup, dict[str, QPushButton]]:
+    group = QButtonGroup(owner)
+    buttons: dict[str, QPushButton] = {}
+    for value, label_key, icon in options:
+        button = QPushButton()
+        button.setObjectName(f"{name}{value.title()}")
+        button.setCheckable(True)
+        button.setProperty("alignment", value)
+        set_themed_icon(button, icon)
+        button.setIconSize(QSize(20, 20))
+        button.setFixedSize(32, 32)
+        button.setToolTip(tr(label_key))
+        button.setAccessibleName(tr(label_key))
+        group.addButton(button)
+        buttons[value] = button
+        row.addWidget(button)
+    return group, buttons
+
+
 class ComponentProperties(QWidget):
     nameChanged = Signal(str)
     sizeChanged = Signal(float, float)
@@ -271,24 +291,21 @@ class ElementProperties(QWidget):
         color_row.setSpacing(6)
         color_row.addWidget(self.color_swatch)
         color_row.addWidget(self.color_edit)
-        self.alignment_group = QButtonGroup(self)
-        self.alignment_buttons: dict[str, QPushButton] = {}
         alignment_widget = QWidget()
         alignment_row = QHBoxLayout(alignment_widget)
         alignment_row.setContentsMargins(0, 0, 0, 0)
-        for value, label, icon in (("left", tr("ui.text_align_left"), "format_align_left.png"), ("center", tr("ui.text_align_center"), "format_align_center.png"), ("right", tr("ui.text_align_right"), "format_align_right.png")):
-            button = QPushButton()
-            button.setObjectName(f"htmlAlign{value.title()}")
-            button.setCheckable(True)
-            button.setProperty("alignment", value)
-            set_themed_icon(button, icon)
-            button.setIconSize(QSize(20, 20))
-            button.setFixedSize(32, 32)
-            button.setToolTip(label)
-            button.setAccessibleName(label)
-            self.alignment_group.addButton(button)
-            self.alignment_buttons[value] = button
-            alignment_row.addWidget(button)
+        self.alignment_group, self.alignment_buttons = _alignment_buttons(self, alignment_row, "htmlAlign", (
+            ("left", "ui.text_align_left", "format_align_left.png"),
+            ("center", "ui.text_align_center", "format_align_center.png"),
+            ("right", "ui.text_align_right", "format_align_right.png"),
+        ))
+        alignment_row.addSpacing(12)
+        self.valign_group, self.valign_buttons = _alignment_buttons(self, alignment_row, "htmlVAlign", (
+            ("top", "ui.text_valign_top", "vertical_align_top.png"),
+            ("center", "ui.text_valign_center", "vertical_align_center.png"),
+            ("bottom", "ui.text_valign_bottom", "vertical_align_bottom.png"),
+        ))
+        alignment_row.addStretch(1)
         self.lock_button = QPushButton()
         self.lock_button.setObjectName("elementLocked")
         self.lock_button.setCheckable(True)
@@ -386,6 +403,9 @@ class ElementProperties(QWidget):
         self.no_fill_button.clicked.connect(lambda: self.nodeChanged.emit({"fill": None}))
         self.alignment_group.buttonClicked.connect(
             lambda button: self.nodeChanged.emit({"text_align": button.property("alignment")})
+        )
+        self.valign_group.buttonClicked.connect(
+            lambda button: self.nodeChanged.emit({"text_valign": button.property("alignment")})
         )
         self.apply_html.clicked.connect(lambda: self.nodeChanged.emit({"html": self.html_edit.toPlainText()}))
         self.insert_image.clicked.connect(self.insertImageRequested)
@@ -567,7 +587,7 @@ class ElementProperties(QWidget):
             self.content_mode, self.content_column, self.lock_button, self.condition_column,
             self.condition_operator, self.condition_value, self.optional_image, self.stroke_color,
             self.fill_color, self.stroke_width, self.stroke_style, self.line_dx, self.line_dy,
-            *self.alignment_buttons.values(),
+            *self.alignment_buttons.values(), *self.valign_buttons.values(),
         )
 
     def _show_node_lock(self, node: Node, component: ComponentDefinition | None) -> None:
@@ -597,7 +617,7 @@ class ElementProperties(QWidget):
     def _show_node_geometry(self, node: Node) -> None:
         self.x_spin.setValue(node.x_mm)
         self.y_spin.setValue(node.y_mm)
-        sized = isinstance(node, (ImageNode, HtmlNode, GroupNode))
+        sized = isinstance(node, (ImageNode, HtmlNode, GroupNode, ShapeNode))
         self.form.setRowVisible(self.width_spin, sized)
         self.form.setRowVisible(self.height_spin, sized)
         self.rotation_spin.setValue(math.degrees(math.atan2(node.transform.m21, node.transform.m11)) % 360)
@@ -720,22 +740,14 @@ class ElementProperties(QWidget):
     def _show_html_visibility(self, html: bool, mode: str) -> None:
         for widget in (self.font_combo, self.font_spin, self.format_widget, self.color_widget):
             self.form.setRowVisible(widget, html)
-        for button in self.alignment_buttons.values():
+        for button in (*self.alignment_buttons.values(), *self.valign_buttons.values()):
             button.setVisible(html)
         self.form.setRowVisible(self.alignment_widget, html)
         for widget in (self.html_edit, self.insert_image, self.apply_html):
             widget.setVisible(html and mode == "manual")
 
     def _show_html_values(self, node: HtmlNode, font_families: tuple[str, ...]) -> None:
-        self.font_combo.clear()
-        families = list(font_families or sorted(QFontDatabase.families(), key=str.casefold))
-        for family in families:
-            self.font_combo.addItem(family, family)
-            self.font_combo.setItemData(self.font_combo.count() - 1, QFont(family), Qt.ItemDataRole.FontRole)
-        if node.font_family not in families:
-            self.font_combo.insertItem(0, tr("ui.font_unavailable", font=node.font_family), node.font_family)
-        self.font_combo.setCurrentIndex(max(0, self.font_combo.findData(node.font_family)))
-        self.font_combo.setToolTip(tr("ui.font_preserved") if node.font_family not in families else "")
+        self._show_font_family(node, font_families)
         self.font_spin.setValue(node.font_size_pt)
         for key, button in self.format_buttons.items():
             button.setChecked(getattr(node, key))
@@ -746,6 +758,19 @@ class ElementProperties(QWidget):
         self.html_edit.setPlainText(node.html)
         for value, button in self.alignment_buttons.items():
             button.setChecked(node.text_align == value)
+        for value, button in self.valign_buttons.items():
+            button.setChecked(node.text_valign == value)
+
+    def _show_font_family(self, node: HtmlNode, font_families: tuple[str, ...]) -> None:
+        self.font_combo.clear()
+        families = list(font_families or sorted(QFontDatabase.families(), key=str.casefold))
+        for family in families:
+            self.font_combo.addItem(family, family)
+            self.font_combo.setItemData(self.font_combo.count() - 1, QFont(family), Qt.ItemDataRole.FontRole)
+        if node.font_family not in families:
+            self.font_combo.insertItem(0, tr("ui.font_unavailable", font=node.font_family), node.font_family)
+        self.font_combo.setCurrentIndex(max(0, self.font_combo.findData(node.font_family)))
+        self.font_combo.setToolTip(tr("ui.font_preserved") if node.font_family not in families else "")
 
     def set_edit_locked(self, locked: bool) -> None:
         for widget in (
@@ -756,7 +781,7 @@ class ElementProperties(QWidget):
             self.font_combo, self.font_spin, self.color_edit, self.color_swatch,
             *self.format_buttons.values(),
             self.html_edit, self.insert_image, self.apply_html,
-            *self.alignment_buttons.values(),
+            *self.alignment_buttons.values(), *self.valign_buttons.values(),
             *self.position_buttons.values(), self.center_horizontal_button, self.center_vertical_button,
         ):
             widget.setEnabled(not locked)

@@ -26,7 +26,7 @@ def test_positioned_resize_keeps_world_anchor_with_shear(anchor):
         transform={"m11": 1.5, "m12": 0.4, "m21": 0.2, "m22": 1.2},
     )
     component = ComponentDefinition(
-        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
+        schema_version=11, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
         elements=(shape,),
     )
 
@@ -44,7 +44,7 @@ def test_line_resize_keeps_world_anchor_and_signed_direction(dx, dy, anchor):
         transform={"m11": 1.5, "m12": 0.4, "m21": 0.2, "m22": 1.2},
     )
     component = ComponentDefinition(
-        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
+        schema_version=11, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
         elements=(line,),
     )
 
@@ -70,7 +70,7 @@ def test_group_resize_keeps_world_anchor_with_shear(anchor):
         children=(shape,),
     )
     component = ComponentDefinition(
-        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
+        schema_version=11, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
         elements=(group,),
     )
 
@@ -84,7 +84,7 @@ def _canvas(qtbot, node=None):
         id="shape", name="Shape", type="rectangle", x_mm=20, y_mm=20, width_mm=20, height_mm=20,
     )
     component = ComponentDefinition(
-        schema_version=10, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
+        schema_version=11, id="card", name="Card", size_mm=SizeMM(width=100, height=100),
         elements=(node,),
     )
     canvas = ComponentCanvas()
@@ -190,3 +190,88 @@ def test_releasing_preview_cancels_uncommitted_move_and_late_release(qtbot):
 
     assert requests == []
     assert not canvas.gesture_active
+
+
+def _mouse(canvas, kind, pos, modifiers=Qt.KeyboardModifier.NoModifier):
+    from PySide6.QtCore import QEvent, QPointF
+    from PySide6.QtGui import QMouseEvent
+    from PySide6.QtWidgets import QApplication
+
+    button = Qt.MouseButton.LeftButton
+    buttons = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseButtonRelease else button
+    event_button = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseMove else button
+    local = QPointF(pos)
+    event = QMouseEvent(kind, local, canvas.viewport().mapToGlobal(local), event_button, buttons, modifiers)
+    QApplication.sendEvent(canvas.viewport(), event)
+
+
+def _drag(canvas, start, end, modifiers=Qt.KeyboardModifier.NoModifier):
+    from PySide6.QtCore import QEvent
+
+    _mouse(canvas, QEvent.Type.MouseButtonPress, start, modifiers)
+    _mouse(canvas, QEvent.Type.MouseMove, end, modifiers)
+    _mouse(canvas, QEvent.Type.MouseButtonRelease, end, modifiers)
+
+
+def _two_shapes(qtbot):
+    second = ShapeNode(id="second", name="Second", type="rectangle", x_mm=60, y_mm=60, width_mm=20, height_mm=20)
+    canvas, component = _canvas(qtbot)
+    component = component.model_copy(update={"elements": (*component.elements, second)})
+    canvas.set_component_model(component, ("shape",), context="doc")
+    return canvas
+
+
+def _center(canvas, node_id):
+    return canvas.mapFromScene(canvas._overlays[node_id].sceneBoundingRect().center())
+
+
+def test_shift_click_toggles_canvas_selection_without_starting_move(qtbot):
+    canvas = _two_shapes(qtbot)
+    moves = []
+    canvas.moveRequested.connect(lambda *args: moves.append(args))
+    shift = Qt.KeyboardModifier.ShiftModifier
+    _drag(canvas, _center(canvas, "second"), _center(canvas, "second"), shift)
+    assert set(canvas.selected_ids) == {"shape", "second"}
+    _drag(canvas, _center(canvas, "second"), _center(canvas, "second") + QPoint(20, 0), shift)
+    assert canvas.selected_ids == ("shape",)
+    assert not moves and not canvas.gesture_active
+
+
+def test_ctrl_click_selects_like_plain_click(qtbot):
+    canvas = _two_shapes(qtbot)
+    _drag(canvas, _center(canvas, "second"), _center(canvas, "second"), Qt.KeyboardModifier.ControlModifier)
+    assert canvas.selected_ids == ("second",)
+
+
+def test_ctrl_drag_moves_along_dominant_axis_only(qtbot):
+    canvas, _component = _canvas(qtbot)
+    moves = []
+    canvas.moveRequested.connect(lambda *args: moves.append(args))
+    start = _center(canvas, "shape")
+    _drag(canvas, start, start + QPoint(30, 8), Qt.KeyboardModifier.ControlModifier)
+    assert len(moves) == 1
+    _ids, dx, dy = moves[0]
+    assert dx > 0 and dy == 0
+
+
+def test_ctrl_corner_resize_keeps_proportions(qtbot):
+    canvas, _component = _canvas(qtbot)
+    resizes = []
+    canvas.resizeRequested.connect(lambda *args: resizes.append(args))
+    overlay = canvas._overlays["shape"]
+    corner = canvas.mapFromScene(overlay.mapToScene(overlay.rect().bottomRight()))
+    _drag(canvas, corner, corner + QPoint(40, 5), Qt.KeyboardModifier.ControlModifier)
+    assert len(resizes) == 1
+    _node, width, height, anchor_x, anchor_y = resizes[0]
+    assert width == pytest.approx(height, rel=1e-3) and width > 20
+    assert (anchor_x, anchor_y) == (0.0, 0.0)
+
+
+def test_ctrl_line_resize_keeps_direction_ratio():
+    from componentpress.editor.canvas.view import _proportional_line
+
+    line = LineNode(id="line", name="Line", type="line", x_mm=0, y_mm=0, dx_mm=10, dy_mm=-5)
+    width, height = _proportional_line(line, 30, 6)
+    assert (width, height) == pytest.approx((30, 15))
+    flat = LineNode(id="flat", name="Flat", type="line", x_mm=0, y_mm=0, dx_mm=10, dy_mm=0)
+    assert _proportional_line(flat, 30, 0) == (30, 0)

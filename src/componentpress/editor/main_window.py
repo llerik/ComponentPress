@@ -91,6 +91,7 @@ from .commands import ReplaceComponentCommand
 from .dialogs import HtmlAddDialog, ImageAddDialog, ImageManagerDialog, ResourcePickerDialog, format_error
 from .document_tab import DocumentTab
 from .properties import ComponentProperties, ElementProperties
+from .property_focus import PropertyFocusReturn
 from componentpress.preview_coordinator import PreviewCoordinator, PreviewJob, PreviewPhase, PreviewRequest
 from .preview_worker import (
     FontReadFailed,
@@ -511,6 +512,10 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         self.element_properties.rotationRequested.connect(self._rotate_selected)
         self.element_properties.insertImageRequested.connect(self.insert_html_image)
         self.element_properties.colorRequested.connect(self._pick_node_color)
+        self._property_focus = PropertyFocusReturn(
+            (self.properties, self.element_properties),
+            lambda: self.active_tab.canvas if self.active_tab is not None else None, self,
+        )
 
     def _connect_tool_signals(self) -> None:
         self.select_tool.clicked.connect(self._select_tool)
@@ -926,7 +931,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         dialog = ImageManagerDialog(
             root,
             self.session.snapshot.model,
-            lambda source, folder: self._import_single_image(root, source, folder),
+            self._import_images,
             lambda relative, delete_file: self._unregister_project_image(root, relative, delete_file),
             lambda name, relative: self._add_project_image_key(root, name, relative),
             lambda original, name: self._edit_project_image_key(root, original, name),
@@ -938,11 +943,14 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         dialog.finished.connect(lambda _result: setattr(self, "_image_manager_dialog", None))
         dialog.open()
 
-    def _import_single_image(self, root: Path, source: Path, folder: str) -> str:
+    def _import_images(self, sources: tuple[Path, ...]) -> tuple[str, ...]:
+        if self.session is None:
+            raise RuntimeError("проект не открыт")
+        root = self.session.snapshot.root
         self._require_resource_write(root)
-        relative = self.controller.service.import_image(root, source, folder)
+        paths = self.controller.service.import_images(root, sources)
         self._resource_images_changed()
-        return relative
+        return paths
 
     def _unregister_project_image(self, root: Path, relative: str, delete_file: bool) -> None:
         self._require_resource_write(root)
@@ -3229,6 +3237,9 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         ids = self._selected_ids()
         if len(ids) != 1 or self.session is None or self.active_tab is None:
             return
+        document = self.session.documents.get(self.active_tab.component_id)
+        if document is None or document.model is None or ids[0] not in locations(document.model):
+            return  # a field may finish editing after its node was removed (undo, discard, close)
         if any(value is not None and not QColor(str(value)).isValid() for key, value in changes.items() if key in ("color", "fill", "stroke")):
             QMessageBox.warning(self, "Некорректное значение", "Выберите допустимый цвет из палитры")
             self._show_selection(ids)
@@ -3237,11 +3248,15 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
 
     @staticmethod
     def _apply_node_changes(component: ComponentDefinition, node_id: str, changes: dict) -> ComponentDefinition:
-        values = dict(changes)
         result = component
         node = locations(component)[node_id].node
-        if isinstance(node, GroupNode) and "width_mm" in values and "height_mm" in values:
-            result = resize_node(result, node_id, values.pop("width_mm"), values.pop("height_mm"))
+        # Unchanged fields are skipped so a resize cannot be undone by re-sent stale values.
+        values = {key: value for key, value in changes.items() if getattr(node, key, None) != value}
+        sized = isinstance(node, (GroupNode, ImageNode, HtmlNode, ShapeNode))
+        if sized and {"width_mm", "height_mm"} & values.keys() and {"width_mm", "height_mm"} <= changes.keys():
+            result = resize_node(result, node_id, changes["width_mm"], changes["height_mm"])
+            values.pop("width_mm", None)
+            values.pop("height_mm", None)
         if values:
             result = update_node(result, node_id, **values)
         return result
@@ -3366,12 +3381,6 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         for name, button in self.drawing_tools.items():
             button.setChecked(active == name if name != "select" else active is None)
 
-    def _import_image(self, source: Path, folder: str) -> str:
-        if self.session is None:
-            raise RuntimeError("проект не открыт")
-        self._require_resource_write(self.session.snapshot.root)
-        return self.controller.service.import_image(self.session.snapshot.root, source, folder)
-
     def _cached_columns(self) -> tuple[str, ...]:
         if self.session is None or self.controller.preview is None or self.active_tab is None:
             return ()
@@ -3431,7 +3440,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         return accepted
 
     def _place_image(self, x_mm, y_mm) -> bool:
-        dialog = ImageAddDialog(self.session.snapshot.root, self._import_image, self, columns=self._cached_columns(), images=self.session.snapshot.model.images)
+        dialog = ImageAddDialog(self.session.snapshot.root, self._import_images, self, columns=self._cached_columns(), images=self.session.snapshot.model.images)
         dialog.name.setText(self._next_default_name("image"))
         return dialog.exec() == dialog.DialogCode.Accepted and self._add_image_dialog(dialog, x_mm, y_mm)
 
@@ -3454,7 +3463,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
 
     def _place_html(self, x_mm, y_mm) -> bool:
         try:
-            dialog = HtmlAddDialog(self.session.snapshot.root, self._import_image, self, columns=self._cached_columns(), images=self.session.snapshot.model.images)
+            dialog = HtmlAddDialog(self.session.snapshot.root, self._import_images, self, columns=self._cached_columns(), images=self.session.snapshot.model.images)
         except ProjectError as exc:
             self._show_error(exc)
             return False
@@ -3562,7 +3571,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         MainWindow._insert_html_image_dialog(self)
 
     def _insert_html_image_dialog(self):
-        picker = ResourcePickerDialog(self.session.snapshot.root, self._import_image, self, images=self.session.snapshot.model.images)
+        picker = ResourcePickerDialog(self.session.snapshot.root, self._import_images, self, images=self.session.snapshot.model.images)
         if picker.exec() != picker.DialogCode.Accepted:
             return
         dimensions = MainWindow._html_image_dimensions(self)
@@ -3586,7 +3595,7 @@ class MainWindow(QMainWindow, MainWindowShell, MainWindowDialogs):
         if self.session is None or self.active_tab is None or not self._user_editing_allowed():
             return
         picker = ResourcePickerDialog(
-            self.session.snapshot.root, self._import_image, self,
+            self.session.snapshot.root, self._import_images, self,
             images=self.session.snapshot.model.images,
         )
         if picker.exec() == picker.DialogCode.Accepted:

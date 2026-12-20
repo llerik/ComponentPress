@@ -9,7 +9,7 @@ from pydantic import Field, ValidationError
 from PySide6.QtCore import QSettings
 
 from componentpress.diagnostics import logging as technical_log
-from componentpress.domain.project import PrintSettings, StrictModel
+from componentpress.domain.project import PrintSettings, StrictModel, split_legacy_margin
 
 
 class ProgramPreferences(StrictModel):
@@ -40,13 +40,23 @@ def load_preferences(settings: QSettings | None = None) -> ProgramPreferences:
             )
             return ProgramPreferences()
     try:
-        return ProgramPreferences.model_validate_json(str(raw))
+        return ProgramPreferences.model_validate_json(_current_preferences_json(str(raw)))
     except (ValueError, TypeError, ValidationError):
         technical_log.log_event(
             "application.settings_load", operation="program_settings", phase="preparation",
             status="failed", code="PROGRAM_SETTINGS_INVALID",
         )
         return ProgramPreferences()
+
+
+def _current_preferences_json(raw: str) -> str:
+    """Convert preferences saved before per-edge print margins; other values are kept as stored."""
+    data = json.loads(raw)
+    settings = data.get("print_settings") if isinstance(data, dict) else None
+    if not isinstance(settings, dict) or "margin_mm" not in settings:
+        return raw
+    split_legacy_margin(settings)
+    return json.dumps(data)
 
 
 def save_preferences(preferences: ProgramPreferences, settings: QSettings | None = None) -> bool:

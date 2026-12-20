@@ -13,7 +13,7 @@ from componentpress.application.contracts import BuildInputSnapshot
 from componentpress.application.ports import Cancellation
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.i18n import tr
-from .imposition import ImpositionPlan, cut_grid_lines
+from .imposition import ImpositionPage, ImpositionPlan, Placement, cut_grid_lines
 
 
 def write_print_pdf(
@@ -43,27 +43,9 @@ def write_print_pdf(
                     raise ProjectError(Diagnostic("PDF_WRITE", "Qt не смог создать страницу PDF", target))
                 for placement in page.placements:
                     cancellation.check()
-                    instance = snapshot.instances[placement.instance_index]
-                    image_path = snapshot.staging_directory / "images" / instance.png_name
-                    image = QImage(str(image_path))
-                    if image.isNull():
-                        raise ProjectError(Diagnostic("PNG_READ", "не удалось прочитать PNG экземпляра", image_path))
-                    rect = QRectF(
-                        placement.x_mm * scale,
-                        placement.y_mm * scale,
-                        placement.width_mm * scale,
-                        placement.height_mm * scale,
-                    )
-                    painter.drawImage(rect, image)
+                    _draw_placement(painter, snapshot, placement, scale)
                 if snapshot.print_settings.cut_lines and page.placements:
-                    vertical, horizontal = cut_grid_lines(page, snapshot.print_settings.gap_mm)
-                    painter.save()
-                    painter.setPen(pen)
-                    for x in vertical:
-                        painter.drawLine(QLineF(x * scale, 0, x * scale, plan.paper_height_mm * scale))
-                    for y in horizontal:
-                        painter.drawLine(QLineF(0, y * scale, plan.paper_width_mm * scale, y * scale))
-                    painter.restore()
+                    _draw_cut_lines(painter, pen, page, plan, snapshot.print_settings.gap_mm, scale)
                 _report_page_progress(progress, page_number + 1, len(plan.pages), component_names)
         finally:
             painter.end()
@@ -76,6 +58,34 @@ def write_print_pdf(
         raise ProjectError(Diagnostic("FILE_WRITE", str(exc), target)) from exc
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def _draw_placement(painter: QPainter, snapshot: BuildInputSnapshot, placement: Placement, scale: float) -> None:
+    instance = snapshot.instances[placement.instance_index]
+    image_path = snapshot.staging_directory / "images" / instance.png_name
+    image = QImage(str(image_path))
+    if image.isNull():
+        raise ProjectError(Diagnostic("PNG_READ", "не удалось прочитать PNG экземпляра", image_path))
+    rect = QRectF(placement.x_mm * scale, placement.y_mm * scale, placement.width_mm * scale, placement.height_mm * scale)
+    if not placement.rotated:
+        painter.drawImage(rect, image)
+        return
+    painter.save()
+    painter.translate(rect.center())
+    painter.rotate(90)  # clockwise: the landscape PNG fills the portrait cell
+    painter.drawImage(QRectF(-rect.height() / 2, -rect.width() / 2, rect.height(), rect.width()), image)
+    painter.restore()
+
+
+def _draw_cut_lines(painter: QPainter, pen: QPen, page: ImpositionPage, plan: ImpositionPlan, gap: float, scale: float) -> None:
+    vertical, horizontal = cut_grid_lines(page, gap, plan.paper_height_mm)
+    painter.save()
+    painter.setPen(pen)
+    for x, top, bottom in vertical:
+        painter.drawLine(QLineF(x * scale, top * scale, x * scale, bottom * scale))
+    for y in horizontal:
+        painter.drawLine(QLineF(0, y * scale, plan.paper_width_mm * scale, y * scale))
+    painter.restore()
 
 
 def _page_component_names(snapshot, page) -> tuple[str, ...]:

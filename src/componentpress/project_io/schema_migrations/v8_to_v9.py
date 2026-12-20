@@ -9,7 +9,7 @@ from ruamel.yaml.comments import CommentedMap
 from componentpress.domain.diagnostics import Diagnostic, ProjectError
 from componentpress.project_io.paths import PROJECT_MANIFEST, project_manifest_path, resolve_project_path
 from componentpress.project_io.yaml_codec import _load, dump_yaml
-from .schema9_compat import parse_project9
+from .legacy_schema import parse_legacy_project
 from .validation import validate_converted
 
 
@@ -31,8 +31,8 @@ def prepare(root: Path) -> tuple[list[tuple[str, bytes]], str]:
     if len(paths) != len(refs) or not all(isinstance(path, str) for path in paths) or len(set(paths)) != len(paths):
         raise _error("SCHEMA_MIGRATION_INVALID", "путь компонента повреждён", manifest)
     targets.extend(_convert_component(root, relative) for relative in paths)
-    project, _ = parse_project9(targets[0][1].decode("utf-8"), manifest)
-    validate_converted(root, project, targets[1:], schema_version=9)
+    project, _ = parse_legacy_project(targets[0][1].decode("utf-8"), manifest, TARGET_VERSION)
+    validate_converted(root, project, targets[1:], schema_version=TARGET_VERSION)
     return targets, project.id
 
 
@@ -68,7 +68,8 @@ def _convert_yaml(relative: str, path: Path, tree: dict[str, Any]) -> tuple[str,
 
 def validate_staged(root: Path, files: list[dict[str, Any]], project_id: str | None) -> None:
     manifest = next(item for item in files if item["target"] == PROJECT_MANIFEST)
-    model, _ = parse_project9((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST)
+    model, _ = parse_legacy_project((root / manifest["staged"]).read_text(encoding="utf-8"), root / PROJECT_MANIFEST,
+                                    TARGET_VERSION)
     if model.id != project_id:
         raise _error("SCHEMA_MIGRATION_CONFLICT", "ID проекта изменился", root / PROJECT_MANIFEST)
     expected = {PROJECT_MANIFEST, *(item.path for item in model.components)}
@@ -76,7 +77,7 @@ def validate_staged(root: Path, files: list[dict[str, Any]], project_id: str | N
         raise _error("SCHEMA_MIGRATION_CONFLICT", "набор компонентов изменился", root / PROJECT_MANIFEST)
     components = [(item["target"], (root / item["staged"]).read_bytes())
                   for item in files if item["target"] != PROJECT_MANIFEST]
-    validate_converted(root, model, components, schema_version=9)
+    validate_converted(root, model, components, schema_version=TARGET_VERSION)
 
 
 def _read_tree(path: Path) -> dict[str, Any]:

@@ -1,3 +1,4 @@
+from typing import Any
 from pathlib import Path
 from types import SimpleNamespace
 import shutil
@@ -41,17 +42,18 @@ def test_picker_import_cancel_success_and_error_do_not_leak_partial_selection(tm
     root = tmp_path / "project"
     source = tmp_path / "source.png"
     calls = []
-    picker = dialogs.ResourcePickerDialog(root, lambda path, folder: calls.append((path, folder)) or "assets/images/new.png")
+    picker = dialogs.ResourcePickerDialog(root, lambda paths: calls.append(paths) or ("assets/images/new.png", "assets/images/other.png"))
     qtbot.addWidget(picker)
-    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileName", lambda *args: ("", ""))
+    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileNames", lambda *args: ([], ""))
     picker._import()
     assert picker.result() == 0
     assert picker.selected_path == ""
     assert calls == []
 
-    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileName", lambda *args: (str(source), ""))
+    other = tmp_path / "other.png"
+    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileNames", lambda *args: ([str(source), str(other)], ""))
     picker._import()
-    assert calls == [(source, "")]
+    assert calls == [(source, other)]
     assert picker.result() == QDialog.DialogCode.Accepted
     assert picker.selected_path == "assets/images/new.png"
 
@@ -72,11 +74,11 @@ def test_picker_shows_only_flat_registered_image_files(tmp_path: Path, qtbot, mo
 
 def test_picker_import_error_keeps_dialog_open_and_manager_still_constructs(tmp_path: Path, qtbot, monkeypatch) -> None:
     picker = dialogs.ResourcePickerDialog(tmp_path / "project", lambda *_: (_ for _ in ()).throw(ValueError("import failed")))
-    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0")
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0")
     manager = dialogs.ImageManagerDialog(tmp_path / "project", project, lambda *_: "", lambda *_: None, lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(picker)
     qtbot.addWidget(manager)
-    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileName", lambda *args: ("source.png", ""))
+    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileNames", lambda *args: (["source.png"], ""))
     shown = []
     monkeypatch.setattr(dialogs.QMessageBox, "critical", lambda *args: shown.append(args[-1]))
     picker._import()
@@ -94,7 +96,7 @@ def test_image_manager_reveals_properties_and_keys_for_selected_tile(tmp_path: P
     image.fill(0xFFFF00FF)
     assert image.save(str(image_path), "PNG")
     project = ProjectDefinition(
-        schema_version=10, id="game", name="Game", version="1.0",
+        schema_version=11, id="game", name="Game", version="1.0",
         images=("assets/images/magic.png",),
         icons={"image_2": IconDefinition(path="assets/images/magic.png")},
     )
@@ -132,7 +134,7 @@ def test_image_manager_searches_files_and_keys_without_reloading_tiles(tmp_path:
         image.fill(0xFF000000)
         assert image.save(str(image_dir / filename), "PNG")
     project = ProjectDefinition(
-        schema_version=10, id="game", name="Game", version="1.0",
+        schema_version=11, id="game", name="Game", version="1.0",
         images=("assets/images/card.png", "assets/images/marker.png"),
         icons={
             "card_face": IconDefinition(path="assets/images/card.png"),
@@ -187,7 +189,7 @@ def test_image_grid_wheel_moves_by_a_fraction_of_one_row(tmp_path: Path, qtbot) 
         image = QImage(4, 4, QImage.Format.Format_RGB32)
         image.fill(0xFF000000)
         assert image.save(str(tmp_path / relative), "PNG")
-    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -212,7 +214,7 @@ def test_key_filter_change_keeps_nearby_selection_and_visible_anchor(tmp_path: P
         image = QImage(4, 4, QImage.Format.Format_RGB32)
         image.fill(0xFF000000)
         assert image.save(str(tmp_path / relative), "PNG")
-    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -231,7 +233,7 @@ def test_key_filter_change_keeps_nearby_selection_and_visible_anchor(tmp_path: P
 
 def test_typing_search_keeps_scroll_anchor_and_matching_selection(tmp_path: Path, qtbot) -> None:
     paths = tuple(f"assets/images/image-{index:03}.png" for index in range(120))
-    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0", images=paths)
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0", images=paths)
     manager = dialogs.ImageManagerDialog(tmp_path, project, lambda *_: "", lambda *_: None,
                                          lambda *_: None, lambda *_: None, lambda *_: None)
     qtbot.addWidget(manager)
@@ -267,7 +269,7 @@ def test_adding_image_key_prefills_file_stem(tmp_path: Path, qtbot, monkeypatch)
     image = QImage(8, 8, QImage.Format.Format_ARGB32)
     image.fill(0xFFFFFFFF)
     assert image.save(str(image_path), "PNG")
-    project = ProjectDefinition(schema_version=10, id="game", name="Game", version="1.0",
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0",
                                 images=("assets/images/card-face.png",))
     created = []
     manager = dialogs.ImageManagerDialog(root, project, lambda *_: "", lambda *_: None,
@@ -305,7 +307,7 @@ def test_image_key_double_click_opens_populated_editor(tmp_path: Path, qtbot, mo
     image.fill(0xFFFF00FF)
     assert image.save(str(image_path), "PNG")
     project = ProjectDefinition(
-        schema_version=10, id="game", name="Game", version="1.0",
+        schema_version=11, id="game", name="Game", version="1.0",
         images=("assets/images/magic.png",),
         icons={
             "image_1": IconDefinition(path="assets/images/magic.png"),
@@ -345,8 +347,8 @@ def test_image_and_html_add_dialogs_only_apply_accepted_picker_results(tmp_path:
     from componentpress.i18n import set_language
 
     set_language(language)
-    image = dialogs.ImageAddDialog(tmp_path, lambda *_: "")
-    html = dialogs.HtmlAddDialog(tmp_path, lambda *_: "")
+    image = dialogs.ImageAddDialog(tmp_path, lambda *_: ())
+    html = dialogs.HtmlAddDialog(tmp_path, lambda *_: ())
     qtbot.addWidget(image)
     qtbot.addWidget(html)
     image.source.setText("existing.png")
@@ -393,7 +395,7 @@ def test_main_window_html_insert_uses_picker_path_and_updates_only_after_accepta
             insert_html_image=lambda *args: calls.append(args),
             html_edit=SimpleNamespace(toPlainText=lambda: "<img>"),
         ),
-        _import_image=lambda *_args: "",
+        _import_images=lambda *_args: (),
         _edit_selected_node=lambda *_args: None,
     )
     monkeypatch.setattr(main_window, "ResourcePickerDialog", lambda *_, **__: SimpleNamespace(
@@ -429,7 +431,7 @@ def test_main_window_html_insert_cancel_preserves_html_and_history(tmp_path: Pat
             insert_html_image=lambda *args: commits.append(args),
             html_edit=SimpleNamespace(toPlainText=lambda: original_html),
         ),
-        _import_image=lambda *_args: "",
+        _import_images=lambda *_args: (),
         _edit_selected_node=lambda *args: edits.append(args),
     )
     monkeypatch.setattr(main_window, "ResourcePickerDialog", lambda *_, **__: SimpleNamespace(
@@ -442,3 +444,19 @@ def test_main_window_html_insert_cancel_preserves_html_and_history(tmp_path: Pat
     assert fake_window.element_properties.html_edit.toPlainText() == original_html
     assert document.model is model
     assert (root / "components" / "forest-card.yaml").read_bytes() == original
+
+
+def test_image_manager_adds_every_selected_file_in_one_call(tmp_path: Path, qtbot: Any, monkeypatch: Any) -> None:
+    project = ProjectDefinition(schema_version=11, id="game", name="Game", version="1.0")
+    calls: list[tuple[Path, ...]] = []
+
+    def importer(paths: tuple[Path, ...]) -> tuple[str, ...]:
+        calls.append(paths)
+        return ()
+
+    manager = dialogs.ImageManagerDialog(tmp_path, project, importer, lambda *_: None,
+                                         lambda *_: None, lambda *_: None, lambda *_: None)
+    qtbot.addWidget(manager)
+    monkeypatch.setattr(dialogs.QFileDialog, "getOpenFileNames", lambda *args: (["a.png", "b.jpg"], ""))
+    manager._add_image()
+    assert calls == [(Path("a.png"), Path("b.jpg"))]

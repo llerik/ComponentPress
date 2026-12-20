@@ -57,20 +57,7 @@ def write_report(
             }
             for item in snapshot.instances
         ],
-        "placements": [
-            {
-                "page_index": page.index,
-                "instance_index": placement.instance_index,
-                "copy_index": placement.copy_index,
-                "component_id": placement.component_id,
-                "x_mm": placement.x_mm,
-                "y_mm": placement.y_mm,
-                "width_mm": placement.width_mm,
-                "height_mm": placement.height_mm,
-            }
-            for page in plan.pages
-            for placement in page.placements
-        ],
+        "placements": _placement_rows(plan),
         "counts": {
             "instances": len(snapshot.instances),
             "copies": snapshot.total_copies,
@@ -94,3 +81,21 @@ def write_report(
     }
     atomic_write(target, (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     return target
+
+
+def _placement_rows(plan: ImpositionPlan) -> list[dict[str, object]]:
+    return [
+        {
+            "page_index": page.index,
+            "instance_index": placement.instance_index,
+            "copy_index": placement.copy_index,
+            "component_id": placement.component_id,
+            "x_mm": placement.x_mm,
+            "y_mm": placement.y_mm,
+            "width_mm": placement.width_mm,
+            "height_mm": placement.height_mm,
+            "rotated": placement.rotated,
+        }
+        for page in plan.pages
+        for placement in page.placements
+    ]

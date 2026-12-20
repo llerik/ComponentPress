@@ -267,7 +267,8 @@ def _new_project_template(project_id: str, name: str) -> str:
         'version: "1.0"\n'
         "variables: {}\nimages: []\nicons: {}\ndata_source: null\n"
         "copies_columns:\n  prod: Prod\n  test: Debug\ncomponents: []\n"
-        "print:\n  paper: A4\n  orientation: portrait\n  margin_mm: 5\n"
+        "print:\n  paper: A4\n  orientation: portrait\n"
+        "  margin_top_mm: 5\n  margin_right_mm: 5\n  margin_bottom_mm: 5\n  margin_left_mm: 5\n"
         "  gap_mm: 3\n  dpi: 300\n  cut_lines: true\n"
         "  cut_line_width_mm: 0.2\n"
     )

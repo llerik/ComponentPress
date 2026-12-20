@@ -42,6 +42,17 @@ class ResourceRepository:
         relative = f"assets/images/{source.name}"
         return self._publish_single_image(root, source, relative, data)
 
+    def import_images(self, root: Path, sources: tuple[Path, ...]) -> tuple[str, ...]:
+        """Validate the whole selection and its targets before copying any file."""
+        names = [source.name.casefold() for source in sources]
+        duplicate = next((source for source, name in zip(sources, names) if names.count(name) > 1), None)
+        if duplicate is not None:
+            raise ProjectError(Diagnostic("FILE_EXISTS", "выбрано несколько файлов с одинаковым именем", duplicate))
+        prepared = [(source, f"assets/images/{source.name}", self._read_import_image(source)) for source in sources]
+        for source, relative, data in prepared:
+            self._check_single_target(root, source, relative, data)
+        return tuple(self._publish_single_image(root, source, relative, data) for source, relative, data in prepared)
+
     def _read_import_image(self, source: Path) -> bytes:
         if not source.is_file() or source.is_symlink() or source.is_junction() or source.suffix.lower() not in (".png", ".jpg", ".jpeg"):
             raise ProjectError(Diagnostic("RESOURCE_INVALID", "нужен существующий PNG/JPEG", source))
@@ -53,6 +64,13 @@ class ResourceRepository:
         return data
 
     def _publish_single_image(self, root: Path, source: Path, relative: str, data: bytes) -> str:
+        if not self._check_single_target(root, source, relative, data):
+            atomic_create(resolve_project_path(root, relative), data)
+        return PurePosixPath(relative).as_posix()
+
+    @staticmethod
+    def _check_single_target(root: Path, source: Path, relative: str, data: bytes) -> bool:
+        """Return True when the identical file is already published; raise on any conflict."""
         check_exact_case(root, relative)
         target = resolve_project_path(root, relative)
         if target.exists():
@@ -60,12 +78,11 @@ class ResourceRepository:
                 raise ProjectError(Diagnostic("FILE_EXISTS", "совпадающее имя изображения с другим регистром или форматом", target))
             if file_hash(target) != hashlib.sha256(data).hexdigest():
                 raise ProjectError(Diagnostic("FILE_EXISTS", "изображение с таким именем уже существует", target))
-        else:
-            for existing in target.parent.iterdir() if target.parent.exists() else ():
-                if existing.name.casefold() == target.name.casefold():
-                    raise ProjectError(Diagnostic("FILE_EXISTS", "совпадающее имя изображения", existing))
-            atomic_create(target, data)
-        return PurePosixPath(relative).as_posix()
+            return True
+        for existing in target.parent.iterdir() if target.parent.exists() else ():
+            if existing.name.casefold() == target.name.casefold():
+                raise ProjectError(Diagnostic("FILE_EXISTS", "совпадающее имя изображения", existing))
+        return False
 
     @staticmethod
     def _validate_image_bytes(source: Path, data: bytes) -> None:
